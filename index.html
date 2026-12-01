@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học tiếng Trung · HSK 1 &amp; 2 (Chuẩn 3.0)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Màn hình đăng nhập bắt buộc -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-badge">HSK 3.0 · 1.272 từ</div>
+      <h1>Học tiếng Trung</h1>
+      <p class="auth-desc">Đăng nhập bằng tài khoản Google để vào học và đồng bộ tiến độ trên mọi thiết bị.</p>
+      <button id="google-login-btn" class="google-btn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/>
+          <path fill="#34A853" d="M3.4 7.3l3.2 2.4C7.5 7.6 9.6 6 12 6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 8.3 2.4 5.1 4.5 3.4 7.3z" opacity=".9"/>
+          <path fill="#FBBC05" d="M12 21.6c2.6 0 4.8-.9 6.4-2.3l-3-2.4c-.8.6-1.9 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.5c1.6 3.2 4.9 5.3 8.8 5.3z" opacity=".9"/>
+          <path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.2-1 2.2-2.1 2.9l3 2.4c1.8-1.7 2.8-4.2 2.8-7.6z"/>
+        </svg>
+        <span>Đăng nhập bằng Google</span>
+      </button>
+      <div id="auth-status" class="auth-status" hidden></div>
+    </div>
+  </section>
+
+  <!-- Giao diện chính (chỉ hiện sau khi đã đăng nhập Google) -->
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="mobile-bar">
+      <button id="menu-toggle" type="button" aria-label="Mở menu">☰ Menu</button>
+      <div id="mobile-title" class="mobile-title">Trang chủ</div>
+      <div id="mobile-avatar" class="avatar sm" aria-hidden="true"></div>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menu điều hướng">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span class="brand-mark">中</span>
+          <span>Học Tiếng Trung</span>
+        </div>
+        <button id="menu-close" class="close-menu-btn" type="button" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <div class="user-box">
+        <div id="user-avatar" class="avatar"></div>
+        <div class="user-meta">
+          <div id="user-name" class="user-name">Người học</div>
+          <div id="user-email" class="user-email"></div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-page="home" type="button"><span>1. Trang chủ</span></button>
+        <button class="nav-item" data-page="vocab" type="button"><span>2. Từ vựng</span></button>
+        <button class="nav-item" data-page="game" type="button"><span>3. Giải trí</span></button>
+        <button class="nav-item" data-page="decks" type="button"><span>4. Bộ từ vựng</span><span class="nav-tag">Sắp có</span></button>
+        <button class="nav-item" data-page="summary" type="button"><span>5. Tổng hợp</span><span class="nav-tag">Sắp có</span></button>
+        <button class="nav-item" data-page="shop" type="button"><span>6. Cửa hàng</span><span class="nav-tag">Sắp có</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button id="logout-btn" class="logout-btn" type="button">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Trang chủ -->
+      <section id="page-home">
+        <div class="page-header">
+          <h1 id="home-greeting">Xin chào!</h1>
+          <p class="sub">Bấm vào thẻ để lật, bấm Nghe để nghe phát âm</p>
+        </div>
+
+        <div class="home-wrap">
+          <div class="controls-bar">
+            <select id="level" aria-label="Chọn cấp HSK">
+              <option value="1">HSK 1 · 3.0 (500 từ)</option>
+              <option value="2">HSK 2 · Chuẩn 3.0 (772 từ)</option>
+            </select>
+            <select id="lesson" aria-label="Chọn bài học"></select>
+          </div>
+
+          <div class="card" id="card" tabindex="0" role="button" aria-label="Thẻ từ vựng, bấm để lật"></div>
+
+          <div class="row">
+            <button id="prev" type="button">Trước</button>
+            <button id="listen" type="button">Nghe</button>
+            <button id="next" type="button">Sau</button>
+          </div>
+          <div class="row">
+            <button id="know" class="main" type="button">Đã thuộc</button>
+            <button id="shuffle" type="button">Xáo trộn</button>
+            <button id="reset" type="button">Làm lại</button>
+          </div>
+          <div id="prog"></div>
+          <div id="sync-note" class="sync-note"></div>
+        </div>
+      </section>
+
+      <!-- 2. Từ vựng -->
+      <section id="page-vocab" hidden>
+        <div class="page-header">
+          <h1>Từ vựng</h1>
+          <p class="sub">Tra cứu toàn bộ 1.272 từ HSK 1 &amp; HSK 2 (Chuẩn 3.0)</p>
+        </div>
+
+        <div class="vocab-toolbar">
+          <input id="vocab-search" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa tiếng Việt..." aria-label="Tìm kiếm từ vựng">
+          <select id="vocab-level" aria-label="Lọc theo cấp">
+            <option value="all">Tất cả cấp (1.272)</option>
+            <option value="1">HSK 1 (500)</option>
+            <option value="2">HSK 2 (772)</option>
+          </select>
+          <select id="vocab-lesson" aria-label="Lọc theo bài"></select>
+        </div>
+
+        <div id="vocab-count" class="vocab-count"></div>
+        <div id="vocab-list" class="vocab-grid"></div>
+      </section>
+
+      <!-- 3. Giải trí -->
+      <section id="page-game" hidden>
+        <div class="page-header">
+          <h1>Giải trí · Đuổi nghĩa nhanh</h1>
+          <p class="sub">Nhìn chữ Hán và chọn nhanh nghĩa đúng trong 4 đáp án</p>
+        </div>
+
+        <div class="game-panel">
+          <div class="game-controls">
+            <select id="game-level" aria-label="Chọn cấp chơi">
+              <option value="1">HSK 1 (500 từ)</option>
+              <option value="2">HSK 2 (772 từ)</option>
+              <option value="all">Cả HSK 1 &amp; 2 (1.272 từ)</option>
+            </select>
+            <select id="game-lesson" aria-label="Chọn bài chơi"></select>
+            <button id="game-start" class="main" type="button">Bắt đầu chơi</button>
+          </div>
+
+          <div class="game-hud">
+            <div class="hud-box">
+              <div class="hud-label">Thời gian</div>
+              <div id="game-time" class="hud-val">60s</div>
+            </div>
+            <div class="hud-box">
+              <div class="hud-label">Điểm</div>
+              <div id="game-score" class="hud-val">0</div>
+            </div>
+            <div class="hud-box">
+              <div class="hud-label">Combo</div>
+              <div id="game-combo" class="hud-val">x0</div>
+            </div>
+          </div>
+
+          <div id="game-stage" class="game-stage" hidden>
+            <div id="game-hanzi" class="game-han"></div>
+            <div class="game-sub">
+              <span id="game-meta"></span>
+              <button id="game-speak" type="button">Nghe</button>
+            </div>
+            <div id="game-options" class="game-options"></div>
+            <div id="game-feedback" class="game-feedback"></div>
+          </div>
+
+          <div id="game-result" class="game-result">
+            Chọn phạm vi cấp / bài ở trên rồi bấm <strong>Bắt đầu chơi</strong> (60 giây mỗi lượt).
+          </div>
+        </div>
+      </section>
+
+      <!-- 4, 5, 6. Sắp ra mắt -->
+      <section id="page-coming" hidden>
+        <div class="coming-box">Sắp ra mắt</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal chi tiết từ vựng -->
+  <div id="vocab-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-han">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <div id="modal-han" class="modal-han"></div>
+      <div id="modal-pin" class="modal-pin"></div>
+      <div id="modal-mean" class="modal-mean"></div>
+      <div id="modal-meta" class="modal-meta"></div>
+      <div class="row">
+        <button id="modal-speak" type="button">Nghe</button>
+        <button id="modal-know" class="main" type="button">Đã thuộc</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="hsk1.js"></script>
+  <script src="hsk2.js"></script>
+  <script>
+    (function () {
+      if (window.location.protocol === "file:") {
+        var box = document.getElementById("auth-status");
+        var btn = document.getElementById("google-login-btn");
+        var msg = "Bạn đang mở trực tiếp bằng file:// nên trình duyệt chặn đăng nhập Google và module JS. Hãy chạy qua http://localhost:8000 (hoặc mở link GitHub Pages https://...).";
+        if (box) {
+          box.textContent = msg;
+          box.className = "auth-status error";
+          box.hidden = false;
+        }
+        if (btn) {
+          btn.onclick = function () {
+            if (box) { box.textContent = msg; box.className = "auth-status error"; box.hidden = false; }
+          };
+        }
+      }
+    })();
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
