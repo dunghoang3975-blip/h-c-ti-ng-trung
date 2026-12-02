@@ -10,11 +10,81 @@ const PAGE_TITLES = {
   shop: "Cửa hàng"
 };
 
+const TOPICS_MAP = typeof TOPIC_NAMES !== "undefined" ? TOPIC_NAMES : {};
+const H1_TOPICS = typeof HSK1_TOPICS !== "undefined" ? HSK1_TOPICS : [];
+const H2_TOPICS = typeof HSK2_TOPICS !== "undefined" ? HSK2_TOPICS : [];
+
 const WORDS_BY_LEVEL = {
-  1: (typeof HSK1 !== "undefined" ? HSK1 : []).map(w => ({ ...w, level: 1 })),
-  2: (typeof HSK2 !== "undefined" ? HSK2 : []).map(w => ({ ...w, level: 2 }))
+  1: (typeof HSK1 !== "undefined" ? HSK1 : []).map((w, idx) => {
+    const topicId = H1_TOPICS[idx] || "01";
+    return { ...w, level: 1, topicId, topicName: TOPICS_MAP[topicId] || "" };
+  }),
+  2: (typeof HSK2 !== "undefined" ? HSK2 : []).map((w, idx) => {
+    const topicId = H2_TOPICS[idx] || "01";
+    return { ...w, level: 2, topicId, topicName: TOPICS_MAP[topicId] || "" };
+  })
 };
 const ALL_WORDS = [...WORDS_BY_LEVEL[1], ...WORDS_BY_LEVEL[2]];
+
+const HSK_GROUPS = [
+  {
+    han: "初级",
+    title: "Sơ cấp",
+    range: "HSK 1-3",
+    tierLabel: "SƠ CẤP",
+    desc: "Xây nền tảng phát âm, từ vựng và giao tiếp cơ bản hằng ngày.",
+    soon: false,
+    cards: [
+      {
+        level: 1,
+        title: "HSK 1",
+        desc: "Chào hỏi, giới thiệu bản thân và những câu giao tiếp đầu tiên. (500 từ)",
+        img: "images/sach-hsk1.png",
+        available: true
+      },
+      {
+        level: 2,
+        title: "HSK 2",
+        desc: "Mua sắm, hỏi đường và kể về thói quen hằng ngày. (772 từ)",
+        img: "images/sach-hsk2.png",
+        available: true
+      },
+      {
+        level: 3,
+        title: "HSK 3",
+        desc: "Sắp ra mắt",
+        img: "images/sach-hsk3.png",
+        available: false
+      }
+    ]
+  },
+  {
+    han: "中级",
+    title: "Trung cấp",
+    range: "HSK 4-6",
+    tierLabel: "TRUNG CẤP",
+    desc: "Phát triển khả năng đọc hiểu, thảo luận công việc và chủ đề xã hội.",
+    soon: false,
+    cards: [
+      { level: 4, title: "HSK 4", desc: "Sắp ra mắt", img: "images/sach-hsk4.png", available: false },
+      { level: 5, title: "HSK 5", desc: "Sắp ra mắt", img: "images/sach-hsk5.png", available: false },
+      { level: 6, title: "HSK 6", desc: "Sắp ra mắt", img: "images/sach-hsk6.png", available: false }
+    ]
+  },
+  {
+    han: "高级",
+    title: "Cao cấp",
+    range: "HSK 7-9",
+    tierLabel: "CAO CẤP",
+    desc: "Tiếng Trung học thuật, chuyên ngành và diễn đạt thành thạo.",
+    soon: true,
+    cards: [
+      { level: 7, title: "HSK 7", desc: "Sắp ra mắt", img: "images/sach-hsk7.png", available: false },
+      { level: 8, title: "HSK 8", desc: "Sắp ra mắt", img: "images/sach-hsk8.png", available: false },
+      { level: 9, title: "HSK 9", desc: "Sắp ra mắt", img: "images/sach-hsk9.png", available: false }
+    ]
+  }
+];
 
 const $ = id => document.getElementById(id);
 
@@ -22,6 +92,9 @@ const state = {
   user: null,
   known: {},
   activePage: "home",
+  homeView: "overview", // "overview" | "roadmap" | "topic"
+  roadmapLevel: 1,
+  activeTopicId: null,
   flashLevel: 1,
   flashLesson: "all",
   flashWords: [],
@@ -145,6 +218,29 @@ function renderAvatar(el, user) {
   }
 }
 
+function createClockBadge(labelText) {
+  const pill = document.createElement("span");
+  pill.className = "coming-pill";
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("width", "13");
+  svg.setAttribute("height", "13");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2.2");
+  svg.setAttribute("aria-hidden", "true");
+  const circle = document.createElementNS(svgNS, "circle");
+  circle.setAttribute("cx", "12");
+  circle.setAttribute("cy", "12");
+  circle.setAttribute("r", "9");
+  const path = document.createElementNS(svgNS, "path");
+  path.setAttribute("d", "M12 7v5l3 2");
+  svg.append(circle, path);
+  pill.append(svg, document.createTextNode(labelText));
+  return pill;
+}
+
 function populateLessonSelect(selectEl, levelVal, includeCount) {
   const prev = selectEl.value;
   selectEl.replaceChildren();
@@ -234,11 +330,252 @@ function navigate(page) {
 
   setSidebarOpen(false);
 
-  if (page === "home") renderFlashcard();
-  if (page === "vocab") renderVocabList();
+  if (page === "home") {
+    showHomeView(state.homeView || "overview");
+  }
+  if (page === "vocab") {
+    renderFlashcard();
+    renderVocabList();
+  }
 }
 
-// ---------- 1. Trang chủ: Flashcard ----------
+// ---------- 1. Trang chủ: Luồng Màn hình A -> B -> C ----------
+function showHomeView(view) {
+  state.homeView = view;
+  $("home-overview").hidden = view !== "overview";
+  $("home-roadmap").hidden = view !== "roadmap";
+  $("home-topic-detail").hidden = view !== "topic";
+
+  if (view === "overview") renderHomeOverview();
+  else if (view === "roadmap") renderRoadmap();
+  else if (view === "topic") renderTopicDetail();
+}
+
+function renderHomeOverview() {
+  const wrap = $("hsk-groups");
+  wrap.replaceChildren();
+
+  HSK_GROUPS.forEach(group => {
+    const sec = document.createElement("section");
+    sec.className = "hsk-group";
+
+    const head = document.createElement("div");
+    head.className = "hsk-group-head";
+
+    const icon = document.createElement("div");
+    icon.className = "group-icon";
+    icon.textContent = group.han;
+
+    const headText = document.createElement("div");
+    headText.className = "group-head-text";
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "group-title-row";
+
+    const h2 = document.createElement("h2");
+    h2.className = "group-title";
+    h2.textContent = group.title;
+
+    const range = document.createElement("span");
+    range.className = "group-range";
+    range.textContent = group.range;
+
+    titleRow.append(h2, range);
+    if (group.soon) {
+      titleRow.appendChild(createClockBadge("Sắp ra mắt"));
+    }
+
+    const desc = document.createElement("p");
+    desc.className = "group-desc";
+    desc.textContent = group.desc;
+
+    headText.append(titleRow, desc);
+    head.append(icon, headText);
+
+    const grid = document.createElement("div");
+    grid.className = "hsk-grid";
+
+    group.cards.forEach(c => {
+      const card = document.createElement(c.available ? "button" : "div");
+      if (c.available) card.type = "button";
+      card.className = "hsk-card " + (c.available ? "is-active" : "is-soon");
+
+      const cover = document.createElement("div");
+      cover.className = "book-cover";
+      const img = document.createElement("img");
+      img.src = c.img;
+      img.alt = `Bìa sách ${c.title}`;
+      img.onerror = () => {
+        img.remove();
+        cover.classList.add("is-empty");
+      };
+      cover.appendChild(img);
+
+      const body = document.createElement("div");
+      body.className = "hsk-card-body";
+
+      const tier = document.createElement("span");
+      tier.className = "hsk-tier-label";
+      tier.textContent = group.tierLabel;
+
+      const h3 = document.createElement("h3");
+      h3.className = "hsk-card-title";
+      h3.textContent = c.title;
+
+      const p = document.createElement("p");
+      p.className = "hsk-card-desc";
+      p.textContent = c.desc;
+
+      body.append(tier, h3, p);
+
+      if (c.available) {
+        const link = document.createElement("span");
+        link.className = "hsk-card-link";
+        link.textContent = "Xem lộ trình →";
+        body.appendChild(link);
+        card.onclick = () => {
+          state.roadmapLevel = c.level;
+          showHomeView("roadmap");
+        };
+      } else {
+        card.setAttribute("aria-disabled", "true");
+        body.appendChild(createClockBadge("Sắp ra mắt"));
+      }
+
+      card.append(cover, body);
+      grid.appendChild(card);
+    });
+
+    sec.append(head, grid);
+    wrap.appendChild(sec);
+  });
+}
+
+function getTopicsForLevel(level) {
+  const words = WORDS_BY_LEVEL[level] || [];
+  const counts = new Map();
+  words.forEach(w => {
+    counts.set(w.topicId, (counts.get(w.topicId) || 0) + 1);
+  });
+  return Object.keys(TOPICS_MAP)
+    .sort()
+    .filter(id => counts.has(id))
+    .map(id => ({
+      id,
+      title: TOPICS_MAP[id],
+      count: counts.get(id)
+    }));
+}
+
+function renderRoadmap() {
+  const level = state.roadmapLevel;
+  const words = WORDS_BY_LEVEL[level] || [];
+  const topics = getTopicsForLevel(level);
+
+  $("roadmap-title").textContent = `Lộ trình HSK ${level}`;
+  $("roadmap-sub").textContent = `${topics.length} chuyên đề · ${words.length} từ vựng chuẩn HSK 3.0`;
+
+  const listEl = $("roadmap-list");
+  listEl.replaceChildren();
+
+  topics.forEach(t => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "roadmap-item";
+
+    const left = document.createElement("div");
+    left.className = "roadmap-item-left";
+
+    const code = document.createElement("div");
+    code.className = "roadmap-code";
+    code.textContent = `Chuyên đề ${t.id}`;
+
+    const title = document.createElement("div");
+    title.className = "roadmap-title";
+    title.textContent = t.title;
+
+    left.append(code, title);
+
+    const count = document.createElement("div");
+    count.className = "roadmap-count";
+    count.textContent = `${t.count} từ →`;
+
+    btn.append(left, count);
+    btn.onclick = () => {
+      state.activeTopicId = t.id;
+      showHomeView("topic");
+    };
+    listEl.appendChild(btn);
+  });
+}
+
+function renderTopicDetail() {
+  const level = state.roadmapLevel;
+  const topicId = state.activeTopicId;
+  const topicTitle = TOPICS_MAP[topicId] || "";
+  const words = (WORDS_BY_LEVEL[level] || []).filter(w => w.topicId === topicId);
+
+  $("topic-title").textContent = `Chuyên đề ${topicId}: ${topicTitle}`;
+  $("topic-sub").textContent = `HSK ${level} · ${words.length} từ vựng`;
+
+  const listEl = $("topic-word-list");
+  listEl.replaceChildren();
+  const frag = document.createDocumentFragment();
+
+  words.forEach(w => {
+    const card = document.createElement("div");
+    card.className = "topic-word-card" + (isKnown(w) ? " known" : "");
+
+    const top = document.createElement("div");
+    top.className = "vocab-top";
+
+    const han = document.createElement("span");
+    han.className = "vocab-han";
+    han.textContent = w.h;
+
+    const badge = document.createElement("span");
+    badge.className = "badge" + (isKnown(w) ? " ok" : "");
+    badge.textContent = isKnown(w) ? "Đã thuộc" : w.bai;
+
+    top.append(han, badge);
+
+    const pin = document.createElement("div");
+    pin.className = "vocab-pin";
+    pin.textContent = w.p;
+
+    const mean = document.createElement("div");
+    mean.className = "vocab-mean";
+    mean.textContent = w.m;
+
+    const actions = document.createElement("div");
+    actions.className = "topic-word-actions";
+
+    const btnListen = document.createElement("button");
+    btnListen.type = "button";
+    btnListen.textContent = "Nghe";
+    btnListen.onclick = () => speak(w.h);
+
+    const btnKnow = document.createElement("button");
+    btnKnow.type = "button";
+    btnKnow.className = isKnown(w) ? "" : "main";
+    btnKnow.textContent = isKnown(w) ? "Bỏ thuộc" : "Đã thuộc";
+    btnKnow.onclick = () => {
+      const k = wordKey(w);
+      if (state.known[k]) delete state.known[k];
+      else state.known[k] = true;
+      saveProgressToFirestore();
+      renderTopicDetail();
+    };
+
+    actions.append(btnListen, btnKnow);
+    card.append(top, pin, mean, actions);
+    frag.appendChild(card);
+  });
+
+  listEl.appendChild(frag);
+}
+
+// ---------- 2. Từ vựng: Flashcard + Tra cứu ----------
 function refreshFlashWords() {
   const list = WORDS_BY_LEVEL[state.flashLevel] || [];
   state.flashWords =
@@ -299,6 +636,7 @@ function markFlashKnown() {
   state.known[wordKey(w)] = true;
   saveProgressToFirestore();
   goFlash(1);
+  if (state.activePage === "vocab") renderVocabList();
 }
 
 function resetFlashProgress() {
@@ -307,9 +645,9 @@ function resetFlashProgress() {
   });
   saveProgressToFirestore();
   renderFlashcard();
+  if (state.activePage === "vocab") renderVocabList();
 }
 
-// ---------- 2. Từ vựng ----------
 function renderVocabList() {
   const qRaw = $("vocab-search").value.trim();
   const qNorm = normalizeText(qRaw);
@@ -395,6 +733,12 @@ function openVocabModal(w) {
   b2.className = "badge";
   b2.textContent = w.bai;
   meta.append(b1, b2);
+  if (w.topicName) {
+    const b3 = document.createElement("span");
+    b3.className = "badge";
+    b3.textContent = `Chuyên đề ${w.topicId}: ${w.topicName}`;
+    meta.appendChild(b3);
+  }
 
   updateModalKnowBtn();
   $("vocab-modal").hidden = false;
@@ -480,7 +824,6 @@ function nextGameQuestion() {
   state.game.current = target;
   state.game.locked = false;
 
-  // Pick 3 distractors with distinct meanings
   const distractorsPool = pool.length >= 4 ? pool : ALL_WORDS;
   const chosenMeanings = new Set([target.m]);
   const options = [{ m: target.m, isCorrect: true }];
@@ -590,6 +933,7 @@ function handleSignedOut() {
   state.user = null;
   state.known = {};
   state.activePage = "home";
+  state.homeView = "overview";
   state.flashLevel = 1;
   state.flashLesson = "all";
   $("level").value = "1";
@@ -696,10 +1040,19 @@ function bindEvents() {
   $("sidebar-backdrop").onclick = () => setSidebarOpen(false);
 
   document.querySelectorAll(".nav-item").forEach(btn => {
-    btn.onclick = () => navigate(btn.dataset.page);
+    btn.onclick = () => {
+      if (btn.dataset.page === "home") {
+        state.homeView = "overview";
+      }
+      navigate(btn.dataset.page);
+    };
   });
 
-  // Home Flashcard events
+  // Home A -> B -> C back buttons
+  $("roadmap-back").onclick = () => showHomeView("overview");
+  $("topic-back").onclick = () => showHomeView("roadmap");
+
+  // Vocabulary Flashcard events
   $("level").onchange = e => {
     state.flashLevel = Number(e.target.value);
     populateLessonSelect($("lesson"), String(state.flashLevel), true);
@@ -733,7 +1086,7 @@ function bindEvents() {
   $("shuffle").onclick = shuffleFlash;
   $("reset").onclick = resetFlashProgress;
 
-  // Vocabulary events
+  // Vocabulary search & modal
   $("vocab-search").oninput = renderVocabList;
   $("vocab-level").onchange = e => {
     populateLessonSelect($("vocab-lesson"), e.target.value, false);

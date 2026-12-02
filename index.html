@@ -68,11 +68,43 @@
     </aside>
 
     <main class="main-content">
-      <!-- 1. Trang chủ -->
+      <!-- 1. Trang chủ: Màn hình A -> B -> C -->
       <section id="page-home">
+        <!-- Màn hình A: 3 nhóm HSK -->
+        <div id="home-overview">
+          <div class="page-header">
+            <h1 id="home-greeting">Xin chào!</h1>
+            <p class="sub">Lộ trình học tiếng Trung theo chuẩn HSK 3.0 từ Sơ cấp đến Cao cấp</p>
+          </div>
+          <div id="hsk-groups" class="hsk-groups"></div>
+        </div>
+
+        <!-- Màn hình B: Lộ trình các chuyên đề của cấp HSK đang chọn -->
+        <div id="home-roadmap" hidden>
+          <button id="roadmap-back" class="back-btn" type="button">← Quay lại Trang chủ</button>
+          <div class="page-header">
+            <h1 id="roadmap-title">Lộ trình HSK</h1>
+            <p id="roadmap-sub" class="sub"></p>
+          </div>
+          <div id="roadmap-list" class="roadmap-list"></div>
+        </div>
+
+        <!-- Màn hình C: Danh sách từ vựng của chuyên đề được chọn -->
+        <div id="home-topic-detail" hidden>
+          <button id="topic-back" class="back-btn" type="button">← Quay lại lộ trình</button>
+          <div class="page-header">
+            <h1 id="topic-title">Chuyên đề</h1>
+            <p id="topic-sub" class="sub"></p>
+          </div>
+          <div id="topic-word-list" class="topic-word-list"></div>
+        </div>
+      </section>
+
+      <!-- 2. Từ vựng (Flashcard + Danh sách tra cứu) -->
+      <section id="page-vocab" hidden>
         <div class="page-header">
-          <h1 id="home-greeting">Xin chào!</h1>
-          <p class="sub">Bấm vào thẻ để lật, bấm Nghe để nghe phát âm</p>
+          <h1>Từ vựng · Flashcard</h1>
+          <p class="sub">Bấm vào thẻ để lật, bấm Nghe để nghe phát âm, đánh dấu Đã thuộc để đồng bộ</p>
         </div>
 
         <div class="home-wrap">
@@ -99,15 +131,8 @@
           <div id="prog"></div>
           <div id="sync-note" class="sync-note"></div>
         </div>
-      </section>
 
-      <!-- 2. Từ vựng -->
-      <section id="page-vocab" hidden>
-        <div class="page-header">
-          <h1>Từ vựng</h1>
-          <p class="sub">Tra cứu toàn bộ 1.272 từ HSK 1 &amp; HSK 2 (Chuẩn 3.0)</p>
-        </div>
-
+        <h2 class="section-subtitle">Tra cứu toàn bộ 1.272 từ</h2>
         <div class="vocab-toolbar">
           <input id="vocab-search" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa tiếng Việt..." aria-label="Tìm kiếm từ vựng">
           <select id="vocab-level" aria-label="Lọc theo cấp">
@@ -195,6 +220,7 @@
 
   <script src="hsk1.js"></script>
   <script src="hsk2.js"></script>
+  <script src="chuyen-de.js"></script>
   <script>
     (function () {
       if (window.location.protocol === "file:") {
