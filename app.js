@@ -961,13 +961,16 @@ function renderMatchRound() {
   match.locked = false;
   $("match-left-col").replaceChildren();
   $("match-right-col").replaceChildren();
+  $("match-left-col").closest(".match-columns").style.setProperty("--match-row-count", String(round.length));
   $("match-complete-note").hidden = true;
 
-  const renderTile = (word, side) => {
+  const renderTile = (word, side, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "match-tile";
     button.dataset.wordId = word.uid;
+    button.style.gridColumn = side === "left" ? "1" : "2";
+    button.style.gridRow = String(index + 2);
     button.setAttribute("aria-label", side === "left" ? `${word.h} (${word.p})` : word.m);
 
     if (side === "left") {
@@ -994,11 +997,11 @@ function renderMatchRound() {
     return button;
   };
 
-  shuffleArray([...round]).forEach(word => {
-    $("match-left-col").appendChild(renderTile(word, "left"));
+  shuffleArray([...round]).forEach((word, index) => {
+    $("match-left-col").appendChild(renderTile(word, "left", index));
   });
-  shuffleArray([...round]).forEach(word => {
-    $("match-right-col").appendChild(renderTile(word, "right"));
+  shuffleArray([...round]).forEach((word, index) => {
+    $("match-right-col").appendChild(renderTile(word, "right", index));
   });
 
   updateEntMatchHud();
