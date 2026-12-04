@@ -880,106 +880,532 @@ input[type="text"] {
   flex-wrap: wrap;
 }
 
-/* Game Page */
-.game-panel {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: var(--shadow);
+/* ---------- 3. Giải trí: Phong cách Thủy mặc (nền mực đêm, đỏ son, vàng đồng, nút con dấu) ---------- */
+.ink-arena {
+  --ink-bg: #0e1116;
+  --ink-bg-2: #151a22;
+  --ink-card: rgba(255, 250, 240, 0.055);
+  --ink-card-hover: rgba(255, 250, 240, 0.09);
+  --ink-border: rgba(209, 164, 87, 0.28);
+  --ink-cream: #efe6d2;
+  --ink-muted: rgba(239, 230, 210, 0.68);
+  --ink-son: #c83b31;
+  --ink-gold: #d1a457;
+  --ink-jade: #7fb2a6;
+
+  background:
+    radial-gradient(circle at 18% 12%, rgba(200, 59, 49, 0.14), transparent 44%),
+    radial-gradient(circle at 86% 80%, rgba(209, 164, 87, 0.12), transparent 48%),
+    linear-gradient(160deg, var(--ink-bg) 0%, var(--ink-bg-2) 100%);
+  color: var(--ink-cream);
+  border: 1px solid var(--ink-border);
+  border-radius: 16px;
+  padding: 24px 20px 28px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
 }
 
-.game-controls {
+.ink-header {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(209, 164, 87, 0.25);
+}
+
+.ink-header h1 {
+  margin: 0 0 4px;
+  font-size: 25px;
+  color: var(--ink-cream);
+  letter-spacing: 0.02em;
+}
+
+.ink-sub {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.ink-topbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
-  margin-bottom: 16px;
-}
-
-.game-hud {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  justify-content: space-between;
   gap: 10px;
   margin-bottom: 18px;
 }
 
-.hud-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 12px;
-  text-align: center;
-}
-
-.hud-label {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.hud-val {
-  font-size: 22px;
+.ink-badge {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(209, 164, 87, 0.45);
+  background: rgba(209, 164, 87, 0.1);
+  color: var(--ink-gold);
+  font-size: 13px;
   font-weight: 700;
 }
 
-.game-stage {
-  text-align: center;
-  padding: 12px 0 4px;
+/* Nút vuông kiểu con dấu */
+.seal-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(209, 164, 87, 0.45);
+  background: rgba(255, 250, 240, 0.05);
+  color: var(--ink-cream);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.game-han {
-  font-size: clamp(42px, 13vw, 68px);
-  line-height: 1.15;
+.seal-btn:hover:not(:disabled) {
+  border-color: var(--ink-gold);
+  background: rgba(209, 164, 87, 0.14);
+}
+
+.seal-btn.active {
+  border-color: var(--ink-gold);
+  background: rgba(209, 164, 87, 0.2);
+  color: var(--ink-gold);
+}
+
+.seal-btn.primary {
+  background: var(--ink-son);
+  border-color: #e05248;
+  color: #fff8ee;
+  box-shadow: inset 0 0 0 1px rgba(255, 232, 210, 0.2);
+}
+
+.seal-btn.primary:hover:not(:disabled) {
+  background: #d94439;
+  border-color: var(--ink-gold);
+}
+
+.seal-btn.gold {
+  background: var(--ink-gold);
+  border-color: #e6bf78;
+  color: #16130e;
+  font-weight: 700;
+}
+
+/* Màn 1: 2 thẻ chọn chế độ */
+.ent-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ent-mode-card {
+  min-height: 180px;
+  padding: 22px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--ink-border);
+  background: var(--ink-card);
+  backdrop-filter: blur(8px);
+  color: var(--ink-cream);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ent-mode-card:hover {
+  border-color: var(--ink-gold);
+  background: var(--ink-card-hover);
+  transform: translateY(-2px);
+}
+
+.ent-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--ink-son);
+  border: 1px solid rgba(255, 236, 209, 0.35);
+  color: #fff6ea;
+  display: grid;
+  place-items: center;
   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  margin-bottom: 8px;
-  overflow-wrap: anywhere;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
 }
 
-.game-sub {
-  color: var(--muted);
+.ent-mode-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-cream);
+}
+
+.ent-mode-desc {
   font-size: 14px;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.ent-mode-cta {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-gold);
+}
+
+/* Màn 2: Chọn cấp & bài */
+.ent-level-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ent-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ent-topic-card {
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ink-border);
+  background: var(--ink-card);
+  color: var(--ink-cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.ent-topic-card:hover {
+  border-color: var(--ink-gold);
+  background: var(--ink-card-hover);
+}
+
+.ent-topic-card.selected {
+  border-color: var(--ink-gold);
+  background: rgba(200, 59, 49, 0.22);
+  box-shadow: inset 0 0 0 1px var(--ink-gold);
+}
+
+.ink-arena .ent-topic-card .roadmap-code,
+.ink-arena .ent-topic-card .roadmap-count {
+  color: var(--ink-gold);
+}
+
+.ink-arena .ent-topic-card .roadmap-title {
+  color: var(--ink-cream);
+}
+
+.ent-topic-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.ent-topic-code {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-gold);
+}
+
+.ent-topic-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-cream);
+  margin-top: 2px;
+}
+
+.ent-topic-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-gold);
+  white-space: nowrap;
+}
+
+.ent-start-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(209, 164, 87, 0.25);
+}
+
+/* Màn 3A: Flashcard trong Giải trí */
+.ent-flash-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ink-flashcard {
+  background: var(--ink-card);
+  border-color: var(--ink-border);
+  color: var(--ink-cream);
+  backdrop-filter: blur(8px);
+}
+
+.ink-flashcard.known {
+  border-color: var(--ink-jade);
+  border-width: 2px;
+}
+
+.ink-flashcard .han {
+  color: var(--ink-cream);
+}
+
+.ink-flashcard .pin {
+  color: var(--ink-gold);
+}
+
+.ink-flashcard .nghia {
+  color: var(--ink-cream);
+}
+
+.ink-flashcard .hint {
+  color: var(--ink-muted);
+}
+
+.ink-prog {
+  margin-top: 16px;
+  color: var(--ink-cream);
+  font-weight: 600;
+  text-align: center;
+}
+
+.ink-sync-note {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Màn 3B: Ghép cặp */
+.match-hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.match-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.match-stat {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--ink-card);
+  border: 1px solid var(--ink-border);
+  color: var(--ink-cream);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.match-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.match-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.08);
+  border: 1px solid rgba(209, 164, 87, 0.22);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.match-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ink-son), var(--ink-gold));
+  transition: width 0.25s ease;
+}
+
+.match-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-bottom: 14px;
 }
 
-.game-options {
+.ink-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink-cream);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ink-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink-son);
+}
+
+.match-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.match-col-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-gold);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.match-col-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.match-tile {
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ink-border);
+  background: var(--ink-card);
+  backdrop-filter: blur(6px);
+  color: var(--ink-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.match-tile:hover:not(:disabled) {
+  border-color: var(--ink-gold);
+  background: var(--ink-card-hover);
+}
+
+.match-tile.selected {
+  border-color: var(--ink-gold);
+  background: rgba(209, 164, 87, 0.18);
+  box-shadow: 0 0 0 2px rgba(209, 164, 87, 0.35);
+}
+
+.match-tile.matched {
+  background: rgba(127, 178, 166, 0.2);
+  border-color: var(--ink-jade);
+  color: var(--ink-jade);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.match-tile.matched .match-han,
+.match-tile.matched .match-pin,
+.match-tile.matched .match-mean {
+  color: var(--ink-jade);
+}
+
+.match-tile.wrong {
+  border-color: var(--ink-son);
+  background: rgba(200, 59, 49, 0.22);
+  box-shadow: 0 0 0 2px rgba(200, 59, 49, 0.45);
+  animation: ink-shake 0.36s ease;
+}
+
+.match-han {
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-cream);
+}
+
+.match-pin {
+  font-size: 13px;
+  color: var(--ink-gold);
+}
+
+.match-mean {
+  max-width: 100%;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--ink-cream);
+  overflow-wrap: anywhere;
+}
+
+@keyframes ink-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+}
+
+.match-result {
+  padding: 16px 6px 4px;
+}
+
+.match-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 14px;
+  margin: 14px 0 18px;
 }
 
-.game-opt {
-  min-height: 58px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 16px;
+.match-result-box {
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--ink-card);
+  border: 1px solid var(--ink-border);
   text-align: center;
-  background: var(--card);
 }
 
-.game-opt.correct {
-  background: var(--ok-soft);
-  border-color: var(--ok);
-  color: var(--ok);
-  font-weight: 600;
+.match-result-label {
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
-.game-opt.wrong {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
+.match-result-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-gold);
+  margin-top: 2px;
 }
 
-.game-feedback {
-  min-height: 24px;
-  margin-top: 12px;
-  font-size: 14px;
-  font-weight: 500;
+.match-wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
-.game-result {
-  text-align: center;
-  padding: 20px 10px;
+.match-wrong-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--ink-card);
+  border: 1px solid rgba(200, 59, 49, 0.35);
+}
+
+.match-wrong-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff8e86;
+  white-space: nowrap;
 }
 
 /* Coming Soon */
@@ -1058,7 +1484,33 @@ input[type="text"] {
     grid-template-columns: 1fr;
   }
 
-  .game-options {
+  .ent-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .match-tile {
+    min-height: 54px;
+    padding: 8px;
+  }
+
+  .match-han {
+    font-size: 19px;
+  }
+
+  .match-pin {
+    font-size: 11.5px;
+  }
+
+  .match-mean {
+    font-size: 13px;
+  }
+
+  .match-result-grid {
     grid-template-columns: 1fr;
   }
 }

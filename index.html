@@ -148,51 +148,121 @@
       </section>
 
       <!-- 3. Giải trí -->
-      <section id="page-game" hidden>
-        <div class="page-header">
-          <h1>Giải trí · Đuổi nghĩa nhanh</h1>
-          <p class="sub">Nhìn chữ Hán và chọn nhanh nghĩa đúng trong 4 đáp án</p>
-        </div>
-
-        <div class="game-panel">
-          <div class="game-controls">
-            <select id="game-level" aria-label="Chọn cấp chơi">
-              <option value="1">HSK 1 (500 từ)</option>
-              <option value="2">HSK 2 (772 từ)</option>
-              <option value="all">Cả HSK 1 &amp; 2 (1.272 từ)</option>
-            </select>
-            <select id="game-lesson" aria-label="Chọn bài chơi"></select>
-            <button id="game-start" class="main" type="button">Bắt đầu chơi</button>
+      <section id="page-game" class="ink-section" hidden>
+        <div class="ink-arena">
+          <div class="ink-header">
+            <h1>Giải trí · Thủy mặc</h1>
+            <p class="ink-sub">Ôn luyện từ vựng qua Flashcard hoặc thử thách Ghép cặp theo từng bài</p>
           </div>
 
-          <div class="game-hud">
-            <div class="hud-box">
-              <div class="hud-label">Thời gian</div>
-              <div id="game-time" class="hud-val">60s</div>
-            </div>
-            <div class="hud-box">
-              <div class="hud-label">Điểm</div>
-              <div id="game-score" class="hud-val">0</div>
-            </div>
-            <div class="hud-box">
-              <div class="hud-label">Combo</div>
-              <div id="game-combo" class="hud-val">x0</div>
+          <!-- Màn 1: Chọn chế độ chơi -->
+          <div id="ent-mode-view">
+            <div class="ent-mode-grid">
+              <button id="ent-choose-flash" class="ent-mode-card" type="button">
+                <span class="ent-seal">卡</span>
+                <span class="ent-mode-title">Flashcard</span>
+                <span class="ent-mode-desc">Chọn cấp độ và bài học để chuẩn bị ôn tập bằng thẻ từ.</span>
+                <span class="ent-mode-cta">Chọn chế độ →</span>
+              </button>
+              <button id="ent-choose-match" class="ent-mode-card" type="button">
+                <span class="ent-seal">配</span>
+                <span class="ent-mode-title">Ghép cặp</span>
+                <span class="ent-mode-desc">Chọn cấp độ và bài học cho thử thách ghép từ.</span>
+                <span class="ent-mode-cta">Chọn chế độ →</span>
+              </button>
             </div>
           </div>
 
-          <div id="game-stage" class="game-stage" hidden>
-            <div id="game-hanzi" class="game-han"></div>
-            <div class="game-sub">
-              <span id="game-meta"></span>
-              <button id="game-speak" type="button">Nghe</button>
+          <!-- Màn 2: Chọn cấp và bài -->
+          <div id="ent-setup-view" hidden>
+            <div class="ink-topbar">
+              <button id="ent-setup-back" class="seal-btn" type="button">← Quay lại</button>
+              <div id="ent-setup-mode-label" class="ink-badge"></div>
             </div>
-            <div id="game-options" class="game-options"></div>
-            <div id="game-feedback" class="game-feedback"></div>
+
+            <div class="ent-level-tabs" role="tablist" aria-label="Chọn cấp HSK">
+              <button class="seal-btn ent-level-btn active" data-level="1" type="button">HSK 1 (500 từ)</button>
+              <button class="seal-btn ent-level-btn" data-level="2" type="button">HSK 2 (772 từ)</button>
+            </div>
+
+            <div id="ent-topic-grid" class="ent-topic-grid"></div>
+
+            <div class="ent-start-bar">
+              <div id="ent-selected-summary" class="ink-sub"></div>
+              <button id="ent-start-btn" class="seal-btn primary" type="button">Bắt đầu</button>
+            </div>
           </div>
 
-          <div id="game-result" class="game-result">
-            Chọn phạm vi cấp / bài ở trên rồi bấm <strong>Bắt đầu chơi</strong> (60 giây mỗi lượt).
+          <!-- Màn 3A: Flashcard theo phạm vi đã chọn -->
+          <div id="ent-flash-view" hidden>
+            <div class="ink-topbar">
+              <button id="ent-flash-back" class="seal-btn" type="button">← Quay lại</button>
+              <div id="ent-flash-title" class="ink-badge"></div>
+            </div>
+            <div class="ent-flash-wrap">
+              <div id="ent-card" class="card ink-flashcard" tabindex="0" role="button" aria-label="Thẻ từ vựng, bấm để lật"></div>
+              <div class="row">
+                <button id="ent-prev" class="seal-btn" type="button">Trước</button>
+                <button id="ent-listen" class="seal-btn" type="button">Nghe</button>
+                <button id="ent-next" class="seal-btn" type="button">Sau</button>
+              </div>
+              <div class="row">
+                <button id="ent-know" class="seal-btn primary" type="button">Đã thuộc</button>
+                <button id="ent-shuffle" class="seal-btn" type="button">Xáo trộn</button>
+                <button id="ent-reset" class="seal-btn" type="button">Làm lại</button>
+              </div>
+              <div id="ent-prog" class="ink-prog"></div>
+              <div id="ent-sync-note" class="ink-sync-note"></div>
+            </div>
           </div>
+
+          <!-- Màn 3B: Ghép cặp theo từng vòng -->
+          <div id="ent-match-view" hidden>
+            <div class="ink-topbar">
+              <button id="ent-match-back" class="seal-btn" type="button">← Quay lại</button>
+              <div id="ent-match-title" class="ink-badge"></div>
+            </div>
+            <div id="ent-match-stage">
+              <div class="match-hud-bar">
+                <div class="match-stats">
+                  <span id="match-timer" class="match-stat">00:00</span>
+                  <span id="match-round" class="match-stat">Vòng 1/1</span>
+                  <span id="match-pct" class="match-stat">0%</span>
+                </div>
+                <div class="match-actions">
+                  <button id="match-restart" class="seal-btn" type="button">Làm lại</button>
+                  <button id="match-skip" class="seal-btn" type="button">Bỏ qua</button>
+                  <button id="match-finish" class="seal-btn gold" type="button" hidden>Xong</button>
+                </div>
+              </div>
+              <div class="match-progress-track" aria-hidden="true">
+                <div id="match-progress-fill" class="match-progress-fill"></div>
+              </div>
+              <div class="match-toggles">
+                <label class="ink-toggle">
+                  <input id="match-show-pinyin" type="checkbox" checked>
+                  <span>Hiện pinyin</span>
+                </label>
+                <label class="ink-toggle">
+                  <input id="match-speak-select" type="checkbox" checked>
+                  <span>Đọc khi chọn</span>
+                </label>
+              </div>
+              <div class="match-columns">
+                <div class="match-col">
+                  <div class="match-col-head">Hán tự</div>
+                  <div id="match-left-col" class="match-col-list"></div>
+                </div>
+                <div class="match-col">
+                  <div class="match-col-head">Nghĩa</div>
+                  <div id="match-right-col" class="match-col-list"></div>
+                </div>
+              </div>
+              <p id="match-complete-note" class="ink-sub" hidden></p>
+            </div>
+            <div id="ent-match-result" class="match-result" hidden></div>
+          </div>
+
         </div>
       </section>
 

@@ -17,11 +17,11 @@ const H2_TOPICS = typeof HSK2_TOPICS !== "undefined" ? HSK2_TOPICS : [];
 const WORDS_BY_LEVEL = {
   1: (typeof HSK1 !== "undefined" ? HSK1 : []).map((w, idx) => {
     const topicId = H1_TOPICS[idx] || "01";
-    return { ...w, level: 1, topicId, topicName: TOPICS_MAP[topicId] || "" };
+    return { ...w, uid: `1-${idx}`, level: 1, topicId, topicName: TOPICS_MAP[topicId] || "" };
   }),
   2: (typeof HSK2 !== "undefined" ? HSK2 : []).map((w, idx) => {
     const topicId = H2_TOPICS[idx] || "01";
-    return { ...w, level: 2, topicId, topicName: TOPICS_MAP[topicId] || "" };
+    return { ...w, uid: `2-${idx}`, level: 2, topicId, topicName: TOPICS_MAP[topicId] || "" };
   })
 };
 const ALL_WORDS = [...WORDS_BY_LEVEL[1], ...WORDS_BY_LEVEL[2]];
@@ -101,19 +101,35 @@ const state = {
   flashIndex: 0,
   flipped: false,
   modalWord: null,
-  game: {
-    running: false,
-    timerId: null,
-    nextId: null,
-    timeLeft: 60,
-    score: 0,
-    combo: 0,
-    bestCombo: 0,
-    correct: 0,
-    total: 0,
-    pool: [],
-    current: null,
-    locked: false
+  ent: {
+    view: "mode", // "mode" | "setup" | "flash" | "match" | "result"
+    mode: "flash", // "flash" | "match"
+    level: 1,
+    topicId: "all",
+    flashWords: [],
+    flashIndex: 0,
+    flipped: false,
+    match: {
+      rounds: [],
+      roundIdx: 0,
+      roundWords: [],
+      totalPairs: 0,
+      matchedTotal: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      wrongByUid: {},
+      wordsByUid: new Map(),
+      matchedInRound: new Set(),
+      selectedLeft: null,
+      selectedRight: null,
+      locked: false,
+      completed: false,
+      elapsedMs: 0,
+      timerStartedAt: 0,
+      timerId: null,
+      advanceId: null,
+      wrongTimerId: null
+    }
   }
 };
 
@@ -198,6 +214,7 @@ function showAuthStatus(msg, isError = false) {
 
 function setSyncNote(msg) {
   $("sync-note").textContent = msg;
+  if ($("ent-sync-note")) $("ent-sync-note").textContent = msg;
 }
 
 function renderAvatar(el, user) {
@@ -316,7 +333,7 @@ function navigate(page) {
   if (!state.user) return; // Chưa đăng nhập thì không vào được trang nào
   state.activePage = page;
 
-  if (page !== "game") stopGameTimerOnly();
+  if (page !== "game") pauseEntMatch();
 
   document.querySelectorAll(".nav-item").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.page === page);
@@ -336,6 +353,9 @@ function navigate(page) {
   if (page === "vocab") {
     renderFlashcard();
     renderVocabList();
+  }
+  if (page === "game") {
+    showEntView(state.ent.view || "mode");
   }
 }
 
@@ -473,12 +493,12 @@ function renderRoadmap() {
   const topics = getTopicsForLevel(level);
 
   $("roadmap-title").textContent = `Lộ trình HSK ${level}`;
-  $("roadmap-sub").textContent = `${topics.length} chuyên đề · ${words.length} từ vựng chuẩn HSK 3.0`;
+  $("roadmap-sub").textContent = `${topics.length} bài · ${words.length} từ vựng chuẩn HSK 3.0`;
 
   const listEl = $("roadmap-list");
   listEl.replaceChildren();
 
-  topics.forEach(t => {
+  topics.forEach((t, index) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "roadmap-item";
@@ -488,7 +508,7 @@ function renderRoadmap() {
 
     const code = document.createElement("div");
     code.className = "roadmap-code";
-    code.textContent = `Chuyên đề ${t.id}`;
+    code.textContent = `BÀI ${String(index + 1).padStart(2, "0")}`;
 
     const title = document.createElement("div");
     title.className = "roadmap-title";
@@ -515,7 +535,8 @@ function renderTopicDetail() {
   const topicTitle = TOPICS_MAP[topicId] || "";
   const words = (WORDS_BY_LEVEL[level] || []).filter(w => w.topicId === topicId);
 
-  $("topic-title").textContent = `Chuyên đề ${topicId}: ${topicTitle}`;
+  const lessonNumber = getTopicsForLevel(level).findIndex(topic => topic.id === topicId) + 1;
+  $("topic-title").textContent = `Bài ${lessonNumber}: ${topicTitle}`;
   $("topic-sub").textContent = `HSK ${level} · ${words.length} từ vựng`;
 
   const listEl = $("topic-word-list");
@@ -586,66 +607,68 @@ function refreshFlashWords() {
   state.flipped = false;
 }
 
-function renderFlashcard() {
-  const c = $("card");
+function renderFlashcard(flashState = state) {
+  const isEntFlash = flashState === state.ent;
+  const c = $(isEntFlash ? "ent-card" : "card");
+  const progress = $(isEntFlash ? "ent-prog" : "prog");
   c.replaceChildren();
-  const list = state.flashWords;
+  const list = flashState.flashWords;
   if (!list.length) {
-    c.className = "card";
-    $("prog").textContent = "Thẻ 0/0 · Đã thuộc 0/0";
+    c.className = isEntFlash ? "card ink-flashcard" : "card";
+    progress.textContent = "Thẻ 0/0 · Đã thuộc 0/0";
     return;
   }
-  const w = list[state.flashIndex];
-  c.className = "card" + (isKnown(w) ? " known" : "");
+  const w = list[flashState.flashIndex];
+  c.className = `card${isEntFlash ? " ink-flashcard" : ""}${isKnown(w) ? " known" : ""}`;
 
   const first = document.createElement("div");
-  first.className = state.flipped ? "pin" : "han";
-  first.textContent = state.flipped ? w.p : w.h;
+  first.className = flashState.flipped ? "pin" : "han";
+  first.textContent = flashState.flipped ? w.p : w.h;
 
   const second = document.createElement("div");
-  second.className = state.flipped ? "nghia" : "hint";
-  second.textContent = state.flipped ? w.m : "Bấm để xem nghĩa";
+  second.className = flashState.flipped ? "nghia" : "hint";
+  second.textContent = flashState.flipped ? w.m : "Bấm để xem nghĩa";
 
   c.append(first, second);
 
   const knownCount = list.filter(isKnown).length;
-  $("prog").textContent = `Thẻ ${state.flashIndex + 1}/${list.length} · Đã thuộc ${knownCount}/${list.length}`;
+  progress.textContent = `Thẻ ${flashState.flashIndex + 1}/${list.length} · Đã thuộc ${knownCount}/${list.length}`;
 }
 
-function goFlash(step) {
-  if (!state.flashWords.length) return;
-  state.flashIndex = (state.flashIndex + step + state.flashWords.length) % state.flashWords.length;
-  state.flipped = false;
-  renderFlashcard();
+function goFlash(step, flashState = state) {
+  if (!flashState.flashWords.length) return;
+  flashState.flashIndex = (flashState.flashIndex + step + flashState.flashWords.length) % flashState.flashWords.length;
+  flashState.flipped = false;
+  renderFlashcard(flashState);
 }
 
-function shuffleFlash() {
-  const arr = state.flashWords;
+function shuffleFlash(flashState = state) {
+  const arr = flashState.flashWords;
   for (let j = arr.length - 1; j > 0; j--) {
     const k = Math.floor(Math.random() * (j + 1));
     [arr[j], arr[k]] = [arr[k], arr[j]];
   }
-  state.flashIndex = 0;
-  state.flipped = false;
-  renderFlashcard();
+  flashState.flashIndex = 0;
+  flashState.flipped = false;
+  renderFlashcard(flashState);
 }
 
-function markFlashKnown() {
-  if (!state.flashWords.length) return;
-  const w = state.flashWords[state.flashIndex];
+function markFlashKnown(flashState = state) {
+  if (!flashState.flashWords.length) return;
+  const w = flashState.flashWords[flashState.flashIndex];
   state.known[wordKey(w)] = true;
   saveProgressToFirestore();
-  goFlash(1);
-  if (state.activePage === "vocab") renderVocabList();
+  goFlash(1, flashState);
+  if (flashState === state && state.activePage === "vocab") renderVocabList();
 }
 
-function resetFlashProgress() {
-  state.flashWords.forEach(w => {
+function resetFlashProgress(flashState = state) {
+  flashState.flashWords.forEach(w => {
     delete state.known[wordKey(w)];
   });
   saveProgressToFirestore();
-  renderFlashcard();
-  if (state.activePage === "vocab") renderVocabList();
+  renderFlashcard(flashState);
+  if (flashState === state && state.activePage === "vocab") renderVocabList();
 }
 
 function renderVocabList() {
@@ -756,157 +779,482 @@ function closeVocabModal() {
   state.modalWord = null;
 }
 
-// ---------- 3. Giải trí: Game ----------
-function getGamePool() {
-  const lv = $("game-level").value;
-  const lesson = $("game-lesson").value;
-  const base = lv === "all" ? ALL_WORDS : WORDS_BY_LEVEL[Number(lv)] || [];
-  return lesson === "all" ? base : base.filter(w => w.bai === lesson);
-}
+// ---------- 3. Giải trí: Chọn chế độ và bài ----------
+function showEntView(view) {
+  if (view !== "match") pauseEntMatch();
+  state.ent.view = view;
+  $("ent-mode-view").hidden = view !== "mode";
+  $("ent-setup-view").hidden = view !== "setup";
+  $("ent-flash-view").hidden = view !== "flash";
+  $("ent-match-view").hidden = !["match", "result"].includes(view);
 
-function stopGameTimerOnly() {
-  if (state.game.timerId) {
-    clearInterval(state.game.timerId);
-    state.game.timerId = null;
+  if (view === "setup") {
+    $("ent-setup-mode-label").textContent = state.ent.mode === "flash" ? "Flashcard" : "Ghép cặp";
+    renderEntTopics();
+  } else if (view === "flash") {
+    $("ent-flash-title").textContent = $("ent-selected-summary").textContent;
+    renderFlashcard(state.ent);
+  } else if (view === "match") {
+    $("ent-match-stage").hidden = false;
+    $("ent-match-result").hidden = true;
+    $("ent-match-title").textContent = $("ent-selected-summary").textContent;
+    renderMatchRound();
+    const match = state.ent.match;
+    if (!match.completed && match.roundWords.length && match.matchedInRound.size === match.roundWords.length) {
+      advanceCompletedMatchRound();
+    } else {
+      startEntMatchTimer();
+    }
+  } else if (view === "result") {
+    $("ent-match-stage").hidden = true;
+    $("ent-match-result").hidden = false;
+    $("ent-match-title").textContent = $("ent-selected-summary").textContent;
+    renderEntMatchResult();
   }
-  if (state.game.nextId) {
-    clearTimeout(state.game.nextId);
-    state.game.nextId = null;
+}
+
+function prepareEntFlashWords() {
+  const words = WORDS_BY_LEVEL[state.ent.level] || [];
+  state.ent.flashWords = state.ent.topicId === "all"
+    ? [...words]
+    : words.filter(word => word.topicId === state.ent.topicId);
+  state.ent.flashIndex = 0;
+  state.ent.flipped = false;
+}
+
+function getSelectedEntWords() {
+  const words = WORDS_BY_LEVEL[state.ent.level] || [];
+  return state.ent.topicId === "all"
+    ? [...words]
+    : words.filter(word => word.topicId === state.ent.topicId);
+}
+
+function buildMatchRounds(words) {
+  if (!words.length) return [];
+
+  const frequency = new Map();
+  words.forEach(word => frequency.set(word.h, (frequency.get(word.h) || 0) + 1));
+
+  const total = words.length;
+  const remainder = total % 6;
+  const mergedRemainder = remainder > 0 && remainder < 3 && total > 6;
+  const preferredRoundCount = mergedRemainder
+    ? Math.floor(total / 6)
+    : Math.ceil(total / 6);
+  const requiredRoundCount = Math.max(
+    ...frequency.values(),
+    Math.ceil(total / frequency.size)
+  );
+  const roundCount = Math.max(1, preferredRoundCount, requiredRoundCount);
+
+  let capacities;
+  if (roundCount > preferredRoundCount) {
+    const evenSize = Math.floor(total / roundCount);
+    const largerRoundCount = total % roundCount;
+    capacities = Array.from({ length: roundCount }, (_, index) =>
+      evenSize + (index < largerRoundCount ? 1 : 0)
+    );
+  } else if (mergedRemainder) {
+    capacities = Array(Math.floor(total / 6)).fill(6);
+    capacities[capacities.length - 1] += remainder;
+  } else {
+    capacities = Array(Math.floor(total / 6)).fill(6);
+    if (remainder) capacities.push(remainder);
   }
-  state.game.running = false;
+
+  const rounds = capacities.map(() => []);
+  const hanziByRound = capacities.map(() => new Set());
+  const wordsByHanzi = new Map();
+  words.forEach(word => {
+    if (!wordsByHanzi.has(word.h)) wordsByHanzi.set(word.h, []);
+    wordsByHanzi.get(word.h).push(word);
+  });
+
+  wordsByHanzi.forEach((hanziWords, hanzi) => {
+    hanziWords.forEach(word => {
+      const roundIndex = rounds.findIndex((round, index) =>
+        round.length < capacities[index] && !hanziByRound[index].has(hanzi)
+      );
+      if (roundIndex < 0) {
+        throw new Error(`Không thể xếp từ "${hanzi}" vào vòng Ghép cặp mà không trùng Hán tự.`);
+      }
+      rounds[roundIndex].push(word);
+      hanziByRound[roundIndex].add(hanzi);
+    });
+  });
+
+  return rounds;
 }
 
-function updateGameHud() {
-  $("game-time").textContent = `${state.game.timeLeft}s`;
-  $("game-score").textContent = String(state.game.score);
-  $("game-combo").textContent = `x${state.game.combo}`;
+function formatMatchTime(milliseconds) {
+  const seconds = Math.floor(milliseconds / 1000);
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-function startGame() {
-  stopGameTimerOnly();
-  const pool = getGamePool();
-  if (pool.length < 4) {
-    $("game-stage").hidden = true;
-    $("game-result").hidden = false;
-    $("game-result").textContent = "Phạm vi chọn cần ít nhất 4 từ để chơi.";
+function getEntMatchElapsed() {
+  const match = state.ent.match;
+  return match.elapsedMs + (match.timerStartedAt ? Date.now() - match.timerStartedAt : 0);
+}
+
+function pauseEntMatch() {
+  const match = state.ent.match;
+  if (match.timerId) {
+    match.elapsedMs = getEntMatchElapsed();
+    clearInterval(match.timerId);
+    match.timerId = null;
+    match.timerStartedAt = 0;
+  }
+  if (match.advanceId) {
+    clearTimeout(match.advanceId);
+    match.advanceId = null;
+  }
+  if (match.wrongTimerId) {
+    clearTimeout(match.wrongTimerId);
+    match.wrongTimerId = null;
+  }
+  match.selectedLeft = null;
+  match.selectedRight = null;
+  match.locked = false;
+}
+
+function startEntMatchTimer() {
+  const match = state.ent.match;
+  if (match.completed || match.timerId) return;
+  match.timerStartedAt = Date.now();
+  updateEntMatchHud();
+  match.timerId = setInterval(updateEntMatchHud, 250);
+}
+
+function updateEntMatchHud() {
+  const match = state.ent.match;
+  $("match-timer").textContent = formatMatchTime(getEntMatchElapsed());
+  $("match-round").textContent = `Vòng ${Math.min(match.roundIdx + 1, match.rounds.length)}/${match.rounds.length}`;
+  const percent = match.totalPairs
+    ? Math.round((match.matchedTotal / match.totalPairs) * 100)
+    : 0;
+  $("match-pct").textContent = `${percent}%`;
+  $("match-progress-fill").style.width = `${percent}%`;
+  $("match-skip").hidden = match.completed;
+  $("match-finish").hidden = !match.completed;
+  $("match-complete-note").hidden = !match.completed;
+  if (match.completed) {
+    $("match-complete-note").textContent = match.matchedTotal === match.totalPairs
+      ? "Đã ghép xong tất cả các cặp."
+      : "Đã đến hết các vòng.";
+  }
+}
+
+function shuffleArray(items) {
+  for (let index = items.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [items[index], items[swapIndex]] = [items[swapIndex], items[index]];
+  }
+  return items;
+}
+
+function renderMatchRound() {
+  const match = state.ent.match;
+  const round = match.rounds[match.roundIdx] || [];
+  match.roundWords = round;
+  match.selectedLeft = null;
+  match.selectedRight = null;
+  match.locked = false;
+  $("match-left-col").replaceChildren();
+  $("match-right-col").replaceChildren();
+  $("match-complete-note").hidden = true;
+
+  const renderTile = (word, side) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "match-tile";
+    button.dataset.wordId = word.uid;
+    button.setAttribute("aria-label", side === "left" ? `${word.h} (${word.p})` : word.m);
+
+    if (side === "left") {
+      const han = document.createElement("span");
+      han.className = "match-han";
+      han.textContent = word.h;
+      const pin = document.createElement("span");
+      pin.className = "match-pin";
+      pin.textContent = `(${word.p})`;
+      pin.hidden = !$("match-show-pinyin").checked;
+      button.append(han, pin);
+    } else {
+      const mean = document.createElement("span");
+      mean.className = "match-mean";
+      mean.textContent = word.m;
+      button.appendChild(mean);
+    }
+
+    if (match.matchedInRound.has(word.uid)) {
+      button.classList.add("matched");
+      button.disabled = true;
+    }
+    button.onclick = () => selectMatchTile(side, word, button);
+    return button;
+  };
+
+  shuffleArray([...round]).forEach(word => {
+    $("match-left-col").appendChild(renderTile(word, "left"));
+  });
+  shuffleArray([...round]).forEach(word => {
+    $("match-right-col").appendChild(renderTile(word, "right"));
+  });
+
+  updateEntMatchHud();
+}
+
+function selectMatchTile(side, word, button) {
+  const match = state.ent.match;
+  if (match.locked || match.completed || button.disabled) return;
+  if (side === "left" && $("match-speak-select").checked) speak(word.h);
+
+  const field = side === "left" ? "selectedLeft" : "selectedRight";
+  if (match[field]) match[field].button.classList.remove("selected");
+  match[field] = { word, button };
+  button.classList.add("selected");
+
+  if (match.selectedLeft && match.selectedRight) resolveMatchSelection();
+}
+
+function resolveMatchSelection() {
+  const match = state.ent.match;
+  const left = match.selectedLeft;
+  const right = match.selectedRight;
+  match.locked = true;
+
+  if (left.word.uid === right.word.uid) {
+    match.matchedInRound.add(left.word.uid);
+    match.matchedTotal += 1;
+    match.correctCount += 1;
+    [left, right].forEach(selection => {
+      selection.button.classList.remove("selected");
+      selection.button.classList.add("matched");
+      selection.button.disabled = true;
+    });
+    match.selectedLeft = null;
+    match.selectedRight = null;
+
+    if (match.matchedInRound.size === match.roundWords.length) {
+      if (match.roundIdx + 1 < match.rounds.length) {
+        match.advanceId = setTimeout(() => {
+          match.advanceId = null;
+          advanceCompletedMatchRound();
+        }, 450);
+      } else {
+        completeEntMatch();
+      }
+    } else {
+      match.locked = false;
+    }
+    updateEntMatchHud();
     return;
   }
 
-  state.game.running = true;
-  state.game.timeLeft = 60;
-  state.game.score = 0;
-  state.game.combo = 0;
-  state.game.bestCombo = 0;
-  state.game.correct = 0;
-  state.game.total = 0;
-  state.game.pool = pool;
-  state.game.locked = false;
-
-  $("game-start").textContent = "Chơi lại";
-  $("game-result").hidden = true;
-  $("game-stage").hidden = false;
-  updateGameHud();
-  nextGameQuestion();
-
-  state.game.timerId = setInterval(() => {
-    state.game.timeLeft -= 1;
-    updateGameHud();
-    if (state.game.timeLeft <= 0) {
-      finishGame();
-    }
-  }, 1000);
+  match.wrongCount += 1;
+  [left.word, right.word].forEach(word => {
+    match.wrongByUid[word.uid] = (match.wrongByUid[word.uid] || 0) + 1;
+  });
+  left.button.classList.add("wrong");
+  right.button.classList.add("wrong");
+  match.wrongTimerId = setTimeout(() => {
+    left.button.classList.remove("wrong", "selected");
+    right.button.classList.remove("wrong", "selected");
+    match.selectedLeft = null;
+    match.selectedRight = null;
+    match.locked = false;
+    match.wrongTimerId = null;
+  }, 400);
+  updateEntMatchHud();
 }
 
-function nextGameQuestion() {
-  if (!state.game.running) return;
-  const pool = state.game.pool;
-  const target = pool[Math.floor(Math.random() * pool.length)];
-  state.game.current = target;
-  state.game.locked = false;
-
-  const distractorsPool = pool.length >= 4 ? pool : ALL_WORDS;
-  const chosenMeanings = new Set([target.m]);
-  const options = [{ m: target.m, isCorrect: true }];
-
-  let guard = 0;
-  while (options.length < 4 && guard < 200) {
-    guard++;
-    const cand = distractorsPool[Math.floor(Math.random() * distractorsPool.length)];
-    if (!chosenMeanings.has(cand.m)) {
-      chosenMeanings.add(cand.m);
-      options.push({ m: cand.m, isCorrect: false });
-    }
-  }
-  while (options.length < 4) {
-    const cand = ALL_WORDS[Math.floor(Math.random() * ALL_WORDS.length)];
-    if (!chosenMeanings.has(cand.m)) {
-      chosenMeanings.add(cand.m);
-      options.push({ m: cand.m, isCorrect: false });
-    }
-  }
-
-  for (let j = options.length - 1; j > 0; j--) {
-    const k = Math.floor(Math.random() * (j + 1));
-    [options[j], options[k]] = [options[k], options[j]];
-  }
-
-  $("game-hanzi").textContent = target.h;
-  $("game-meta").textContent = `HSK ${target.level} · ${target.bai}`;
-  $("game-feedback").textContent = "";
-
-  const optWrap = $("game-options");
-  optWrap.replaceChildren();
-  options.forEach(opt => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "game-opt";
-    btn.textContent = opt.m;
-    btn.onclick = () => handleGameAnswer(btn, opt.isCorrect, options);
-    optWrap.appendChild(btn);
-  });
+function completeEntMatch() {
+  const match = state.ent.match;
+  match.completed = true;
+  match.locked = false;
+  match.selectedLeft = null;
+  match.selectedRight = null;
+  pauseEntMatch();
+  updateEntMatchHud();
 }
 
-function handleGameAnswer(clickedBtn, isCorrect, options) {
-  if (!state.game.running || state.game.locked) return;
-  state.game.locked = true;
-  state.game.total += 1;
-
-  const buttons = [...$("game-options").querySelectorAll(".game-opt")];
-  buttons.forEach((b, idx) => {
-    b.disabled = true;
-    if (options[idx].isCorrect) b.classList.add("correct");
-  });
-
-  if (isCorrect) {
-    state.game.combo += 1;
-    state.game.bestCombo = Math.max(state.game.bestCombo, state.game.combo);
-    state.game.correct += 1;
-    const gained = 10 + state.game.combo * 2;
-    state.game.score += gained;
-    $("game-feedback").textContent = `Chính xác! +${gained} điểm (${state.game.current.p})`;
+function advanceEntMatchRound() {
+  const match = state.ent.match;
+  if (match.locked || match.completed) return;
+  if (match.roundIdx + 1 < match.rounds.length) {
+    match.roundIdx += 1;
+    match.matchedInRound = new Set();
+    renderMatchRound();
   } else {
-    clickedBtn.classList.add("wrong");
-    state.game.combo = 0;
-    $("game-feedback").textContent = `Chưa đúng — ${state.game.current.p}: ${state.game.current.m}`;
+    completeEntMatch();
   }
-
-  updateGameHud();
-  state.game.nextId = setTimeout(() => {
-    if (state.game.running) nextGameQuestion();
-  }, 750);
 }
 
-function finishGame() {
-  stopGameTimerOnly();
-  $("game-stage").hidden = true;
-  $("game-result").hidden = false;
-  $("game-result").replaceChildren();
+function advanceCompletedMatchRound() {
+  const match = state.ent.match;
+  if (match.roundIdx + 1 < match.rounds.length) {
+    match.roundIdx += 1;
+    match.matchedInRound = new Set();
+    renderMatchRound();
+  } else {
+    completeEntMatch();
+  }
+}
 
-  const title = document.createElement("h2");
-  title.textContent = `Hết giờ! Tổng điểm: ${state.game.score}`;
-  const detail = document.createElement("p");
-  detail.textContent = `Đúng ${state.game.correct}/${state.game.total} câu · Combo cao nhất: x${state.game.bestCombo}`;
-  $("game-result").append(title, detail);
+function startEntMatch() {
+  pauseEntMatch();
+  const words = getSelectedEntWords();
+  const rounds = buildMatchRounds(words);
+  state.ent.match = {
+    rounds,
+    roundIdx: 0,
+    roundWords: [],
+    totalPairs: words.length,
+    matchedTotal: 0,
+    correctCount: 0,
+    wrongCount: 0,
+    wrongByUid: {},
+    wordsByUid: new Map(words.map(word => [word.uid, word])),
+    matchedInRound: new Set(),
+    selectedLeft: null,
+    selectedRight: null,
+    locked: false,
+    completed: false,
+    elapsedMs: 0,
+    timerStartedAt: 0,
+    timerId: null,
+    advanceId: null,
+    wrongTimerId: null
+  };
+  showEntView("match");
+}
+
+function renderEntMatchResult() {
+  const match = state.ent.match;
+  const result = $("ent-match-result");
+  result.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Kết quả Ghép cặp";
+
+  const stats = document.createElement("div");
+  stats.className = "match-result-grid";
+  const attempts = match.correctCount + match.wrongCount;
+  const accuracy = attempts ? Math.round((match.correctCount / attempts) * 100) : 0;
+  [
+    ["Tổng thời gian", formatMatchTime(getEntMatchElapsed())],
+    ["Số lần ghép sai", String(match.wrongCount)],
+    ["Độ chính xác", `${accuracy}%`]
+  ].forEach(([label, value]) => {
+    const box = document.createElement("div");
+    box.className = "match-result-box";
+    const name = document.createElement("div");
+    name.className = "match-result-label";
+    name.textContent = label;
+    const stat = document.createElement("div");
+    stat.className = "match-result-val";
+    stat.textContent = value;
+    box.append(name, stat);
+    stats.appendChild(box);
+  });
+
+  const wrongHeading = document.createElement("h3");
+  wrongHeading.textContent = "Từ ghép sai nhiều nhất";
+  const wrongList = document.createElement("div");
+  wrongList.className = "match-wrong-list";
+  const wrongWords = Object.entries(match.wrongByUid)
+    .sort((a, b) => b[1] - a[1])
+    .map(([uid, count]) => ({ word: match.wordsByUid.get(uid), count }))
+    .filter(entry => entry.word);
+
+  if (!wrongWords.length) {
+    const empty = document.createElement("p");
+    empty.className = "ink-sub";
+    empty.textContent = "Không có từ ghép sai.";
+    wrongList.appendChild(empty);
+  } else {
+    wrongWords.forEach(({ word, count }) => {
+      const item = document.createElement("div");
+      item.className = "match-wrong-item";
+      const wordText = document.createElement("span");
+      wordText.className = "match-mean";
+      wordText.textContent = `${word.h} (${word.p}) · ${word.m}`;
+      const wrongCount = document.createElement("span");
+      wrongCount.className = "match-wrong-count";
+      wrongCount.textContent = `${count} lần`;
+      item.append(wordText, wrongCount);
+      wrongList.appendChild(item);
+    });
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "row";
+  const replay = document.createElement("button");
+  replay.id = "match-replay";
+  replay.type = "button";
+  replay.className = "seal-btn primary";
+  replay.textContent = "Chơi lại";
+  replay.onclick = startEntMatch;
+  const chooseLesson = document.createElement("button");
+  chooseLesson.id = "match-new-selection";
+  chooseLesson.type = "button";
+  chooseLesson.className = "seal-btn";
+  chooseLesson.textContent = "Chọn bài khác";
+  chooseLesson.onclick = () => showEntView("setup");
+  actions.append(replay, chooseLesson);
+
+  result.append(heading, stats, wrongHeading, wrongList, actions);
+}
+
+function renderEntTopics() {
+  const level = state.ent.level;
+  const topics = getTopicsForLevel(level);
+  const allWords = WORDS_BY_LEVEL[level] || [];
+  const choices = [
+    { id: "all", title: "Tất cả", count: allWords.length },
+    ...topics
+  ];
+  const grid = $("ent-topic-grid");
+  grid.replaceChildren();
+
+  choices.forEach((topic, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "roadmap-item ent-topic-card" + (state.ent.topicId === topic.id ? " selected" : "");
+    card.setAttribute("aria-pressed", String(state.ent.topicId === topic.id));
+
+    const left = document.createElement("div");
+    left.className = "roadmap-item-left";
+
+    const code = document.createElement("div");
+    code.className = "roadmap-code";
+    code.textContent = topic.id === "all" ? "TOÀN BỘ" : `BÀI ${String(index).padStart(2, "0")}`;
+
+    const title = document.createElement("div");
+    title.className = "roadmap-title";
+    title.textContent = topic.id === "all"
+      ? "Tất cả bài"
+      : `Bài ${index}: ${topic.title}`;
+
+    const count = document.createElement("div");
+    count.className = "roadmap-count";
+    count.textContent = `${topic.count} từ`;
+
+    left.append(code, title);
+    card.append(left, count);
+    card.onclick = () => {
+      state.ent.topicId = topic.id;
+      renderEntTopics();
+    };
+    grid.appendChild(card);
+  });
+
+  const selected = choices.find(topic => topic.id === state.ent.topicId) || choices[0];
+  const selectedIndex = topics.findIndex(topic => topic.id === selected.id) + 1;
+  const selectedLabel = selected.id === "all"
+    ? "Tất cả bài"
+    : `Bài ${selectedIndex}: ${selected.title}`;
+  $("ent-selected-summary").textContent = `HSK ${level} · ${selectedLabel} · ${selected.count} từ`;
 }
 
 // ---------- Auth & Boot ----------
@@ -928,12 +1276,13 @@ async function handleSignedIn(user) {
 }
 
 function handleSignedOut() {
-  stopGameTimerOnly();
+  pauseEntMatch();
   closeVocabModal();
   state.user = null;
   state.known = {};
   state.activePage = "home";
   state.homeView = "overview";
+  state.ent.view = "mode";
   state.flashLevel = 1;
   state.flashLesson = "all";
   $("level").value = "1";
@@ -1112,13 +1461,72 @@ function bindEvents() {
     renderFlashcard();
   };
 
-  // Game events
-  $("game-level").onchange = e => {
-    populateLessonSelect($("game-lesson"), e.target.value, false);
+  $("ent-choose-flash").onclick = () => {
+    state.ent.mode = "flash";
+    state.ent.level = 1;
+    state.ent.topicId = "all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.level === "1");
+    });
+    showEntView("setup");
   };
-  $("game-start").onclick = startGame;
-  $("game-speak").onclick = () => {
-    if (state.game.current) speak(state.game.current.h);
+  $("ent-choose-match").onclick = () => {
+    state.ent.mode = "match";
+    state.ent.level = 1;
+    state.ent.topicId = "all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.level === "1");
+    });
+    showEntView("setup");
+  };
+  $("ent-setup-back").onclick = () => showEntView("mode");
+  $("ent-flash-back").onclick = () => showEntView("setup");
+  document.querySelectorAll(".ent-level-btn").forEach(btn => {
+    btn.onclick = () => {
+      state.ent.level = Number(btn.dataset.level);
+      state.ent.topicId = "all";
+      document.querySelectorAll(".ent-level-btn").forEach(levelBtn => {
+        levelBtn.classList.toggle("active", levelBtn === btn);
+      });
+      renderEntTopics();
+    };
+  });
+  $("ent-start-btn").onclick = () => {
+    if (state.ent.mode === "flash") {
+      prepareEntFlashWords();
+      showEntView("flash");
+    } else {
+      startEntMatch();
+    }
+  };
+  $("ent-card").onclick = () => {
+    state.ent.flipped = !state.ent.flipped;
+    renderFlashcard(state.ent);
+  };
+  $("ent-card").onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      state.ent.flipped = !state.ent.flipped;
+      renderFlashcard(state.ent);
+    }
+  };
+  $("ent-prev").onclick = () => goFlash(-1, state.ent);
+  $("ent-next").onclick = () => goFlash(1, state.ent);
+  $("ent-listen").onclick = () => {
+    const word = state.ent.flashWords[state.ent.flashIndex];
+    if (word) speak(word.h);
+  };
+  $("ent-know").onclick = () => markFlashKnown(state.ent);
+  $("ent-shuffle").onclick = () => shuffleFlash(state.ent);
+  $("ent-reset").onclick = () => resetFlashProgress(state.ent);
+  $("ent-match-back").onclick = () => showEntView("setup");
+  $("match-restart").onclick = startEntMatch;
+  $("match-skip").onclick = advanceEntMatchRound;
+  $("match-finish").onclick = () => showEntView("result");
+  $("match-show-pinyin").onchange = e => {
+    document.querySelectorAll(".match-pin").forEach(pin => {
+      pin.hidden = !e.target.checked;
+    });
   };
 
   document.addEventListener("keydown", e => {
@@ -1132,7 +1540,6 @@ function bindEvents() {
 function initSelectors() {
   populateLessonSelect($("lesson"), "1", true);
   populateLessonSelect($("vocab-lesson"), "all", false);
-  populateLessonSelect($("game-lesson"), "1", false);
   refreshFlashWords();
 }
 
