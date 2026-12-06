@@ -14,6 +14,10 @@ const TOPICS_MAP = typeof TOPIC_NAMES !== "undefined" ? TOPIC_NAMES : {};
 const H1_TOPICS = typeof HSK1_TOPICS !== "undefined" ? HSK1_TOPICS : [];
 const H2_TOPICS = typeof HSK2_TOPICS !== "undefined" ? HSK2_TOPICS : [];
 
+function levelDisplayName(level) {
+  return level === 3 ? "HSK 3 · Giáo trình" : `HSK ${level}`;
+}
+
 const WORDS_BY_LEVEL = {
   1: (typeof HSK1 !== "undefined" ? HSK1 : []).map((w, idx) => {
     const topicId = H1_TOPICS[idx] || "01";
@@ -22,9 +26,19 @@ const WORDS_BY_LEVEL = {
   2: (typeof HSK2 !== "undefined" ? HSK2 : []).map((w, idx) => {
     const topicId = H2_TOPICS[idx] || "01";
     return { ...w, uid: `2-${idx}`, level: 2, topicId, topicName: TOPICS_MAP[topicId] || "" };
+  }),
+  3: (typeof HSK3 !== "undefined" ? HSK3 : []).map((w, idx) => {
+    const topicId = String(w.bai);
+    return {
+      ...w,
+      uid: `3-${idx}`,
+      level: 3,
+      topicId,
+      topicName: HSK3_LESSONS[w.bai]?.vi || ""
+    };
   })
 };
-const ALL_WORDS = [...WORDS_BY_LEVEL[1], ...WORDS_BY_LEVEL[2]];
+const ALL_WORDS = [...WORDS_BY_LEVEL[1], ...WORDS_BY_LEVEL[2], ...WORDS_BY_LEVEL[3]];
 
 const HSK_GROUPS = [
   {
@@ -51,10 +65,10 @@ const HSK_GROUPS = [
       },
       {
         level: 3,
-        title: "HSK 3",
-        desc: "Sắp ra mắt",
+        title: "HSK 3 · Giáo trình",
+        desc: "Từ vựng theo 18 bài của giáo trình New HSK Course 3. (483 từ)",
         img: "images/sach-hsk3.png",
-        available: false
+        available: true
       }
     ]
   },
@@ -177,7 +191,9 @@ function formatAuthError(err) {
 }
 
 function wordKey(w) {
-  return `${w.level}:${w.h}|${w.p}`;
+  return w.level === 3
+    ? `3:${w.h}|${w.p}|${w.m}`
+    : `${w.level}:${w.h}|${w.p}`;
 }
 
 function isKnown(w) {
@@ -270,11 +286,35 @@ function populateLessonSelect(selectEl, levelVal, includeCount) {
   allOpt.textContent = includeCount ? `Tất cả (${pool.length} từ)` : "Tất cả bài";
   selectEl.appendChild(allOpt);
 
-  LESSONS.forEach(bai => {
-    const count = pool.filter(w => w.bai === bai).length;
+  const lessonOptions = levelVal === "3"
+    ? Object.keys(HSK3_LESSONS).map(bai => ({
+        value: `3-${bai}`,
+        label: `Bài ${bai}`,
+        count: pool.filter(w => w.level === 3 && String(w.bai) === bai).length
+      }))
+    : levelVal === "all"
+      ? [
+          ...LESSONS.map(bai => ({
+            value: bai,
+            label: bai,
+            count: pool.filter(w => w.level !== 3 && w.bai === bai).length
+          })),
+          ...Object.keys(HSK3_LESSONS).map(bai => ({
+            value: `3-${bai}`,
+            label: `HSK 3 · Bài ${bai}`,
+            count: pool.filter(w => w.level === 3 && String(w.bai) === bai).length
+          }))
+        ]
+      : LESSONS.map(bai => ({
+          value: bai,
+          label: bai,
+          count: pool.filter(w => w.bai === bai).length
+        }));
+
+  lessonOptions.forEach(({ value, label, count }) => {
     const opt = document.createElement("option");
-    opt.value = bai;
-    opt.textContent = includeCount ? `${bai} (${count} từ)` : bai;
+    opt.value = value;
+    opt.textContent = includeCount ? `${label} (${count} từ)` : label;
     selectEl.appendChild(opt);
   });
 
@@ -477,6 +517,14 @@ function getTopicsForLevel(level) {
   words.forEach(w => {
     counts.set(w.topicId, (counts.get(w.topicId) || 0) + 1);
   });
+  if (level === 3) {
+    return Object.entries(HSK3_LESSONS).map(([id, lesson]) => ({
+      id,
+      title: lesson.zh,
+      subtitle: lesson.vi,
+      count: counts.get(id) || 0
+    }));
+  }
   return Object.keys(TOPICS_MAP)
     .sort()
     .filter(id => counts.has(id))
@@ -492,8 +540,10 @@ function renderRoadmap() {
   const words = WORDS_BY_LEVEL[level] || [];
   const topics = getTopicsForLevel(level);
 
-  $("roadmap-title").textContent = `Lộ trình HSK ${level}`;
-  $("roadmap-sub").textContent = `${topics.length} bài · ${words.length} từ vựng chuẩn HSK 3.0`;
+  $("roadmap-title").textContent = `Lộ trình ${levelDisplayName(level)}`;
+  $("roadmap-sub").textContent = level === 3
+    ? `${topics.length} bài · ${words.length} từ vựng giáo trình New HSK Course 3`
+    : `${topics.length} bài · ${words.length} từ vựng chuẩn HSK 3.0`;
 
   const listEl = $("roadmap-list");
   listEl.replaceChildren();
@@ -515,6 +565,12 @@ function renderRoadmap() {
     title.textContent = t.title;
 
     left.append(code, title);
+    if (t.subtitle) {
+      const subtitle = document.createElement("div");
+      subtitle.className = "roadmap-subtitle";
+      subtitle.textContent = t.subtitle;
+      left.appendChild(subtitle);
+    }
 
     const count = document.createElement("div");
     count.className = "roadmap-count";
@@ -532,12 +588,15 @@ function renderRoadmap() {
 function renderTopicDetail() {
   const level = state.roadmapLevel;
   const topicId = state.activeTopicId;
-  const topicTitle = TOPICS_MAP[topicId] || "";
+  const topic = getTopicsForLevel(level).find(item => item.id === topicId);
+  const topicTitle = topic?.title || TOPICS_MAP[topicId] || "";
   const words = (WORDS_BY_LEVEL[level] || []).filter(w => w.topicId === topicId);
 
-  const lessonNumber = getTopicsForLevel(level).findIndex(topic => topic.id === topicId) + 1;
+  const lessonNumber = getTopicsForLevel(level).findIndex(item => item.id === topicId) + 1;
   $("topic-title").textContent = `Bài ${lessonNumber}: ${topicTitle}`;
-  $("topic-sub").textContent = `HSK ${level} · ${words.length} từ vựng`;
+  $("topic-sub").textContent = level === 3
+    ? `${levelDisplayName(level)} · ${words.length} từ vựng · ${topic?.subtitle || ""}`
+    : `HSK ${level} · ${words.length} từ vựng`;
 
   const listEl = $("topic-word-list");
   listEl.replaceChildren();
@@ -602,7 +661,7 @@ function refreshFlashWords() {
   state.flashWords =
     state.flashLesson === "all"
       ? [...list]
-      : list.filter(w => w.bai === state.flashLesson);
+      : list.filter(w => (w.level === 3 ? `3-${w.bai}` : w.bai) === state.flashLesson);
   state.flashIndex = 0;
   state.flipped = false;
 }
@@ -630,6 +689,12 @@ function renderFlashcard(flashState = state) {
   second.textContent = flashState.flipped ? w.m : "Bấm để xem nghĩa";
 
   c.append(first, second);
+  if (flashState.flipped && w.t) {
+    const type = document.createElement("div");
+    type.className = "flash-type";
+    type.textContent = w.t;
+    c.appendChild(type);
+  }
 
   const knownCount = list.filter(isKnown).length;
   progress.textContent = `Thẻ ${flashState.flashIndex + 1}/${list.length} · Đã thuộc ${knownCount}/${list.length}`;
@@ -681,7 +746,7 @@ function renderVocabList() {
     levelVal === "all" ? ALL_WORDS : WORDS_BY_LEVEL[Number(levelVal)] || [];
 
   const filtered = basePool.filter(w => {
-    if (lessonVal !== "all" && w.bai !== lessonVal) return false;
+    if (lessonVal !== "all" && (w.level === 3 ? `3-${w.bai}` : w.bai) !== lessonVal) return false;
     if (!qRaw) return true;
     return (
       w.h.includes(qRaw) ||
@@ -713,7 +778,9 @@ function renderVocabList() {
 
     const bLevel = document.createElement("span");
     bLevel.className = "badge";
-    bLevel.textContent = `HSK ${w.level} · ${w.bai}`;
+    bLevel.textContent = w.level === 3
+      ? `HSK 3 · Giáo trình · Bài ${w.bai}`
+      : `HSK ${w.level} · ${w.bai}`;
     badges.appendChild(bLevel);
 
     if (isKnown(w)) {
@@ -751,15 +818,17 @@ function openVocabModal(w) {
   meta.replaceChildren();
   const b1 = document.createElement("span");
   b1.className = "badge";
-  b1.textContent = `HSK ${w.level}`;
+  b1.textContent = levelDisplayName(w.level);
   const b2 = document.createElement("span");
   b2.className = "badge";
-  b2.textContent = w.bai;
+  b2.textContent = w.level === 3 ? `Bài ${w.bai}` : w.bai;
   meta.append(b1, b2);
   if (w.topicName) {
     const b3 = document.createElement("span");
     b3.className = "badge";
-    b3.textContent = `Chuyên đề ${w.topicId}: ${w.topicName}`;
+    b3.textContent = w.level === 3
+      ? `Bài học: ${w.topicName}`
+      : `Chuyên đề ${w.topicId}: ${w.topicName}`;
     meta.appendChild(b3);
   }
 
@@ -1244,6 +1313,12 @@ function renderEntTopics() {
     count.textContent = `${topic.count} từ`;
 
     left.append(code, title);
+    if (topic.subtitle) {
+      const subtitle = document.createElement("div");
+      subtitle.className = "roadmap-subtitle";
+      subtitle.textContent = topic.subtitle;
+      left.appendChild(subtitle);
+    }
     card.append(left, count);
     card.onclick = () => {
       state.ent.topicId = topic.id;
@@ -1257,7 +1332,7 @@ function renderEntTopics() {
   const selectedLabel = selected.id === "all"
     ? "Tất cả bài"
     : `Bài ${selectedIndex}: ${selected.title}`;
-  $("ent-selected-summary").textContent = `HSK ${level} · ${selectedLabel} · ${selected.count} từ`;
+  $("ent-selected-summary").textContent = `${levelDisplayName(level)} · ${selectedLabel} · ${selected.count} từ`;
 }
 
 // ---------- Auth & Boot ----------

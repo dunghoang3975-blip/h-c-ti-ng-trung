@@ -609,6 +609,13 @@ input[type="text"] {
   margin-top: 2px;
 }
 
+.roadmap-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
 .roadmap-count {
   font-size: 13px;
   font-weight: 600;
@@ -703,6 +710,12 @@ input[type="text"] {
 
 .nghia {
   font-size: 22px;
+}
+
+.flash-type {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .hint {
@@ -1160,6 +1173,10 @@ input[type="text"] {
 
 .ink-flashcard .nghia {
   color: var(--ink-cream);
+}
+
+.ink-flashcard .flash-type {
+  color: var(--ink-muted);
 }
 
 .ink-flashcard .hint {
