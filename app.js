@@ -15,7 +15,9 @@ const H1_TOPICS = typeof HSK1_TOPICS !== "undefined" ? HSK1_TOPICS : [];
 const H2_TOPICS = typeof HSK2_TOPICS !== "undefined" ? HSK2_TOPICS : [];
 
 function levelDisplayName(level) {
-  return level === 3 ? "HSK 3 · Giáo trình" : `HSK ${level}`;
+  if (level === 3) return "HSK 3 · Giáo trình";
+  if (level === 4) return "HSK 4 · Giáo trình";
+  return `HSK ${level}`;
 }
 
 const WORDS_BY_LEVEL = {
@@ -36,9 +38,19 @@ const WORDS_BY_LEVEL = {
       topicId,
       topicName: HSK3_LESSONS[w.bai]?.vi || ""
     };
+  }),
+  4: (typeof HSK4 !== "undefined" ? HSK4 : []).map((w, idx) => {
+    const topicId = String(w.bai);
+    return {
+      ...w,
+      uid: `4-${idx}`,
+      level: 4,
+      topicId,
+      topicName: HSK4_LESSONS[w.bai]?.vi || ""
+    };
   })
 };
-const ALL_WORDS = [...WORDS_BY_LEVEL[1], ...WORDS_BY_LEVEL[2], ...WORDS_BY_LEVEL[3]];
+const ALL_WORDS = [...WORDS_BY_LEVEL[1], ...WORDS_BY_LEVEL[2], ...WORDS_BY_LEVEL[3], ...WORDS_BY_LEVEL[4]];
 
 const HSK_GROUPS = [
   {
@@ -80,7 +92,7 @@ const HSK_GROUPS = [
     desc: "Phát triển khả năng đọc hiểu, thảo luận công việc và chủ đề xã hội.",
     soon: false,
     cards: [
-      { level: 4, title: "HSK 4", desc: "Sắp ra mắt", img: "images/sach-hsk4.png", available: false },
+      { level: 4, title: "HSK 4 · Giáo trình", desc: "Từ vựng theo 9 chuyên đề của giáo trình Tân HSK 4. (655 từ)", img: "images/sach-hsk4.png", available: true },
       { level: 5, title: "HSK 5", desc: "Sắp ra mắt", img: "images/sach-hsk5.png", available: false },
       { level: 6, title: "HSK 6", desc: "Sắp ra mắt", img: "images/sach-hsk6.png", available: false }
     ]
@@ -191,9 +203,13 @@ function formatAuthError(err) {
 }
 
 function wordKey(w) {
-  return w.level === 3
-    ? `3:${w.h}|${w.p}|${w.m}`
+  return w.level === 3 || w.level === 4
+    ? `${w.level}:${w.h}|${w.p}|${w.m}`
     : `${w.level}:${w.h}|${w.p}`;
+}
+
+function lessonKey(w) {
+  return w.level === 3 || w.level === 4 ? `${w.level}-${w.bai}` : w.bai;
 }
 
 function isKnown(w) {
@@ -292,24 +308,35 @@ function populateLessonSelect(selectEl, levelVal, includeCount) {
         label: `Bài ${bai}`,
         count: pool.filter(w => w.level === 3 && String(w.bai) === bai).length
       }))
-    : levelVal === "all"
-      ? [
-          ...LESSONS.map(bai => ({
+    : levelVal === "4"
+      ? Object.keys(HSK4_LESSONS).map(bai => ({
+          value: `4-${bai}`,
+          label: `Bài ${bai}`,
+          count: pool.filter(w => w.level === 4 && String(w.bai) === bai).length
+        }))
+      : levelVal === "all"
+        ? [
+            ...LESSONS.map(bai => ({
+              value: bai,
+              label: bai,
+              count: pool.filter(w => w.level < 3 && w.bai === bai).length
+            })),
+            ...Object.keys(HSK3_LESSONS).map(bai => ({
+              value: `3-${bai}`,
+              label: `HSK 3 · Bài ${bai}`,
+              count: pool.filter(w => w.level === 3 && String(w.bai) === bai).length
+            })),
+            ...Object.keys(HSK4_LESSONS).map(bai => ({
+              value: `4-${bai}`,
+              label: `HSK 4 · Bài ${bai}`,
+              count: pool.filter(w => w.level === 4 && String(w.bai) === bai).length
+            }))
+          ]
+        : LESSONS.map(bai => ({
             value: bai,
             label: bai,
-            count: pool.filter(w => w.level !== 3 && w.bai === bai).length
-          })),
-          ...Object.keys(HSK3_LESSONS).map(bai => ({
-            value: `3-${bai}`,
-            label: `HSK 3 · Bài ${bai}`,
-            count: pool.filter(w => w.level === 3 && String(w.bai) === bai).length
-          }))
-        ]
-      : LESSONS.map(bai => ({
-          value: bai,
-          label: bai,
-          count: pool.filter(w => w.bai === bai).length
-        }));
+            count: pool.filter(w => w.bai === bai).length
+          }));
 
   lessonOptions.forEach(({ value, label, count }) => {
     const opt = document.createElement("option");
@@ -525,6 +552,13 @@ function getTopicsForLevel(level) {
       count: counts.get(id) || 0
     }));
   }
+  if (level === 4) {
+    return Object.entries(HSK4_LESSONS).map(([id, lesson]) => ({
+      id,
+      title: lesson.vi,
+      count: counts.get(id) || 0
+    }));
+  }
   return Object.keys(TOPICS_MAP)
     .sort()
     .filter(id => counts.has(id))
@@ -543,7 +577,9 @@ function renderRoadmap() {
   $("roadmap-title").textContent = `Lộ trình ${levelDisplayName(level)}`;
   $("roadmap-sub").textContent = level === 3
     ? `${topics.length} bài · ${words.length} từ vựng giáo trình New HSK Course 3`
-    : `${topics.length} bài · ${words.length} từ vựng chuẩn HSK 3.0`;
+    : level === 4
+      ? `${topics.length} bài · ${words.length} từ vựng giáo trình Tân HSK 4`
+      : `${topics.length} bài · ${words.length} từ vựng chuẩn HSK 3.0`;
 
   const listEl = $("roadmap-list");
   listEl.replaceChildren();
@@ -596,7 +632,9 @@ function renderTopicDetail() {
   $("topic-title").textContent = `Bài ${lessonNumber}: ${topicTitle}`;
   $("topic-sub").textContent = level === 3
     ? `${levelDisplayName(level)} · ${words.length} từ vựng · ${topic?.subtitle || ""}`
-    : `HSK ${level} · ${words.length} từ vựng`;
+    : level === 4
+      ? `${levelDisplayName(level)} · ${words.length} từ vựng · ${topic?.title || ""}`
+      : `HSK ${level} · ${words.length} từ vựng`;
 
   const listEl = $("topic-word-list");
   listEl.replaceChildren();
@@ -661,7 +699,7 @@ function refreshFlashWords() {
   state.flashWords =
     state.flashLesson === "all"
       ? [...list]
-      : list.filter(w => (w.level === 3 ? `3-${w.bai}` : w.bai) === state.flashLesson);
+      : list.filter(w => lessonKey(w) === state.flashLesson);
   state.flashIndex = 0;
   state.flipped = false;
 }
@@ -693,6 +731,12 @@ function renderFlashcard(flashState = state) {
     const type = document.createElement("div");
     type.className = "flash-type";
     type.textContent = w.t;
+    if (w.nguon) {
+      const source = document.createElement("span");
+      source.className = "flash-source";
+      source.textContent = ` · ${w.nguon}`;
+      type.appendChild(source);
+    }
     c.appendChild(type);
   }
 
@@ -746,7 +790,7 @@ function renderVocabList() {
     levelVal === "all" ? ALL_WORDS : WORDS_BY_LEVEL[Number(levelVal)] || [];
 
   const filtered = basePool.filter(w => {
-    if (lessonVal !== "all" && (w.level === 3 ? `3-${w.bai}` : w.bai) !== lessonVal) return false;
+    if (lessonVal !== "all" && lessonKey(w) !== lessonVal) return false;
     if (!qRaw) return true;
     return (
       w.h.includes(qRaw) ||
@@ -778,8 +822,8 @@ function renderVocabList() {
 
     const bLevel = document.createElement("span");
     bLevel.className = "badge";
-    bLevel.textContent = w.level === 3
-      ? `HSK 3 · Giáo trình · Bài ${w.bai}`
+    bLevel.textContent = w.level === 3 || w.level === 4
+      ? `${levelDisplayName(w.level)} · Bài ${w.bai}`
       : `HSK ${w.level} · ${w.bai}`;
     badges.appendChild(bLevel);
 
@@ -821,7 +865,7 @@ function openVocabModal(w) {
   b1.textContent = levelDisplayName(w.level);
   const b2 = document.createElement("span");
   b2.className = "badge";
-  b2.textContent = w.level === 3 ? `Bài ${w.bai}` : w.bai;
+  b2.textContent = w.level === 3 || w.level === 4 ? `Bài ${w.bai}` : w.bai;
   meta.append(b1, b2);
   if (w.topicName) {
     const b3 = document.createElement("span");

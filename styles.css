@@ -718,6 +718,11 @@ input[type="text"] {
   font-size: 14px;
 }
 
+.flash-source {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .hint {
   color: var(--muted);
   font-size: 14px;
@@ -1179,6 +1184,10 @@ input[type="text"] {
   color: var(--ink-muted);
 }
 
+.ink-flashcard .flash-source {
+  color: var(--ink-muted);
+}
+
 .ink-flashcard .hint {
   color: var(--ink-muted);
 }
@@ -1353,11 +1362,13 @@ input[type="text"] {
 }
 
 .match-han {
+  max-width: 100%;
   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--ink-cream);
+  overflow-wrap: anywhere;
 }
 
 .match-pin {
