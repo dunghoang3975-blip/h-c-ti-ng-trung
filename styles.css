@@ -100,7 +100,7 @@ input[type="text"] {
   background-color: var(--bg);
   background-image:
     linear-gradient(rgba(7, 10, 15, 0.32), rgba(7, 10, 15, 0.32)),
-    url("images/bg-login.png.png");
+    url("images/bg-login.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -177,10 +177,10 @@ input[type="text"] {
 .app-shell {
   min-height: 100vh;
   display: flex;
-  background-color: var(--bg);
+  background-color: transparent;
   background-image:
-    linear-gradient(rgba(8, 11, 16, 0.32), rgba(8, 11, 16, 0.32)),
-    url("images/bg-dashboard.png.png");
+    linear-gradient(rgba(15, 13, 11, 0.35), rgba(15, 13, 11, 0.35)),
+    url("images/bg-dashboard.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -860,6 +860,15 @@ input[type="text"] {
   box-shadow: var(--shadow);
   position: relative;
   text-align: center;
+}
+
+.hsk-card,
+.roadmap-item,
+.topic-word-card,
+.card,
+.vocab-item,
+.modal-card {
+  backdrop-filter: blur(8px);
 }
 
 .modal-close {
