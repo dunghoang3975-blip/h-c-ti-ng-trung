@@ -400,7 +400,12 @@ function navigate(page) {
   if (!state.user) return; // Chưa đăng nhập thì không vào được trang nào
   state.activePage = page;
 
-  if (page !== "game") pauseEntMatch();
+  if (page !== "game") {
+    pauseEntMatch();
+    window.setMeaningGameActive?.(false);
+  } else if (state.ent.view === "meaning") {
+    window.setMeaningGameActive?.(true);
+  }
 
   document.querySelectorAll(".nav-item").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.page === page);
@@ -895,14 +900,21 @@ function closeVocabModal() {
 // ---------- 3. Giải trí: Chọn chế độ và bài ----------
 function showEntView(view) {
   if (view !== "match") pauseEntMatch();
+  window.setMeaningGameActive?.(view === "meaning" && state.activePage === "game");
   state.ent.view = view;
   $("ent-mode-view").hidden = view !== "mode";
   $("ent-setup-view").hidden = view !== "setup";
   $("ent-flash-view").hidden = view !== "flash";
   $("ent-match-view").hidden = !["match", "result"].includes(view);
+  $("ent-meaning-view").hidden = view !== "meaning";
 
   if (view === "setup") {
-    $("ent-setup-mode-label").textContent = state.ent.mode === "flash" ? "Flashcard" : "Ghép cặp";
+    $("ent-setup-mode-label").textContent = {
+      flash: "Flashcard",
+      match: "Ghép cặp",
+      meaning: "Chọn nghĩa",
+      survival: "Sinh tồn 3 mạng"
+    }[state.ent.mode] || "Giải trí";
     renderEntTopics();
   } else if (view === "flash") {
     $("ent-flash-title").textContent = $("ent-selected-summary").textContent;
@@ -1399,6 +1411,7 @@ async function handleSignedIn(user) {
 
 function handleSignedOut() {
   pauseEntMatch();
+  window.setMeaningGameActive?.(false);
   closeVocabModal();
   state.user = null;
   state.known = {};
@@ -1601,6 +1614,24 @@ function bindEvents() {
     });
     showEntView("setup");
   };
+  $("ent-choose-meaning").onclick = () => {
+    state.ent.mode = "meaning";
+    state.ent.level = 1;
+    state.ent.topicId = "all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.level === "1");
+    });
+    showEntView("setup");
+  };
+  $("ent-choose-survival").onclick = () => {
+    state.ent.mode = "survival";
+    state.ent.level = 1;
+    state.ent.topicId = "all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.level === "1");
+    });
+    showEntView("setup");
+  };
   $("ent-setup-back").onclick = () => showEntView("mode");
   $("ent-flash-back").onclick = () => showEntView("setup");
   document.querySelectorAll(".ent-level-btn").forEach(btn => {
@@ -1617,8 +1648,25 @@ function bindEvents() {
     if (state.ent.mode === "flash") {
       prepareEntFlashWords();
       showEntView("flash");
-    } else {
+    } else if (state.ent.mode === "match") {
       startEntMatch();
+    } else {
+      showEntView("meaning");
+      const startGame = state.ent.mode === "survival"
+        ? window.startMeaningSurvival
+        : window.startMeaningGame;
+      if (typeof startGame !== "function") {
+        $("ent-meaning-view").textContent = "Không tải được game-nghia.js. Hãy tải lại trang.";
+        return;
+      }
+      startGame({
+        words: getSelectedEntWords(),
+        levelWords: WORDS_BY_LEVEL[state.ent.level] || [],
+        level: state.ent.level,
+        summary: $("ent-selected-summary").textContent,
+        host: $("ent-meaning-view"),
+        onChooseLesson: () => showEntView("setup")
+      });
     }
   };
   $("ent-card").onclick = () => {

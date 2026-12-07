@@ -156,7 +156,7 @@
         <div class="ink-arena">
           <div class="ink-header">
             <h1>Giải trí · Thủy mặc</h1>
-            <p class="ink-sub">Ôn luyện từ vựng qua Flashcard hoặc thử thách Ghép cặp theo từng bài</p>
+            <p class="ink-sub">Ôn từ vựng qua Flashcard, Ghép cặp và các trò trắc nghiệm theo từng bài</p>
           </div>
 
           <!-- Màn 1: Chọn chế độ chơi -->
@@ -172,6 +172,18 @@
                 <span class="ent-seal">配</span>
                 <span class="ent-mode-title">Ghép cặp</span>
                 <span class="ent-mode-desc">Chọn cấp độ và bài học cho thử thách ghép từ.</span>
+                <span class="ent-mode-cta">Chọn chế độ →</span>
+              </button>
+              <button id="ent-choose-meaning" class="ent-mode-card" type="button">
+                <span class="ent-seal">義</span>
+                <span class="ent-mode-title">Chọn nghĩa</span>
+                <span class="ent-mode-desc">Nhận diện nghĩa hoặc chữ Hán qua câu hỏi trắc nghiệm.</span>
+                <span class="ent-mode-cta">Chọn chế độ →</span>
+              </button>
+              <button id="ent-choose-survival" class="ent-mode-card" type="button">
+                <span class="ent-seal">命</span>
+                <span class="ent-mode-title">Sinh tồn 3 mạng</span>
+                <span class="ent-mode-desc">Trả lời liên tục, giữ mạng và phá kỷ lục theo cấp HSK.</span>
                 <span class="ent-mode-cta">Chọn chế độ →</span>
               </button>
             </div>
@@ -269,6 +281,8 @@
             <div id="ent-match-result" class="match-result" hidden></div>
           </div>
 
+          <div id="ent-meaning-view" hidden></div>
+
         </div>
       </section>
 
@@ -299,6 +313,7 @@
   <script src="hsk3.js"></script>
   <script src="hsk4.js"></script>
   <script src="chuyen-de.js"></script>
+  <script type="module" src="game-nghia.js"></script>
   <script>
     (function () {
       if (window.location.protocol === "file:") {
