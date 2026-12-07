@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Học tiếng Trung · HSK 1, 2, 3 &amp; 4</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <!-- Màn hình đăng nhập bắt buộc -->
@@ -156,7 +156,7 @@
         <div class="ink-arena">
           <div class="ink-header">
             <h1>Giải trí · Thủy mặc</h1>
-            <p class="ink-sub">Ôn từ vựng qua Flashcard, Ghép cặp và các trò trắc nghiệm theo từng bài</p>
+            <p class="ink-sub">Ôn từ vựng qua Flashcard, Ghép cặp, câu đố và xếp nhóm theo từng bài</p>
           </div>
 
           <!-- Màn 1: Chọn chế độ chơi -->
@@ -184,6 +184,18 @@
                 <span class="ent-seal">命</span>
                 <span class="ent-mode-title">Sinh tồn 3 mạng</span>
                 <span class="ent-mode-desc">Trả lời liên tục, giữ mạng và phá kỷ lục theo cấp HSK.</span>
+                <span class="ent-mode-cta">Chọn chế độ →</span>
+              </button>
+              <button id="ent-choose-pinyin" class="ent-mode-card" type="button">
+                <span class="ent-seal">音</span>
+                <span class="ent-mode-title">Gõ Pinyin</span>
+                <span class="ent-mode-desc">Luyện gõ pinyin, phân biệt âm và thanh điệu.</span>
+                <span class="ent-mode-cta">Chọn chế độ →</span>
+              </button>
+              <button id="ent-choose-sort" class="ent-mode-card" type="button">
+                <span class="ent-seal">分</span>
+                <span class="ent-mode-title">Xếp từ vào nhóm</span>
+                <span class="ent-mode-desc">Phân loại từ theo chuyên đề hoặc bài học.</span>
                 <span class="ent-mode-cta">Chọn chế độ →</span>
               </button>
             </div>
@@ -282,6 +294,8 @@
           </div>
 
           <div id="ent-meaning-view" hidden></div>
+          <div id="ent-pinyin-view" hidden></div>
+          <div id="ent-sort-view" hidden></div>
 
         </div>
       </section>
@@ -314,6 +328,8 @@
   <script src="hsk4.js"></script>
   <script src="chuyen-de.js"></script>
   <script type="module" src="game-nghia.js"></script>
+  <script type="module" src="game-pinyin.js"></script>
+  <script type="module" src="game-xep.js"></script>
   <script>
     (function () {
       if (window.location.protocol === "file:") {
@@ -333,6 +349,6 @@
       }
     })();
   </script>
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>

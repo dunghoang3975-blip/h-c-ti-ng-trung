@@ -128,8 +128,8 @@ const state = {
   flipped: false,
   modalWord: null,
   ent: {
-    view: "mode", // "mode" | "setup" | "flash" | "match" | "result"
-    mode: "flash", // "flash" | "match"
+    view: "mode",
+    mode: "flash",
     level: 1,
     topicId: "all",
     flashWords: [],
@@ -403,8 +403,11 @@ function navigate(page) {
   if (page !== "game") {
     pauseEntMatch();
     window.setMeaningGameActive?.(false);
+    window.setSortGameActive?.(false);
   } else if (state.ent.view === "meaning") {
     window.setMeaningGameActive?.(true);
+  } else if (state.ent.view === "sort") {
+    window.setSortGameActive?.(true);
   }
 
   document.querySelectorAll(".nav-item").forEach(btn => {
@@ -901,19 +904,24 @@ function closeVocabModal() {
 function showEntView(view) {
   if (view !== "match") pauseEntMatch();
   window.setMeaningGameActive?.(view === "meaning" && state.activePage === "game");
+  window.setSortGameActive?.(view === "sort" && state.activePage === "game");
   state.ent.view = view;
   $("ent-mode-view").hidden = view !== "mode";
   $("ent-setup-view").hidden = view !== "setup";
   $("ent-flash-view").hidden = view !== "flash";
   $("ent-match-view").hidden = !["match", "result"].includes(view);
   $("ent-meaning-view").hidden = view !== "meaning";
+  $("ent-pinyin-view").hidden = view !== "pinyin";
+  $("ent-sort-view").hidden = view !== "sort";
 
   if (view === "setup") {
     $("ent-setup-mode-label").textContent = {
       flash: "Flashcard",
       match: "Ghép cặp",
       meaning: "Chọn nghĩa",
-      survival: "Sinh tồn 3 mạng"
+      survival: "Sinh tồn 3 mạng",
+      pinyin: "Gõ Pinyin",
+      sort: "Xếp từ vào nhóm"
     }[state.ent.mode] || "Giải trí";
     renderEntTopics();
   } else if (view === "flash") {
@@ -1412,6 +1420,7 @@ async function handleSignedIn(user) {
 function handleSignedOut() {
   pauseEntMatch();
   window.setMeaningGameActive?.(false);
+  window.setSortGameActive?.(false);
   closeVocabModal();
   state.user = null;
   state.known = {};
@@ -1632,6 +1641,24 @@ function bindEvents() {
     });
     showEntView("setup");
   };
+  $("ent-choose-pinyin").onclick = () => {
+    state.ent.mode = "pinyin";
+    state.ent.level = 1;
+    state.ent.topicId = "all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.level === "1");
+    });
+    showEntView("setup");
+  };
+  $("ent-choose-sort").onclick = () => {
+    state.ent.mode = "sort";
+    state.ent.level = 1;
+    state.ent.topicId = "all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.level === "1");
+    });
+    showEntView("setup");
+  };
   $("ent-setup-back").onclick = () => showEntView("mode");
   $("ent-flash-back").onclick = () => showEntView("setup");
   document.querySelectorAll(".ent-level-btn").forEach(btn => {
@@ -1650,6 +1677,32 @@ function bindEvents() {
       showEntView("flash");
     } else if (state.ent.mode === "match") {
       startEntMatch();
+    } else if (state.ent.mode === "pinyin") {
+      showEntView("pinyin");
+      if (typeof window.startPinyinGame !== "function") {
+        $("ent-pinyin-view").textContent = "Không tải được game-pinyin.js. Hãy tải lại trang.";
+        return;
+      }
+      window.startPinyinGame({
+        words: getSelectedEntWords(),
+        level: state.ent.level,
+        summary: $("ent-selected-summary").textContent,
+        host: $("ent-pinyin-view"),
+        onChooseLesson: () => showEntView("setup")
+      });
+    } else if (state.ent.mode === "sort") {
+      showEntView("sort");
+      if (typeof window.startSortGame !== "function") {
+        $("ent-sort-view").textContent = "Không tải được game-xep.js. Hãy tải lại trang.";
+        return;
+      }
+      window.startSortGame({
+        words: getSelectedEntWords(),
+        level: state.ent.level,
+        summary: $("ent-selected-summary").textContent,
+        host: $("ent-sort-view"),
+        onChooseLesson: () => showEntView("setup")
+      });
     } else {
       showEntView("meaning");
       const startGame = state.ent.mode === "survival"
