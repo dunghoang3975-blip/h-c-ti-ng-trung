@@ -1409,6 +1409,7 @@ async function handleSignedIn(user) {
   renderAvatar($("user-avatar"), user);
   renderAvatar($("mobile-avatar"), user);
 
+  showHomeView("overview");
   $("auth-screen").hidden = true;
   $("app-shell").hidden = false;
 

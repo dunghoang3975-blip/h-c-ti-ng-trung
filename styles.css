@@ -1006,11 +1006,14 @@ input[type="text"] {
 /* Màn 1: Chọn chế độ */
 .ent-mode-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 16px;
 }
 
 .ent-mode-card {
+  height: 100%;
+  min-width: 0;
   min-height: 180px;
   padding: 22px 20px;
   border-radius: 8px;
@@ -1952,6 +1955,10 @@ input[type="text"] {
 
 @media (max-width: 1024px) {
   .hsk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ent-mode-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
