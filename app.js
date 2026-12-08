@@ -734,7 +734,9 @@ function renderLessonGrammar(level, lessonNumber) {
     ? (typeof HSK1_GRAMMAR !== "undefined" ? HSK1_GRAMMAR[lessonNumber] : null)
     : level === 2
       ? (typeof HSK2_GRAMMAR !== "undefined" ? HSK2_GRAMMAR[lessonNumber] : null)
-      : null;
+      : level === 3
+        ? (typeof HSK3_GRAMMAR !== "undefined" ? HSK3_GRAMMAR[String(lessonNumber)] : null)
+        : null;
 
   if (!grammarData) {
     const empty = document.createElement("div");
@@ -809,7 +811,9 @@ function renderLessonReading(level, lessonNumber) {
     ? (typeof HSK1_READINGS !== "undefined" ? HSK1_READINGS[String(lessonNumber)] : null)
     : level === 2
       ? (typeof HSK2_READINGS !== "undefined" ? HSK2_READINGS[String(lessonNumber)] : null)
-      : null;
+      : level === 3
+        ? (typeof HSK3_READINGS !== "undefined" ? HSK3_READINGS[String(lessonNumber)] : null)
+        : null;
   const texts = readingData?.texts;
 
   if (!Array.isArray(texts) || texts.length === 0) {
