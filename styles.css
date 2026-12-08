@@ -709,6 +709,106 @@ input[type="text"] {
   text-align: center;
 }
 
+.reading-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.reading-pinyin-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid rgba(227, 196, 132, 0.42);
+  border-radius: 8px;
+  background: rgba(15, 20, 28, 0.72);
+  color: var(--label-gold);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reading-pinyin-toggle input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.lesson-reading-content {
+  display: grid;
+  gap: 14px;
+}
+
+.reading-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(227, 196, 132, 0.3);
+  border-radius: 13px;
+  background: rgba(15, 20, 28, 0.78);
+  box-shadow: var(--shadow);
+}
+
+.reading-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.reading-card-title {
+  margin: 0;
+  color: var(--title-red);
+  font-size: 17px;
+}
+
+.reading-listen-btn {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-color: rgba(227, 196, 132, 0.55);
+  color: var(--label-gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reading-block {
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.reading-block + .reading-block {
+  margin-top: 10px;
+}
+
+.reading-block h4 {
+  margin: 0 0 8px;
+  color: var(--label-gold);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.reading-chinese-text {
+  color: var(--ink);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 21px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.reading-speaker {
+  color: var(--label-gold);
+  font-weight: 800;
+}
+
+.reading-pinyin-text {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
 .grammar-lesson-title {
   margin: 0 0 14px;
   color: var(--label-gold);
@@ -2175,6 +2275,22 @@ input[type="text"] {
 
   .grammar-point-card {
     padding: 12px;
+  }
+
+  .reading-card {
+    padding: 12px;
+  }
+
+  .reading-card-header {
+    align-items: flex-start;
+  }
+
+  .reading-chinese-text {
+    font-size: 19px;
+  }
+
+  .reading-block {
+    padding: 10px;
   }
 
   .ent-mode-grid {

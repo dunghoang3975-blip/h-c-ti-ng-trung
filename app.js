@@ -122,6 +122,7 @@ const state = {
   roadmapLevel: 1,
   activeTopicId: null,
   activeLessonTab: "vocab",
+  readingPinyinVisible: true,
   flashLevel: 1,
   flashLesson: "all",
   flashWords: [],
@@ -225,8 +226,9 @@ function normalizeText(str) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-function speak(text) {
+function speak(text, queue = false) {
   if (!("speechSynthesis" in window) || !text) return;
+  if (!queue) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-CN";
   const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
@@ -234,7 +236,6 @@ function speak(text) {
     voices.find(v => v.lang === "zh-CN") ||
     voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh-cn"));
   if (zhVoice) u.voice = zhVoice;
-  speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
 
@@ -625,6 +626,7 @@ function renderRoadmap() {
     btn.onclick = () => {
       state.activeTopicId = t.id;
       state.activeLessonTab = "vocab";
+      state.readingPinyinVisible = true;
       showHomeView("topic");
     };
     listEl.appendChild(btn);
@@ -720,6 +722,7 @@ function renderTopicDetail() {
 
   listEl.appendChild(frag);
   renderLessonGrammar(level, lessonNumber);
+  renderLessonReading(level, lessonNumber);
   setLessonTab(state.activeLessonTab);
 }
 
@@ -793,6 +796,89 @@ function renderLessonGrammar(level, lessonNumber) {
     tableWrap.appendChild(table);
 
     card.append(pointTitle, structureLabel, structure, explanationLabel, explanation, examplesLabel, tableWrap);
+    content.appendChild(card);
+  });
+}
+
+function renderLessonReading(level, lessonNumber) {
+  const content = $("lesson-reading-content");
+  content.replaceChildren();
+  $("reading-pinyin-toggle").checked = state.readingPinyinVisible;
+
+  const readingData = level === 1
+    ? (typeof HSK1_READINGS !== "undefined" ? HSK1_READINGS[String(lessonNumber)] : null)
+    : level === 2
+      ? (typeof HSK2_READINGS !== "undefined" ? HSK2_READINGS[String(lessonNumber)] : null)
+      : null;
+  const texts = readingData?.texts;
+
+  if (!Array.isArray(texts) || texts.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "lesson-coming";
+    empty.textContent = readingData?.note || "Bài đọc cho bài này sắp ra mắt";
+    content.appendChild(empty);
+    return;
+  }
+
+  texts.forEach(text => {
+    const card = document.createElement("article");
+    card.className = "reading-card";
+
+    const header = document.createElement("div");
+    header.className = "reading-card-header";
+    const title = document.createElement("h3");
+    title.className = "reading-card-title";
+    title.textContent = text.title || `课文 ${text.id}`;
+
+    const listen = document.createElement("button");
+    listen.type = "button";
+    listen.className = "reading-listen-btn";
+    listen.textContent = "Nghe cả bài";
+    listen.onclick = () => {
+      if (!("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      (text.lines || []).forEach(line => speak(line.zh, true));
+    };
+    header.append(title, listen);
+
+    const chineseBlock = document.createElement("section");
+    chineseBlock.className = "reading-block reading-chinese-block";
+    const chineseLabel = document.createElement("h4");
+    chineseLabel.textContent = "Chữ Hán";
+    const chineseText = document.createElement("div");
+    chineseText.className = "reading-chinese-text";
+    String(text.zhBlock || "").split(/\r?\n/).forEach(rawLine => {
+      const lineEl = document.createElement("div");
+      const speakerLine = text.type === "dialogue"
+        ? (text.lines || []).find(line =>
+          line.speaker && (rawLine.startsWith(`${line.speaker}：`) || rawLine.startsWith(`${line.speaker}:`))
+        )
+        : null;
+
+      if (speakerLine) {
+        const speaker = document.createElement("strong");
+        speaker.className = "reading-speaker";
+        speaker.textContent = speakerLine.speaker;
+        const rest = rawLine.slice(speakerLine.speaker.length);
+        lineEl.append(speaker, document.createTextNode(rest));
+      } else {
+        lineEl.textContent = rawLine;
+      }
+      chineseText.appendChild(lineEl);
+    });
+    chineseBlock.append(chineseLabel, chineseText);
+
+    const pinyinBlock = document.createElement("section");
+    pinyinBlock.className = "reading-block reading-pinyin-block";
+    pinyinBlock.hidden = !state.readingPinyinVisible;
+    const pinyinLabel = document.createElement("h4");
+    pinyinLabel.textContent = "Pinyin";
+    const pinyinText = document.createElement("div");
+    pinyinText.className = "reading-pinyin-text";
+    pinyinText.textContent = text.pyBlock || "";
+    pinyinBlock.append(pinyinLabel, pinyinText);
+
+    card.append(header, chineseBlock, pinyinBlock);
     content.appendChild(card);
   });
 }
@@ -1656,6 +1742,12 @@ function bindEvents() {
   document.querySelectorAll(".lesson-tab").forEach(button => {
     button.onclick = () => setLessonTab(button.dataset.lessonTab);
   });
+  $("reading-pinyin-toggle").onchange = e => {
+    state.readingPinyinVisible = e.target.checked;
+    document.querySelectorAll(".reading-pinyin-block").forEach(block => {
+      block.hidden = !state.readingPinyinVisible;
+    });
+  };
 
   // Vocabulary Flashcard events
   $("level").onchange = e => {
