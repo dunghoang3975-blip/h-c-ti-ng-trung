@@ -121,6 +121,7 @@ const state = {
   homeView: "overview", // "overview" | "roadmap" | "topic"
   roadmapLevel: 1,
   activeTopicId: null,
+  activeLessonTab: "vocab",
   flashLevel: 1,
   flashLesson: "all",
   flashWords: [],
@@ -623,6 +624,7 @@ function renderRoadmap() {
     btn.append(left, count);
     btn.onclick = () => {
       state.activeTopicId = t.id;
+      state.activeLessonTab = "vocab";
       showHomeView("topic");
     };
     listEl.appendChild(btn);
@@ -648,6 +650,13 @@ function renderTopicDetail() {
   listEl.replaceChildren();
   const frag = document.createDocumentFragment();
 
+  if (!words.length) {
+    const empty = document.createElement("div");
+    empty.className = "lesson-coming";
+    empty.textContent = "Chưa có từ vựng trong bài này.";
+    frag.appendChild(empty);
+  }
+
   words.forEach(w => {
     const card = document.createElement("div");
     card.className = "topic-word-card" + (isKnown(w) ? " known" : "");
@@ -659,11 +668,21 @@ function renderTopicDetail() {
     han.className = "vocab-han";
     han.textContent = w.h;
 
-    const badge = document.createElement("span");
-    badge.className = "badge" + (isKnown(w) ? " ok" : "");
-    badge.textContent = isKnown(w) ? "Đã thuộc" : w.bai;
-
-    top.append(han, badge);
+    const badges = document.createElement("span");
+    badges.className = "vocab-badges";
+    if (w.t) {
+      const pos = document.createElement("span");
+      pos.className = "badge";
+      pos.textContent = w.t;
+      badges.appendChild(pos);
+    }
+    if (isKnown(w)) {
+      const known = document.createElement("span");
+      known.className = "badge ok";
+      known.textContent = "Đã thuộc";
+      badges.appendChild(known);
+    }
+    top.append(han, badges);
 
     const pin = document.createElement("div");
     pin.className = "vocab-pin";
@@ -678,7 +697,8 @@ function renderTopicDetail() {
 
     const btnListen = document.createElement("button");
     btnListen.type = "button";
-    btnListen.textContent = "Nghe";
+    btnListen.textContent = "Nghe đọc";
+    btnListen.setAttribute("aria-label", `Nghe phát âm ${w.h}`);
     btnListen.onclick = () => speak(w.h);
 
     const btnKnow = document.createElement("button");
@@ -699,6 +719,94 @@ function renderTopicDetail() {
   });
 
   listEl.appendChild(frag);
+  renderLessonGrammar(level, lessonNumber);
+  setLessonTab(state.activeLessonTab);
+}
+
+function renderLessonGrammar(level, lessonNumber) {
+  const content = $("lesson-grammar-content");
+  content.replaceChildren();
+
+  const grammarData = level === 1
+    ? (typeof HSK1_GRAMMAR !== "undefined" ? HSK1_GRAMMAR[lessonNumber] : null)
+    : level === 2
+      ? (typeof HSK2_GRAMMAR !== "undefined" ? HSK2_GRAMMAR[lessonNumber] : null)
+      : null;
+
+  if (!grammarData) {
+    const empty = document.createElement("div");
+    empty.className = "lesson-coming";
+    empty.textContent = "Ngữ pháp cho bài này sắp ra mắt";
+    content.appendChild(empty);
+    return;
+  }
+
+  const title = document.createElement("h2");
+  title.className = "grammar-lesson-title";
+  title.textContent = `${grammarData.zhTitle} · ${grammarData.viTitle}`;
+  content.appendChild(title);
+
+  (grammarData.points || []).forEach(point => {
+    const card = document.createElement("article");
+    card.className = "grammar-point-card";
+
+    const pointTitle = document.createElement("h3");
+    pointTitle.textContent = point.title;
+
+    const structureLabel = document.createElement("h4");
+    structureLabel.textContent = "Cấu trúc";
+    const structure = document.createElement("div");
+    structure.className = "grammar-structure";
+    structure.textContent = point.structure;
+
+    const explanationLabel = document.createElement("h4");
+    explanationLabel.textContent = "Giải thích";
+    const explanation = document.createElement("p");
+    explanation.className = "grammar-explanation";
+    explanation.textContent = point.explanation;
+
+    const examplesLabel = document.createElement("h4");
+    examplesLabel.textContent = "Ví dụ";
+    const tableWrap = document.createElement("div");
+    tableWrap.className = "grammar-examples-wrap";
+    const table = document.createElement("table");
+    table.className = "grammar-examples";
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    ["Chữ Hán", "Pinyin", "Nghĩa tiếng Việt"].forEach(label => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      headerRow.appendChild(th);
+    });
+    head.appendChild(headerRow);
+    const body = document.createElement("tbody");
+    (point.examples || []).forEach(example => {
+      const row = document.createElement("tr");
+      [example.zh, example.py, example.vi].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value || "";
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+    table.append(head, body);
+    tableWrap.appendChild(table);
+
+    card.append(pointTitle, structureLabel, structure, explanationLabel, explanation, examplesLabel, tableWrap);
+    content.appendChild(card);
+  });
+}
+
+function setLessonTab(tab) {
+  state.activeLessonTab = tab;
+  document.querySelectorAll(".lesson-tab").forEach(button => {
+    const selected = button.dataset.lessonTab === tab;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-selected", String(selected));
+  });
+  document.querySelectorAll(".lesson-panel").forEach(panel => {
+    panel.hidden = panel.id !== `lesson-panel-${tab}`;
+  });
 }
 
 // ---------- 2. Từ vựng: Flashcard + Tra cứu ----------
@@ -1545,6 +1653,9 @@ function bindEvents() {
   // Home A -> B -> C back buttons
   $("roadmap-back").onclick = () => showHomeView("overview");
   $("topic-back").onclick = () => showHomeView("roadmap");
+  document.querySelectorAll(".lesson-tab").forEach(button => {
+    button.onclick = () => setLessonTab(button.dataset.lessonTab);
+  });
 
   // Vocabulary Flashcard events
   $("level").onchange = e => {

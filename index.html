@@ -89,14 +89,31 @@
           <div id="roadmap-list" class="roadmap-list"></div>
         </div>
 
-        <!-- Màn hình C: Danh sách từ vựng của chuyên đề được chọn -->
+        <!-- Màn hình C: Chi tiết bài học -->
         <div id="home-topic-detail" hidden>
           <button id="topic-back" class="back-btn" type="button">← Quay lại lộ trình</button>
           <div class="page-header">
-            <h1 id="topic-title">Chuyên đề</h1>
+            <h1 id="topic-title">Bài học</h1>
             <p id="topic-sub" class="sub"></p>
           </div>
-          <div id="topic-word-list" class="topic-word-list"></div>
+          <div class="lesson-tabs" role="tablist" aria-label="Nội dung bài học">
+            <button class="lesson-tab active" id="lesson-tab-vocab" type="button" role="tab" aria-selected="true" aria-controls="lesson-panel-vocab" data-lesson-tab="vocab">Từ mới</button>
+            <button class="lesson-tab" id="lesson-tab-grammar" type="button" role="tab" aria-selected="false" aria-controls="lesson-panel-grammar" data-lesson-tab="grammar">Ngữ pháp</button>
+            <button class="lesson-tab" id="lesson-tab-reading" type="button" role="tab" aria-selected="false" aria-controls="lesson-panel-reading" data-lesson-tab="reading">Bài đọc</button>
+            <button class="lesson-tab" id="lesson-tab-practice" type="button" role="tab" aria-selected="false" aria-controls="lesson-panel-practice" data-lesson-tab="practice">Luyện tập</button>
+          </div>
+          <section id="lesson-panel-vocab" class="lesson-panel" role="tabpanel" aria-labelledby="lesson-tab-vocab">
+            <div id="topic-word-list" class="topic-word-list"></div>
+          </section>
+          <section id="lesson-panel-grammar" class="lesson-panel" role="tabpanel" aria-labelledby="lesson-tab-grammar" hidden>
+            <div id="lesson-grammar-content"></div>
+          </section>
+          <section id="lesson-panel-reading" class="lesson-panel" role="tabpanel" aria-labelledby="lesson-tab-reading" hidden>
+            <div class="lesson-coming">Sắp ra mắt</div>
+          </section>
+          <section id="lesson-panel-practice" class="lesson-panel" role="tabpanel" aria-labelledby="lesson-tab-practice" hidden>
+            <div class="lesson-coming">Sắp ra mắt</div>
+          </section>
         </div>
       </section>
 
@@ -326,6 +343,7 @@
   <script src="hsk2.js"></script>
   <script src="hsk3.js"></script>
   <script src="hsk4.js"></script>
+  <script src="ngu-phap.js"></script>
   <script src="chuyen-de.js"></script>
   <script type="module" src="game-nghia.js"></script>
   <script type="module" src="game-pinyin.js"></script>
