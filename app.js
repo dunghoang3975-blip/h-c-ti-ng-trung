@@ -1062,55 +1062,112 @@ function renderPracticeListening(lesson, lessonNumber, container) {
   );
   container.appendChild(toolbar);
 
-  lesson.nghe.forEach((sentence, index) => {
-    const card = document.createElement("article");
-    card.className = "reading-card";
+  if (Array.isArray(lesson.nghe)) {
+    lesson.nghe.forEach((sentence, index) => {
+      const card = document.createElement("article");
+      card.className = "reading-card";
 
-    const header = document.createElement("div");
-    header.className = "reading-card-header";
-    const title = document.createElement("h3");
-    title.className = "reading-card-title";
-    title.textContent = `Câu ${index + 1}`;
+      const header = document.createElement("div");
+      header.className = "reading-card-header";
+      const title = document.createElement("h3");
+      title.className = "reading-card-title";
+      title.textContent = `Câu ${index + 1}`;
 
-    const listen = document.createElement("button");
-    listen.type = "button";
-    listen.className = "reading-listen-btn";
-    listen.textContent = "Nghe";
-    listen.onclick = () => speak(sentence.text);
-    header.append(title, listen);
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.className = "reading-listen-btn";
+      listen.textContent = "Nghe";
+      listen.onclick = () => speak(sentence.text);
+      header.append(title, listen);
 
-    const chineseBlock = document.createElement("section");
-    chineseBlock.className = "reading-block";
-    const chineseLabel = document.createElement("h4");
-    chineseLabel.textContent = "Chữ Hán";
-    const chineseText = document.createElement("div");
-    chineseText.className = "reading-chinese-text";
-    chineseText.textContent = sentence.text;
-    chineseBlock.append(chineseLabel, chineseText);
+      const chineseBlock = document.createElement("section");
+      chineseBlock.className = "reading-block";
+      const chineseLabel = document.createElement("h4");
+      chineseLabel.textContent = "Chữ Hán";
+      const chineseText = document.createElement("div");
+      chineseText.className = "reading-chinese-text";
+      chineseText.textContent = sentence.text;
+      chineseBlock.append(chineseLabel, chineseText);
 
-    const pinyinBlock = document.createElement("section");
-    pinyinBlock.className = "reading-block reading-pinyin-block";
-    pinyinBlock.hidden = !state.practice.showListenPinyin;
-    const pinyinLabel = document.createElement("h4");
-    pinyinLabel.textContent = "Pinyin";
-    const pinyinText = document.createElement("div");
-    pinyinText.className = "reading-pinyin-text";
-    pinyinText.textContent = sentence.pinyin;
-    pinyinBlock.append(pinyinLabel, pinyinText);
+      const pinyinBlock = document.createElement("section");
+      pinyinBlock.className = "reading-block reading-pinyin-block";
+      pinyinBlock.hidden = !state.practice.showListenPinyin;
+      const pinyinLabel = document.createElement("h4");
+      pinyinLabel.textContent = "Pinyin";
+      const pinyinText = document.createElement("div");
+      pinyinText.className = "reading-pinyin-text";
+      pinyinText.textContent = sentence.pinyin;
+      pinyinBlock.append(pinyinLabel, pinyinText);
 
-    const meaningBlock = document.createElement("section");
-    meaningBlock.className = "reading-block";
-    meaningBlock.hidden = !state.practice.showListenMeaning;
-    const meaningLabel = document.createElement("h4");
-    meaningLabel.textContent = "Nghĩa";
-    const meaningText = document.createElement("div");
-    meaningText.className = "reading-pinyin-text";
-    meaningText.textContent = sentence.nghia;
-    meaningBlock.append(meaningLabel, meaningText);
+      const meaningBlock = document.createElement("section");
+      meaningBlock.className = "reading-block";
+      meaningBlock.hidden = !state.practice.showListenMeaning;
+      const meaningLabel = document.createElement("h4");
+      meaningLabel.textContent = "Nghĩa";
+      const meaningText = document.createElement("div");
+      meaningText.className = "reading-pinyin-text";
+      meaningText.textContent = sentence.nghia;
+      meaningBlock.append(meaningLabel, meaningText);
 
-    card.append(header, chineseBlock, pinyinBlock, meaningBlock);
-    container.appendChild(card);
-  });
+      card.append(header, chineseBlock, pinyinBlock, meaningBlock);
+      container.appendChild(card);
+    });
+    return;
+  }
+
+  const passage = lesson.nghe;
+  if (!passage || typeof passage.doan !== "string" || !Array.isArray(passage.cauhoi)) {
+    throw new Error(`Dữ liệu nghe HSK 3 bài ${lessonNumber} không hợp lệ.`);
+  }
+
+  const card = document.createElement("article");
+  card.className = "reading-card";
+
+  const header = document.createElement("div");
+  header.className = "reading-card-header";
+  const title = document.createElement("h3");
+  title.className = "reading-card-title";
+  title.textContent = "Bài nghe";
+
+  const listen = document.createElement("button");
+  listen.type = "button";
+  listen.className = "reading-listen-btn";
+  listen.textContent = "Nghe cả bài";
+  listen.onclick = () => speak(passage.doan);
+  header.append(title, listen);
+
+  const chineseBlock = document.createElement("section");
+  chineseBlock.className = "reading-block";
+  const chineseLabel = document.createElement("h4");
+  chineseLabel.textContent = "Chữ Hán";
+  const chineseText = document.createElement("div");
+  chineseText.className = "reading-chinese-text";
+  chineseText.textContent = passage.doan;
+  chineseBlock.append(chineseLabel, chineseText);
+
+  const pinyinBlock = document.createElement("section");
+  pinyinBlock.className = "reading-block reading-pinyin-block";
+  pinyinBlock.hidden = !state.practice.showListenPinyin;
+  const pinyinLabel = document.createElement("h4");
+  pinyinLabel.textContent = "Pinyin";
+  const pinyinText = document.createElement("div");
+  pinyinText.className = "reading-pinyin-text";
+  pinyinText.textContent = passage.pinyin;
+  pinyinBlock.append(pinyinLabel, pinyinText);
+
+  const meaningBlock = document.createElement("section");
+  meaningBlock.className = "reading-block";
+  meaningBlock.hidden = !state.practice.showListenMeaning;
+  const meaningLabel = document.createElement("h4");
+  meaningLabel.textContent = "Nghĩa";
+  const meaningText = document.createElement("div");
+  meaningText.className = "reading-pinyin-text";
+  meaningText.textContent = passage.nghia;
+  meaningBlock.append(meaningLabel, meaningText);
+
+  card.append(header, chineseBlock, pinyinBlock, meaningBlock);
+  container.appendChild(card);
+  renderPracticeQuiz(passage.cauhoi, `${lessonNumber}-nghe`, container, lessonNumber);
 }
 
 function renderPracticeReading(lesson, lessonNumber, container) {
@@ -1161,7 +1218,10 @@ function renderPracticeReading(lesson, lessonNumber, container) {
 function getHsk3PracticeLessons() {
   return [
     ...(typeof LUYENTAP_HSK3 !== "undefined" ? LUYENTAP_HSK3 : []),
-    ...(typeof LUYENTAP_HSK3_BAI4_6 !== "undefined" ? LUYENTAP_HSK3_BAI4_6 : [])
+    ...(typeof LUYENTAP_HSK3_BAI4_6 !== "undefined" ? LUYENTAP_HSK3_BAI4_6 : []),
+    ...(typeof LUYENTAP_HSK3_BAI7_9 !== "undefined" ? LUYENTAP_HSK3_BAI7_9 : []),
+    ...(typeof LUYENTAP_HSK3_BAI10_12 !== "undefined" ? LUYENTAP_HSK3_BAI10_12 : []),
+    ...(typeof LUYENTAP_HSK3_BAI13_15 !== "undefined" ? LUYENTAP_HSK3_BAI13_15 : [])
   ].sort((a, b) => Number(a.bai) - Number(b.bai));
 }
 
@@ -1180,7 +1240,17 @@ function renderLessonPractice(level, lessonNumber) {
     return;
   }
 
-  if (lesson.nghe.length !== 15 || lesson.nguphap.length !== 10 || lesson.dochieu.cauhoi.length !== 7) {
+  const listeningValid = Array.isArray(lesson.nghe)
+    ? lesson.nghe.length === 15
+    : lesson.nghe
+      && typeof lesson.nghe.doan === "string"
+      && typeof lesson.nghe.pinyin === "string"
+      && typeof lesson.nghe.nghia === "string"
+      && Array.isArray(lesson.nghe.cauhoi)
+      && lesson.nghe.cauhoi.length > 0;
+  const grammarValid = Array.isArray(lesson.nguphap) && lesson.nguphap.length === 10;
+  const readingValid = Array.isArray(lesson.dochieu?.cauhoi) && lesson.dochieu.cauhoi.length === 7;
+  if (!listeningValid || !grammarValid || !readingValid) {
     throw new Error(`Dữ liệu luyện tập HSK 3 bài ${lessonNumber} chưa đủ số câu.`);
   }
 
