@@ -92,7 +92,7 @@ const HSK_GROUPS = [
     desc: "Phát triển khả năng đọc hiểu, thảo luận công việc và chủ đề xã hội.",
     soon: false,
     cards: [
-      { level: 4, title: "HSK 4 · Giáo trình", desc: "Từ vựng theo 9 chuyên đề của giáo trình Tân HSK 4. (655 từ)", img: "images/sach-hsk4.png", available: true },
+      { level: 4, title: "HSK 4 · Giáo trình", desc: "Từ vựng theo từng bài trong hai quyển 4A và 4B. (655 từ)", img: "images/sach-hsk4.png", available: true },
       { level: 5, title: "HSK 5", desc: "Sắp ra mắt", img: "images/sach-hsk5.png", available: false },
       { level: 6, title: "HSK 6", desc: "Sắp ra mắt", img: "images/sach-hsk6.png", available: false }
     ]
@@ -313,7 +313,7 @@ function populateLessonSelect(selectEl, levelVal, includeCount) {
     : levelVal === "4"
       ? Object.keys(HSK4_LESSONS).map(bai => ({
           value: `4-${bai}`,
-          label: `Bài ${bai}`,
+          label: `${HSK4_LESSONS[bai].book} · Bài ${String(bai).padStart(2, "0")} · ${HSK4_LESSONS[bai].vi}`,
           count: pool.filter(w => w.level === 4 && String(w.bai) === bai).length
         }))
       : levelVal === "all"
@@ -330,7 +330,7 @@ function populateLessonSelect(selectEl, levelVal, includeCount) {
             })),
             ...Object.keys(HSK4_LESSONS).map(bai => ({
               value: `4-${bai}`,
-              label: `HSK 4 · Bài ${bai}`,
+              label: `HSK 4 · ${HSK4_LESSONS[bai].book} · Bài ${String(bai).padStart(2, "0")} · ${HSK4_LESSONS[bai].vi}`,
               count: pool.filter(w => w.level === 4 && String(w.bai) === bai).length
             }))
           ]
@@ -566,6 +566,8 @@ function getTopicsForLevel(level) {
     return Object.entries(HSK4_LESSONS).map(([id, lesson]) => ({
       id,
       title: lesson.vi,
+      subtitle: lesson.zh,
+      volume: lesson.book,
       count: counts.get(id) || 0
     }));
   }
@@ -594,7 +596,7 @@ function renderRoadmap() {
   const listEl = $("roadmap-list");
   listEl.replaceChildren();
 
-  topics.forEach((t, index) => {
+  const appendTopic = (container, t) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "roadmap-item";
@@ -604,7 +606,7 @@ function renderRoadmap() {
 
     const code = document.createElement("div");
     code.className = "roadmap-code";
-    code.textContent = `BÀI ${String(index + 1).padStart(2, "0")}`;
+    code.textContent = `BÀI ${String(t.id).padStart(2, "0")}`;
 
     const title = document.createElement("div");
     title.className = "roadmap-title";
@@ -629,8 +631,31 @@ function renderRoadmap() {
       state.readingPinyinVisible = true;
       showHomeView("topic");
     };
-    listEl.appendChild(btn);
-  });
+    container.appendChild(btn);
+  };
+
+  if (level === 4) {
+    listEl.classList.add("roadmap-volume-groups");
+    ["4A", "4B"].forEach(volume => {
+      const section = document.createElement("section");
+      section.className = "roadmap-volume";
+
+      const heading = document.createElement("h2");
+      heading.className = "roadmap-volume-title";
+      heading.textContent = `Quyển ${volume}`;
+
+      const volumeList = document.createElement("div");
+      volumeList.className = "roadmap-list";
+      topics.filter(topic => topic.volume === volume)
+        .forEach(topic => appendTopic(volumeList, topic));
+
+      section.append(heading, volumeList);
+      listEl.appendChild(section);
+    });
+  } else {
+    listEl.classList.remove("roadmap-volume-groups");
+    topics.forEach(topic => appendTopic(listEl, topic));
+  }
 }
 
 function renderTopicDetail() {
@@ -640,12 +665,14 @@ function renderTopicDetail() {
   const topicTitle = topic?.title || TOPICS_MAP[topicId] || "";
   const words = (WORDS_BY_LEVEL[level] || []).filter(w => w.topicId === topicId);
 
-  const lessonNumber = getTopicsForLevel(level).findIndex(item => item.id === topicId) + 1;
+  const lessonNumber = level === 4
+    ? Number(topicId)
+    : getTopicsForLevel(level).findIndex(item => item.id === topicId) + 1;
   $("topic-title").textContent = `Bài ${lessonNumber}: ${topicTitle}`;
   $("topic-sub").textContent = level === 3
     ? `${levelDisplayName(level)} · ${words.length} từ vựng · ${topic?.subtitle || ""}`
     : level === 4
-      ? `${levelDisplayName(level)} · ${words.length} từ vựng · ${topic?.title || ""}`
+      ? `${levelDisplayName(level)} · Quyển ${topic?.volume} · ${words.length} từ vựng`
       : `HSK ${level} · ${words.length} từ vựng`;
 
   const listEl = $("topic-word-list");
@@ -736,7 +763,10 @@ function renderLessonGrammar(level, lessonNumber) {
       ? (typeof HSK2_GRAMMAR !== "undefined" ? HSK2_GRAMMAR[lessonNumber] : null)
       : level === 3
         ? (typeof HSK3_GRAMMAR !== "undefined" ? HSK3_GRAMMAR[String(lessonNumber)] : null)
-        : null;
+        : level === 4
+          ? (typeof HSK4A_GRAMMAR !== "undefined" ? HSK4A_GRAMMAR[String(lessonNumber)] : null)
+            || (typeof HSK4B_GRAMMAR !== "undefined" ? HSK4B_GRAMMAR[String(lessonNumber)] : null)
+          : null;
 
   if (!grammarData) {
     const empty = document.createElement("div");
@@ -813,7 +843,10 @@ function renderLessonReading(level, lessonNumber) {
       ? (typeof HSK2_READINGS !== "undefined" ? HSK2_READINGS[String(lessonNumber)] : null)
       : level === 3
         ? (typeof HSK3_READINGS !== "undefined" ? HSK3_READINGS[String(lessonNumber)] : null)
-        : null;
+        : level === 4
+          ? (typeof HSK4A_READINGS !== "undefined" ? HSK4A_READINGS[String(lessonNumber)] : null)
+            || (typeof HSK4B_READINGS !== "undefined" ? HSK4B_READINGS[String(lessonNumber)] : null)
+          : null;
   const texts = readingData?.texts;
 
   if (!Array.isArray(texts) || texts.length === 0) {
@@ -1028,7 +1061,9 @@ function renderVocabList() {
 
     const bLevel = document.createElement("span");
     bLevel.className = "badge";
-    bLevel.textContent = w.level === 3 || w.level === 4
+    bLevel.textContent = w.level === 4
+      ? `HSK 4 · Quyển ${HSK4_LESSONS[w.bai]?.book} · Bài ${String(w.bai).padStart(2, "0")}`
+      : w.level === 3
       ? `${levelDisplayName(w.level)} · Bài ${w.bai}`
       : `HSK ${w.level} · ${w.bai}`;
     badges.appendChild(bLevel);
@@ -1071,14 +1106,18 @@ function openVocabModal(w) {
   b1.textContent = levelDisplayName(w.level);
   const b2 = document.createElement("span");
   b2.className = "badge";
-  b2.textContent = w.level === 3 || w.level === 4 ? `Bài ${w.bai}` : w.bai;
+  b2.textContent = w.level === 4
+    ? `Quyển ${HSK4_LESSONS[w.bai]?.book} · Bài ${String(w.bai).padStart(2, "0")}`
+    : w.level === 3 ? `Bài ${w.bai}` : w.bai;
   meta.append(b1, b2);
   if (w.topicName) {
     const b3 = document.createElement("span");
     b3.className = "badge";
     b3.textContent = w.level === 3
       ? `Bài học: ${w.topicName}`
-      : `Chuyên đề ${w.topicId}: ${w.topicName}`;
+      : w.level === 4
+        ? `Tên bài: ${w.topicName}`
+        : `Chuyên đề ${w.topicId}: ${w.topicName}`;
     meta.appendChild(b3);
   }
 
@@ -1562,13 +1601,17 @@ function renderEntTopics() {
 
     const code = document.createElement("div");
     code.className = "roadmap-code";
-    code.textContent = topic.id === "all" ? "TOÀN BỘ" : `BÀI ${String(index).padStart(2, "0")}`;
+    code.textContent = topic.id === "all"
+      ? "TOÀN BỘ"
+      : level === 4
+        ? `QUYỂN ${topic.volume} · BÀI ${String(topic.id).padStart(2, "0")}`
+        : `BÀI ${String(index).padStart(2, "0")}`;
 
     const title = document.createElement("div");
     title.className = "roadmap-title";
     title.textContent = topic.id === "all"
       ? "Tất cả bài"
-      : `Bài ${index}: ${topic.title}`;
+      : level === 4 ? topic.title : `Bài ${index}: ${topic.title}`;
 
     const count = document.createElement("div");
     count.className = "roadmap-count";
@@ -1593,7 +1636,9 @@ function renderEntTopics() {
   const selectedIndex = topics.findIndex(topic => topic.id === selected.id) + 1;
   const selectedLabel = selected.id === "all"
     ? "Tất cả bài"
-    : `Bài ${selectedIndex}: ${selected.title}`;
+    : level === 4
+      ? `Quyển ${selected.volume} · Bài ${String(selected.id).padStart(2, "0")}: ${selected.title}`
+      : `Bài ${selectedIndex}: ${selected.title}`;
   $("ent-selected-summary").textContent = `${levelDisplayName(level)} · ${selectedLabel} · ${selected.count} từ`;
 }
 

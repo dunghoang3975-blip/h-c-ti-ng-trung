@@ -586,6 +586,22 @@ input[type="text"] {
   gap: 12px;
 }
 
+.roadmap-volume-groups {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+.roadmap-volume {
+  display: grid;
+  gap: 12px;
+}
+
+.roadmap-volume-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
 .roadmap-item {
   display: flex;
   align-items: center;
