@@ -123,6 +123,14 @@ const state = {
   activeTopicId: null,
   activeLessonTab: "vocab",
   readingPinyinVisible: true,
+  practice: {
+    lessonKey: "",
+    tab: "nghe",
+    showListenPinyin: true,
+    showListenMeaning: true,
+    showReadingPinyin: true,
+    answers: {}
+  },
   flashLevel: 1,
   flashLesson: "all",
   flashWords: [],
@@ -750,6 +758,7 @@ function renderTopicDetail() {
   listEl.appendChild(frag);
   renderLessonGrammar(level, lessonNumber);
   renderLessonReading(level, lessonNumber);
+  renderLessonPractice(level, lessonNumber);
   setLessonTab(state.activeLessonTab);
 }
 
@@ -920,9 +929,305 @@ function renderLessonReading(level, lessonNumber) {
   });
 }
 
+function createPracticeToggle(id, labelText, checked, onChange) {
+  const label = document.createElement("label");
+  label.className = "reading-pinyin-toggle";
+  label.htmlFor = id;
+
+  const input = document.createElement("input");
+  input.id = id;
+  input.type = "checkbox";
+  input.checked = checked;
+  input.onchange = () => onChange(input.checked);
+
+  const text = document.createElement("span");
+  text.textContent = labelText;
+  label.append(input, text);
+  return label;
+}
+
+function renderPracticeQuiz(questions, quizKey, container, lessonNumber) {
+  if (!Array.isArray(questions) || questions.length === 0) {
+    throw new Error(`Không có câu hỏi luyện tập HSK 3 bài ${lessonNumber} (${quizKey}).`);
+  }
+
+  const answers = state.practice.answers[quizKey] || (state.practice.answers[quizKey] = Array(questions.length).fill(null));
+  if (answers.length !== questions.length) {
+    state.practice.answers[quizKey] = Array(questions.length).fill(null);
+  }
+  const currentAnswers = state.practice.answers[quizKey];
+
+  const summary = document.createElement("p");
+  summary.className = "sub";
+  const updateSummary = () => {
+    const answered = currentAnswers.filter(Number.isInteger).length;
+    const correct = currentAnswers.reduce((total, answer, index) =>
+      total + (answer === questions[index].dung ? 1 : 0), 0);
+    summary.textContent = `Đã trả lời ${answered}/${questions.length} · Đúng ${correct}/${questions.length}`;
+  };
+  updateSummary();
+  container.appendChild(summary);
+
+  questions.forEach((question, questionIndex) => {
+    if (!Array.isArray(question.dapan) || question.dapan.length !== 4
+      || !Number.isInteger(question.dung) || question.dung < 0 || question.dung >= question.dapan.length) {
+      throw new Error(`Câu hỏi HSK 3 bài ${lessonNumber} (${quizKey}) số ${questionIndex + 1} không hợp lệ.`);
+    }
+
+    const card = document.createElement("article");
+    card.className = "grammar-point-card";
+
+    const title = document.createElement("h3");
+    title.textContent = `Câu ${questionIndex + 1}`;
+
+    const prompt = document.createElement("p");
+    prompt.className = "grammar-explanation";
+    prompt.textContent = question.cauhoi;
+
+    const choices = document.createElement("div");
+    choices.setAttribute("role", "radiogroup");
+    choices.setAttribute("aria-label", `Đáp án câu ${questionIndex + 1}`);
+
+    const feedback = document.createElement("p");
+    feedback.className = "grammar-explanation";
+
+    const updateFeedback = () => {
+      const selected = currentAnswers[questionIndex];
+      feedback.replaceChildren();
+      feedback.hidden = !Number.isInteger(selected);
+      if (!Number.isInteger(selected)) return;
+
+      const status = document.createElement("strong");
+      status.textContent = selected === question.dung ? "Chính xác. " : "Chưa chính xác. ";
+      const explanation = `Đáp án đúng: ${question.dapan[question.dung]}. ${question.giaithich}`;
+      feedback.append(status, document.createTextNode(explanation));
+    };
+
+    question.dapan.forEach((option, optionIndex) => {
+      const optionRow = document.createElement("div");
+      optionRow.className = "reading-block";
+
+      const label = document.createElement("label");
+      label.className = "reading-pinyin-toggle";
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `practice-${lessonNumber}-${quizKey}-${questionIndex}`;
+      input.value = String(optionIndex);
+      input.checked = currentAnswers[questionIndex] === optionIndex;
+      input.onchange = () => {
+        currentAnswers[questionIndex] = optionIndex;
+        updateSummary();
+        updateFeedback();
+      };
+
+      const optionText = document.createElement("span");
+      optionText.textContent = option;
+      label.append(input, optionText);
+      optionRow.appendChild(label);
+      choices.appendChild(optionRow);
+    });
+
+    card.append(title, prompt, choices, feedback);
+    container.appendChild(card);
+    updateFeedback();
+  });
+}
+
+function renderPracticeListening(lesson, lessonNumber, container) {
+  const toolbar = document.createElement("div");
+  toolbar.className = "reading-toolbar";
+  toolbar.append(
+    createPracticeToggle(
+      "practice-listen-pinyin-toggle",
+      "Hiện Pinyin",
+      state.practice.showListenPinyin,
+      visible => {
+        state.practice.showListenPinyin = visible;
+        renderLessonPractice(3, lessonNumber);
+      }
+    ),
+    createPracticeToggle(
+      "practice-listen-meaning-toggle",
+      "Hiện nghĩa",
+      state.practice.showListenMeaning,
+      visible => {
+        state.practice.showListenMeaning = visible;
+        renderLessonPractice(3, lessonNumber);
+      }
+    )
+  );
+  container.appendChild(toolbar);
+
+  lesson.nghe.forEach((sentence, index) => {
+    const card = document.createElement("article");
+    card.className = "reading-card";
+
+    const header = document.createElement("div");
+    header.className = "reading-card-header";
+    const title = document.createElement("h3");
+    title.className = "reading-card-title";
+    title.textContent = `Câu ${index + 1}`;
+
+    const listen = document.createElement("button");
+    listen.type = "button";
+    listen.className = "reading-listen-btn";
+    listen.textContent = "Nghe";
+    listen.onclick = () => speak(sentence.text);
+    header.append(title, listen);
+
+    const chineseBlock = document.createElement("section");
+    chineseBlock.className = "reading-block";
+    const chineseLabel = document.createElement("h4");
+    chineseLabel.textContent = "Chữ Hán";
+    const chineseText = document.createElement("div");
+    chineseText.className = "reading-chinese-text";
+    chineseText.textContent = sentence.text;
+    chineseBlock.append(chineseLabel, chineseText);
+
+    const pinyinBlock = document.createElement("section");
+    pinyinBlock.className = "reading-block reading-pinyin-block";
+    pinyinBlock.hidden = !state.practice.showListenPinyin;
+    const pinyinLabel = document.createElement("h4");
+    pinyinLabel.textContent = "Pinyin";
+    const pinyinText = document.createElement("div");
+    pinyinText.className = "reading-pinyin-text";
+    pinyinText.textContent = sentence.pinyin;
+    pinyinBlock.append(pinyinLabel, pinyinText);
+
+    const meaningBlock = document.createElement("section");
+    meaningBlock.className = "reading-block";
+    meaningBlock.hidden = !state.practice.showListenMeaning;
+    const meaningLabel = document.createElement("h4");
+    meaningLabel.textContent = "Nghĩa";
+    const meaningText = document.createElement("div");
+    meaningText.className = "reading-pinyin-text";
+    meaningText.textContent = sentence.nghia;
+    meaningBlock.append(meaningLabel, meaningText);
+
+    card.append(header, chineseBlock, pinyinBlock, meaningBlock);
+    container.appendChild(card);
+  });
+}
+
+function renderPracticeReading(lesson, lessonNumber, container) {
+  const toolbar = document.createElement("div");
+  toolbar.className = "reading-toolbar";
+  toolbar.appendChild(createPracticeToggle(
+    "practice-reading-pinyin-toggle",
+    "Hiện Pinyin",
+    state.practice.showReadingPinyin,
+    visible => {
+      state.practice.showReadingPinyin = visible;
+      renderLessonPractice(3, lessonNumber);
+    }
+  ));
+  container.appendChild(toolbar);
+
+  const passage = document.createElement("article");
+  passage.className = "reading-card";
+
+  const title = document.createElement("h3");
+  title.className = "reading-card-title";
+  title.textContent = "Đoạn văn";
+
+  const chineseBlock = document.createElement("section");
+  chineseBlock.className = "reading-block";
+  const chineseLabel = document.createElement("h4");
+  chineseLabel.textContent = "Chữ Hán";
+  const chineseText = document.createElement("div");
+  chineseText.className = "reading-chinese-text";
+  chineseText.textContent = lesson.dochieu.doan;
+  chineseBlock.append(chineseLabel, chineseText);
+
+  const pinyinBlock = document.createElement("section");
+  pinyinBlock.className = "reading-block reading-pinyin-block";
+  pinyinBlock.hidden = !state.practice.showReadingPinyin;
+  const pinyinLabel = document.createElement("h4");
+  pinyinLabel.textContent = "Pinyin";
+  const pinyinText = document.createElement("div");
+  pinyinText.className = "reading-pinyin-text";
+  pinyinText.textContent = lesson.dochieu.pinyin;
+  pinyinBlock.append(pinyinLabel, pinyinText);
+
+  passage.append(title, chineseBlock, pinyinBlock);
+  container.appendChild(passage);
+  renderPracticeQuiz(lesson.dochieu.cauhoi, `${lessonNumber}-dochieu`, container, lessonNumber);
+}
+
+function renderLessonPractice(level, lessonNumber) {
+  const content = $("lesson-practice-content");
+  content.replaceChildren();
+
+  const lesson = level === 3 && typeof LUYENTAP_HSK3 !== "undefined"
+    ? LUYENTAP_HSK3.find(item => Number(item.bai) === lessonNumber)
+    : null;
+  if (!lesson) {
+    const empty = document.createElement("div");
+    empty.className = "lesson-coming";
+    empty.textContent = "Bài luyện tập cho bài này sắp ra mắt";
+    content.appendChild(empty);
+    return;
+  }
+  if (lesson.nghe.length !== 15 || lesson.nguphap.length !== 10 || lesson.dochieu.cauhoi.length !== 7) {
+    throw new Error(`Dữ liệu luyện tập HSK 3 bài ${lessonNumber} chưa đủ số câu.`);
+  }
+
+  const lessonKey = `${level}-${lessonNumber}`;
+  if (state.practice.lessonKey !== lessonKey) {
+    state.practice.lessonKey = lessonKey;
+    state.practice.tab = "nghe";
+    state.practice.showListenPinyin = true;
+    state.practice.showListenMeaning = true;
+    state.practice.showReadingPinyin = true;
+  }
+
+  const tabs = [
+    { id: "nghe", label: "Nghe" },
+    { id: "nguphap", label: "Ngữ pháp" },
+    { id: "dochieu", label: "Đọc hiểu" }
+  ];
+  const tablist = document.createElement("div");
+  tablist.className = "lesson-tabs";
+  tablist.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
+  tablist.setAttribute("role", "tablist");
+  tablist.setAttribute("aria-label", "Các phần luyện tập");
+
+  tabs.forEach(tab => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "lesson-tab" + (state.practice.tab === tab.id ? " active" : "");
+    button.id = `practice-tab-${tab.id}`;
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-selected", String(state.practice.tab === tab.id));
+    button.setAttribute("aria-controls", "practice-tab-panel");
+    button.textContent = tab.label;
+    button.onclick = () => {
+      state.practice.tab = tab.id;
+      renderLessonPractice(level, lessonNumber);
+    };
+    tablist.appendChild(button);
+  });
+  content.appendChild(tablist);
+
+  const panel = document.createElement("div");
+  panel.id = "practice-tab-panel";
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", `practice-tab-${state.practice.tab}`);
+  content.appendChild(panel);
+
+  if (state.practice.tab === "nghe") {
+    renderPracticeListening(lesson, lessonNumber, panel);
+  } else if (state.practice.tab === "nguphap") {
+    renderPracticeQuiz(lesson.nguphap, `${lessonNumber}-nguphap`, panel, lessonNumber);
+  } else {
+    renderPracticeReading(lesson, lessonNumber, panel);
+  }
+}
+
 function setLessonTab(tab) {
   state.activeLessonTab = tab;
-  document.querySelectorAll(".lesson-tab").forEach(button => {
+  document.querySelectorAll("#home-topic-detail > .lesson-tabs > .lesson-tab").forEach(button => {
     const selected = button.dataset.lessonTab === tab;
     button.classList.toggle("active", selected);
     button.setAttribute("aria-selected", String(selected));
@@ -1788,7 +2093,7 @@ function bindEvents() {
   // Home A -> B -> C back buttons
   $("roadmap-back").onclick = () => showHomeView("overview");
   $("topic-back").onclick = () => showHomeView("roadmap");
-  document.querySelectorAll(".lesson-tab").forEach(button => {
+  document.querySelectorAll("#home-topic-detail > .lesson-tabs > .lesson-tab").forEach(button => {
     button.onclick = () => setLessonTab(button.dataset.lessonTab);
   });
   $("reading-pinyin-toggle").onchange = e => {
