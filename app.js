@@ -1221,7 +1221,8 @@ function getHsk3PracticeLessons() {
     ...(typeof LUYENTAP_HSK3_BAI4_6 !== "undefined" ? LUYENTAP_HSK3_BAI4_6 : []),
     ...(typeof LUYENTAP_HSK3_BAI7_9 !== "undefined" ? LUYENTAP_HSK3_BAI7_9 : []),
     ...(typeof LUYENTAP_HSK3_BAI10_12 !== "undefined" ? LUYENTAP_HSK3_BAI10_12 : []),
-    ...(typeof LUYENTAP_HSK3_BAI13_15 !== "undefined" ? LUYENTAP_HSK3_BAI13_15 : [])
+    ...(typeof LUYENTAP_HSK3_BAI13_15 !== "undefined" ? LUYENTAP_HSK3_BAI13_15 : []),
+    ...(typeof LUYENTAP_HSK3_BAI16_18 !== "undefined" ? LUYENTAP_HSK3_BAI16_18 : [])
   ].sort((a, b) => Number(a.bai) - Number(b.bai));
 }
 
