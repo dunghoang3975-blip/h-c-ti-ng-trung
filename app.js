@@ -563,10 +563,13 @@ function getTopicsForLevel(level) {
     counts.set(w.topicId, (counts.get(w.topicId) || 0) + 1);
   });
   if (level === 3) {
+    const practiceTitles = new Map(
+      getHsk3PracticeLessons().map(lesson => [String(lesson.bai), lesson.tieude])
+    );
     return Object.entries(HSK3_LESSONS).map(([id, lesson]) => ({
       id,
       title: lesson.zh,
-      subtitle: lesson.vi,
+      subtitle: practiceTitles.get(id) || lesson.vi,
       count: counts.get(id) || 0
     }));
   }
@@ -1155,12 +1158,19 @@ function renderPracticeReading(lesson, lessonNumber, container) {
   renderPracticeQuiz(lesson.dochieu.cauhoi, `${lessonNumber}-dochieu`, container, lessonNumber);
 }
 
+function getHsk3PracticeLessons() {
+  return [
+    ...(typeof LUYENTAP_HSK3 !== "undefined" ? LUYENTAP_HSK3 : []),
+    ...(typeof LUYENTAP_HSK3_BAI4_6 !== "undefined" ? LUYENTAP_HSK3_BAI4_6 : [])
+  ].sort((a, b) => Number(a.bai) - Number(b.bai));
+}
+
 function renderLessonPractice(level, lessonNumber) {
   const content = $("lesson-practice-content");
   content.replaceChildren();
 
-  const lesson = level === 3 && typeof LUYENTAP_HSK3 !== "undefined"
-    ? LUYENTAP_HSK3.find(item => Number(item.bai) === lessonNumber)
+  const lesson = level === 3
+    ? getHsk3PracticeLessons().find(item => Number(item.bai) === lessonNumber)
     : null;
   if (!lesson) {
     const empty = document.createElement("div");
@@ -1169,9 +1179,15 @@ function renderLessonPractice(level, lessonNumber) {
     content.appendChild(empty);
     return;
   }
+
   if (lesson.nghe.length !== 15 || lesson.nguphap.length !== 10 || lesson.dochieu.cauhoi.length !== 7) {
     throw new Error(`Dữ liệu luyện tập HSK 3 bài ${lessonNumber} chưa đủ số câu.`);
   }
+
+  const title = document.createElement("h2");
+  title.className = "grammar-lesson-title";
+  title.textContent = `Bài ${lesson.bai} · ${lesson.tieude}`;
+  content.appendChild(title);
 
   const lessonKey = `${level}-${lessonNumber}`;
   if (state.practice.lessonKey !== lessonKey) {
