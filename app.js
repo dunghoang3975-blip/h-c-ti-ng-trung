@@ -1037,7 +1037,7 @@ function renderPracticeQuiz(questions, quizKey, container, lessonNumber) {
   });
 }
 
-function renderPracticeListening(lesson, lessonNumber, container) {
+function renderPracticeListening(lesson, lessonNumber, container, level = 3) {
   const toolbar = document.createElement("div");
   toolbar.className = "reading-toolbar";
   toolbar.append(
@@ -1047,7 +1047,7 @@ function renderPracticeListening(lesson, lessonNumber, container) {
       state.practice.showListenPinyin,
       visible => {
         state.practice.showListenPinyin = visible;
-        renderLessonPractice(3, lessonNumber);
+        renderLessonPractice(level, lessonNumber);
       }
     ),
     createPracticeToggle(
@@ -1056,7 +1056,7 @@ function renderPracticeListening(lesson, lessonNumber, container) {
       state.practice.showListenMeaning,
       visible => {
         state.practice.showListenMeaning = visible;
-        renderLessonPractice(3, lessonNumber);
+        renderLessonPractice(level, lessonNumber);
       }
     )
   );
@@ -1167,10 +1167,10 @@ function renderPracticeListening(lesson, lessonNumber, container) {
 
   card.append(header, chineseBlock, pinyinBlock, meaningBlock);
   container.appendChild(card);
-  renderPracticeQuiz(passage.cauhoi, `${lessonNumber}-nghe`, container, lessonNumber);
+  renderPracticeQuiz(passage.cauhoi, `${level}-${lessonNumber}-nghe`, container, lessonNumber);
 }
 
-function renderPracticeReading(lesson, lessonNumber, container) {
+function renderPracticeReading(lesson, lessonNumber, container, level = 3) {
   const toolbar = document.createElement("div");
   toolbar.className = "reading-toolbar";
   toolbar.appendChild(createPracticeToggle(
@@ -1179,7 +1179,7 @@ function renderPracticeReading(lesson, lessonNumber, container) {
     state.practice.showReadingPinyin,
     visible => {
       state.practice.showReadingPinyin = visible;
-      renderLessonPractice(3, lessonNumber);
+      renderLessonPractice(level, lessonNumber);
     }
   ));
   container.appendChild(toolbar);
@@ -1212,7 +1212,7 @@ function renderPracticeReading(lesson, lessonNumber, container) {
 
   passage.append(title, chineseBlock, pinyinBlock);
   container.appendChild(passage);
-  renderPracticeQuiz(lesson.dochieu.cauhoi, `${lessonNumber}-dochieu`, container, lessonNumber);
+  renderPracticeQuiz(lesson.dochieu.cauhoi, `${level}-${lessonNumber}-dochieu`, container, lessonNumber);
 }
 
 function getHsk3PracticeLessons() {
@@ -1226,13 +1226,21 @@ function getHsk3PracticeLessons() {
   ].sort((a, b) => Number(a.bai) - Number(b.bai));
 }
 
+function getHsk4aPracticeLessons() {
+  return [
+    ...(typeof LUYENTAP_HSK4A_BAI1_3 !== "undefined" ? LUYENTAP_HSK4A_BAI1_3 : [])
+  ].sort((a, b) => Number(a.bai) - Number(b.bai));
+}
+
 function renderLessonPractice(level, lessonNumber) {
   const content = $("lesson-practice-content");
   content.replaceChildren();
 
   const lesson = level === 3
     ? getHsk3PracticeLessons().find(item => Number(item.bai) === lessonNumber)
-    : null;
+    : level === 4
+      ? getHsk4aPracticeLessons().find(item => Number(item.bai) === lessonNumber)
+      : null;
   if (!lesson) {
     const empty = document.createElement("div");
     empty.className = "lesson-coming";
@@ -1252,7 +1260,7 @@ function renderLessonPractice(level, lessonNumber) {
   const grammarValid = Array.isArray(lesson.nguphap) && lesson.nguphap.length === 10;
   const readingValid = Array.isArray(lesson.dochieu?.cauhoi) && lesson.dochieu.cauhoi.length === 7;
   if (!listeningValid || !grammarValid || !readingValid) {
-    throw new Error(`Dữ liệu luyện tập HSK 3 bài ${lessonNumber} chưa đủ số câu.`);
+    throw new Error(`Dữ liệu luyện tập HSK ${level} bài ${lessonNumber} chưa đủ số câu.`);
   }
 
   const title = document.createElement("h2");
@@ -1304,11 +1312,11 @@ function renderLessonPractice(level, lessonNumber) {
   content.appendChild(panel);
 
   if (state.practice.tab === "nghe") {
-    renderPracticeListening(lesson, lessonNumber, panel);
+    renderPracticeListening(lesson, lessonNumber, panel, level);
   } else if (state.practice.tab === "nguphap") {
-    renderPracticeQuiz(lesson.nguphap, `${lessonNumber}-nguphap`, panel, lessonNumber);
+    renderPracticeQuiz(lesson.nguphap, `${level}-${lessonNumber}-nguphap`, panel, lessonNumber);
   } else {
-    renderPracticeReading(lesson, lessonNumber, panel);
+    renderPracticeReading(lesson, lessonNumber, panel, level);
   }
 }
 
