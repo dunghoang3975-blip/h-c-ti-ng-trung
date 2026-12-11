@@ -1557,6 +1557,7 @@ function showEntView(view) {
   $("ent-meaning-view").hidden = view !== "meaning";
   $("ent-pinyin-view").hidden = view !== "pinyin";
   $("ent-sort-view").hidden = view !== "sort";
+  $("ent-grammar-view").hidden = view !== "grammar";
 
   if (view === "setup") {
     $("ent-setup-mode-label").textContent = {
@@ -2318,6 +2319,18 @@ function bindEvents() {
       btn.classList.toggle("active", btn.dataset.level === "1");
     });
     showEntView("setup");
+  };
+  $("ent-choose-grammar").onclick = () => {
+    state.ent.mode = "grammar";
+    showEntView("grammar");
+    if (typeof window.startGrammarHub !== "function") {
+      $("ent-grammar-view").textContent = "Không tải được game-nguphap.js. Hãy tải lại trang.";
+      return;
+    }
+    window.startGrammarHub({
+      host: $("ent-grammar-view"),
+      onBack: () => showEntView("mode")
+    });
   };
   $("ent-setup-back").onclick = () => showEntView("mode");
   $("ent-flash-back").onclick = () => showEntView("setup");

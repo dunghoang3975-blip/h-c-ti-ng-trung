@@ -223,6 +223,12 @@
                 <span class="ent-mode-desc">Phân loại từ theo chuyên đề hoặc bài học.</span>
                 <span class="ent-mode-cta">Chọn chế độ →</span>
               </button>
+              <button id="ent-choose-grammar" class="ent-mode-card" type="button">
+                <span class="ent-seal">法</span>
+                <span class="ent-mode-title">Luyện tập ngữ pháp</span>
+                <span class="ent-mode-desc">Tìm lỗi sai, sắp xếp câu và dịch Việt ⇄ Trung theo cấp HSK 1–4.</span>
+                <span class="ent-mode-cta">Chọn trò chơi →</span>
+              </button>
             </div>
           </div>
 
@@ -321,6 +327,7 @@
           <div id="ent-meaning-view" hidden></div>
           <div id="ent-pinyin-view" hidden></div>
           <div id="ent-sort-view" hidden></div>
+          <div id="ent-grammar-view" hidden></div>
 
         </div>
       </section>
@@ -377,6 +384,7 @@
   <script type="module" src="game-nghia.js"></script>
   <script type="module" src="game-pinyin.js"></script>
   <script type="module" src="game-xep.js"></script>
+  <script type="module" src="game-nguphap.js"></script>
   <script>
     (function () {
       if (window.location.protocol === "file:") {

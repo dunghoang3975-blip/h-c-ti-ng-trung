@@ -2359,3 +2359,339 @@ input[type="text"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Luyện tập ngữ pháp (Giải trí · Thủy mặc) ---------- */
+.grammar-hub-intro {
+  margin-bottom: 16px;
+}
+
+.grammar-options-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.grammar-level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grammar-level-card {
+  align-items: flex-start;
+}
+
+.grammar-level-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e5c68a;
+  background: rgba(196, 155, 84, 0.16);
+  border: 1px solid rgba(196, 155, 84, 0.35);
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-bottom: 6px;
+}
+
+.grammar-loading,
+.grammar-empty-box {
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 248, 232, 0.05);
+  border: 1px solid rgba(239, 230, 210, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.grammar-error-msg {
+  margin-top: 12px;
+  color: #f3a69b;
+  font-size: 14px;
+}
+
+.grammar-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 8px;
+}
+
+.grammar-hud-stats,
+.grammar-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.grammar-card {
+  margin-top: 14px;
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(255, 248, 232, 0.055);
+  border: 1px solid rgba(239, 230, 210, 0.16);
+}
+
+.grammar-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.grammar-q-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e5c68a;
+}
+
+.grammar-diff-badge,
+.grammar-dir-badge {
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 230, 210, 0.2);
+  color: #efe6d2;
+  background: rgba(255, 248, 232, 0.08);
+}
+
+.grammar-diff-badge.diff-de {
+  border-color: rgba(127, 178, 166, 0.45);
+  color: #a9d6cb;
+}
+
+.grammar-diff-badge.diff-trungbinh {
+  border-color: rgba(229, 198, 138, 0.45);
+  color: #e5c68a;
+}
+
+.grammar-diff-badge.diff-kho {
+  border-color: rgba(217, 102, 87, 0.5);
+  color: #f3a69b;
+}
+
+.grammar-prompt-box {
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(12, 16, 22, 0.45);
+  border: 1px solid rgba(239, 230, 210, 0.12);
+  margin-bottom: 16px;
+}
+
+.grammar-sentence-zh {
+  font-size: 24px;
+  line-height: 1.5;
+  color: #efe6d2;
+  font-weight: 500;
+}
+
+.grammar-sentence-vi {
+  font-size: 19px;
+  line-height: 1.5;
+  color: #efe6d2;
+  font-weight: 500;
+}
+
+.grammar-sentence-py {
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgba(239, 230, 210, 0.7);
+}
+
+.grammar-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.grammar-options-grid.single-col {
+  grid-template-columns: 1fr;
+}
+
+.grammar-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 230, 210, 0.2);
+  background: rgba(255, 248, 232, 0.06);
+  color: #efe6d2;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.grammar-choice-btn:hover:not(:disabled) {
+  border-color: rgba(229, 198, 138, 0.6);
+  background: rgba(255, 248, 232, 0.11);
+}
+
+.grammar-choice-btn.correct {
+  border-color: #7fb2a6;
+  background: rgba(127, 178, 166, 0.22);
+  color: #e6f6f1;
+}
+
+.grammar-choice-btn.wrong {
+  border-color: #c84b3b;
+  background: rgba(200, 75, 59, 0.22);
+  color: #ffd9d4;
+}
+
+.grammar-choice-letter {
+  flex: 0 0 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(229, 198, 138, 0.16);
+  color: #e5c68a;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.grammar-hint-line {
+  font-size: 15px;
+  color: #e5c68a;
+  margin-bottom: 12px;
+}
+
+.grammar-sub-label {
+  font-size: 13px;
+  color: rgba(239, 230, 210, 0.72);
+  margin: 10px 0 6px;
+}
+
+.grammar-answer-slot,
+.grammar-token-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 54px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(12, 16, 22, 0.45);
+  border: 1px dashed rgba(239, 230, 210, 0.22);
+}
+
+.grammar-token-bank {
+  border-style: solid;
+  border-color: rgba(239, 230, 210, 0.12);
+}
+
+.grammar-slot-placeholder {
+  color: rgba(239, 230, 210, 0.45);
+  font-size: 14px;
+  align-self: center;
+}
+
+.grammar-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 198, 138, 0.35);
+  background: rgba(255, 248, 232, 0.08);
+  color: #efe6d2;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.grammar-chip.placed {
+  background: rgba(127, 178, 166, 0.2);
+  border-color: rgba(127, 178, 166, 0.55);
+}
+
+.grammar-chip.used {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.grammar-translate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grammar-text-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 230, 210, 0.25);
+  background: rgba(12, 16, 22, 0.55);
+  color: #efe6d2;
+  font-size: 17px;
+  box-sizing: border-box;
+}
+
+.grammar-action-row,
+.grammar-next-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.grammar-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 230, 210, 0.2);
+  background: rgba(12, 16, 22, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grammar-feedback.is-correct {
+  border-color: rgba(127, 178, 166, 0.55);
+}
+
+.grammar-feedback.is-wrong {
+  border-color: rgba(200, 75, 59, 0.55);
+}
+
+.grammar-fb-status {
+  font-weight: 700;
+  font-size: 15px;
+  color: #efe6d2;
+}
+
+.grammar-fb-answer {
+  font-size: 16px;
+  color: #a9d6cb;
+  font-weight: 600;
+}
+
+.grammar-fb-pinyin {
+  font-size: 13.5px;
+  color: rgba(239, 230, 210, 0.72);
+}
+
+.grammar-fb-explain {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #efe6d2;
+}
+
+@media (max-width: 720px) {
+  .grammar-level-grid,
+  .grammar-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grammar-sentence-zh {
+    font-size: 20px;
+  }
+}
