@@ -1226,9 +1226,16 @@ function getHsk3PracticeLessons() {
   ].sort((a, b) => Number(a.bai) - Number(b.bai));
 }
 
-function getHsk4aPracticeLessons() {
+function getHsk4PracticeLessons() {
   return [
-    ...(typeof LUYENTAP_HSK4A_BAI1_3 !== "undefined" ? LUYENTAP_HSK4A_BAI1_3 : [])
+    ...(typeof LUYENTAP_HSK4A_BAI1_3 !== "undefined" ? LUYENTAP_HSK4A_BAI1_3 : []),
+    ...(typeof LUYENTAP_HSK4A_BAI4_6 !== "undefined" ? LUYENTAP_HSK4A_BAI4_6 : []),
+    ...(typeof LUYENTAP_HSK4A_BAI7_9 !== "undefined" ? LUYENTAP_HSK4A_BAI7_9 : []),
+    ...(typeof LUYENTAP_HSK4A_BAI10 !== "undefined" ? LUYENTAP_HSK4A_BAI10 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI1_3 !== "undefined" ? LUYENTAP_HSK4B_BAI1_3 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI4_6 !== "undefined" ? LUYENTAP_HSK4B_BAI4_6 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI7_9 !== "undefined" ? LUYENTAP_HSK4B_BAI7_9 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI10 !== "undefined" ? LUYENTAP_HSK4B_BAI10 : [])
   ].sort((a, b) => Number(a.bai) - Number(b.bai));
 }
 
@@ -1239,7 +1246,7 @@ function renderLessonPractice(level, lessonNumber) {
   const lesson = level === 3
     ? getHsk3PracticeLessons().find(item => Number(item.bai) === lessonNumber)
     : level === 4
-      ? getHsk4aPracticeLessons().find(item => Number(item.bai) === lessonNumber)
+      ? getHsk4PracticeLessons().find(item => Number(item.bai) === lessonNumber)
       : null;
   if (!lesson) {
     const empty = document.createElement("div");
