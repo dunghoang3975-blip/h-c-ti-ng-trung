@@ -686,9 +686,15 @@ function renderRoadmap() {
   }
 }
 
-function isHsk4SplitLesson(level, lessonNumber) {
-  // Đang bật thử cho HSK 4A Bài 1; khi duyệt xong đổi thành `level === 4` cho toàn bộ 4A & 4B.
-  return level === 4 && Number(lessonNumber) === 1;
+function isHsk4SplitLesson(level) {
+  return level === 4;
+}
+
+function getHsk4ExtraData(lessonNumber) {
+  const key = String(lessonNumber);
+  if (typeof HSK4A_PHAN12 !== "undefined" && HSK4A_PHAN12[key]) return HSK4A_PHAN12[key];
+  if (typeof HSK4B_PHAN12 !== "undefined" && HSK4B_PHAN12[key]) return HSK4B_PHAN12[key];
+  return null;
 }
 
 function renderTopicDetail() {
@@ -979,8 +985,8 @@ function renderLessonReading(level, lessonNumber) {
   let texts = null;
 
   if (isSplit && (activePart === 1 || activePart === 2)) {
-    const extra = typeof HSK4_READINGS_EXTRA !== "undefined" ? HSK4_READINGS_EXTRA[String(lessonNumber)] : null;
-    texts = extra ? extra[`phan${activePart}`] : null;
+    const extra = getHsk4ExtraData(lessonNumber);
+    texts = extra?.baidoc ? extra.baidoc[`phan${activePart}`] : null;
   } else {
     readingData = level === 1
       ? (typeof HSK1_READINGS !== "undefined" ? HSK1_READINGS[String(lessonNumber)] : null)
@@ -1405,8 +1411,8 @@ function renderLessonPractice(level, lessonNumber) {
 
   let lesson = null;
   if (isSplit && (activePart === 1 || activePart === 2)) {
-    const extra = typeof LUYENTAP_HSK4_PHAN12 !== "undefined" ? LUYENTAP_HSK4_PHAN12[String(lessonNumber)] : null;
-    lesson = extra ? extra[`phan${activePart}`] : null;
+    const extra = getHsk4ExtraData(lessonNumber);
+    lesson = extra?.luyentap ? extra.luyentap[`phan${activePart}`] : null;
   } else {
     lesson = level === 3
       ? getHsk3PracticeLessons().find(item => Number(item.bai) === lessonNumber)
