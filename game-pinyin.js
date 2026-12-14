@@ -110,7 +110,8 @@ function startPinyinGame(config) {
     wrongByUid: new Map(),
     wordsByUid: new Map(words.map(word => [word.uid, word])),
     hintUsed: false,
-    submitted: false
+    submitted: false,
+    finished: false
   };
   if (!words.length) {
     renderPinyinEmpty();
@@ -194,6 +195,7 @@ function renderPinyinQuestion() {
   game.nextButton = next;
   game.host.append(topbar, hud, prompt, form);
   input.focus();
+  requestAnimationFrame(() => input.focus());
 }
 
 function checkPinyinAnswer() {
@@ -245,6 +247,12 @@ function updatePinyinHud() {
 function advancePinyinQuestion() {
   const game = pinyinGame;
   if (!game || !game.submitted) return;
+  goNextPinyinQuestion();
+}
+
+function goNextPinyinQuestion() {
+  const game = pinyinGame;
+  if (!game || game.finished) return;
   if (game.index + 1 >= game.words.length) {
     renderPinyinResult();
     return;
@@ -253,8 +261,38 @@ function advancePinyinQuestion() {
   renderPinyinQuestion();
 }
 
+function handlePinyinKeydown(event) {
+  const game = pinyinGame;
+  if (!game || game.finished || !game.words.length) return;
+  if (!game.host || game.host.hidden || game.host.offsetParent === null) return;
+  if (event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+
+  if (event.key === "Enter") {
+    event.preventDefault();
+    if (!game.submitted) {
+      checkPinyinAnswer();
+    } else {
+      advancePinyinQuestion();
+    }
+    return;
+  }
+
+  if (
+    event.key === "ArrowUp" ||
+    event.key === "ArrowDown" ||
+    event.key === "ArrowLeft" ||
+    event.key === "ArrowRight"
+  ) {
+    event.preventDefault();
+    goNextPinyinQuestion();
+  }
+}
+
+document.addEventListener("keydown", handlePinyinKeydown);
+
 function renderPinyinResult() {
   const game = pinyinGame;
+  game.finished = true;
   game.host.replaceChildren();
   const topbar = pinyinElement("div", "ink-topbar");
   const back = pinyinButton("← Quay lại");
