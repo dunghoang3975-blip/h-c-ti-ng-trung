@@ -122,6 +122,12 @@ const state = {
   roadmapLevel: 1,
   activeTopicId: null,
   activeLessonTab: "vocab",
+  lessonFlash: {
+    topicKey: "",
+    flashWords: [],
+    flashIndex: 0,
+    flipped: false
+  },
   readingPinyinVisible: true,
   practice: {
     lessonKey: "",
@@ -442,6 +448,16 @@ function navigate(page) {
   if (page === "game") {
     showEntView(state.ent.view || "mode");
   }
+  syncLessonVocabTheme();
+}
+
+function syncLessonVocabTheme() {
+  const active =
+    Boolean(state.user) &&
+    state.activePage === "home" &&
+    state.homeView === "topic" &&
+    state.activeLessonTab === "vocab";
+  document.body.classList.toggle("lesson-vocab-mode", active);
 }
 
 // ---------- 1. Trang chủ: Luồng Màn hình A -> B -> C ----------
@@ -454,6 +470,7 @@ function showHomeView(view) {
   if (view === "overview") renderHomeOverview();
   else if (view === "roadmap") renderRoadmap();
   else if (view === "topic") renderTopicDetail();
+  syncLessonVocabTheme();
 }
 
 function renderHomeOverview() {
@@ -688,81 +705,129 @@ function renderTopicDetail() {
 
   const listEl = $("topic-word-list");
   listEl.replaceChildren();
-  const frag = document.createDocumentFragment();
+  renderTopicVocabTable(words, listEl);
 
+  const currentTopicKey = `${level}:${topicId}`;
+  if (state.lessonFlash.topicKey !== currentTopicKey) {
+    state.lessonFlash.topicKey = currentTopicKey;
+    state.lessonFlash.flashWords = [...words];
+    state.lessonFlash.flashIndex = 0;
+    state.lessonFlash.flipped = false;
+  }
+  renderFlashcard(state.lessonFlash);
+
+  renderLessonGrammar(level, lessonNumber);
+  renderLessonReading(level, lessonNumber);
+  renderLessonPractice(level, lessonNumber);
+  setLessonTab(state.activeLessonTab);
+}
+
+function renderTopicVocabTable(words, container = $("topic-word-list")) {
+  container.replaceChildren();
   if (!words.length) {
     const empty = document.createElement("div");
     empty.className = "lesson-coming";
     empty.textContent = "Chưa có từ vựng trong bài này.";
-    frag.appendChild(empty);
+    container.appendChild(empty);
+    return;
   }
 
-  words.forEach(w => {
-    const card = document.createElement("div");
-    card.className = "topic-word-card" + (isKnown(w) ? " known" : "");
+  const sheet = document.createElement("div");
+  sheet.className = "lv-sheet";
 
-    const top = document.createElement("div");
-    top.className = "vocab-top";
+  const scrollWrap = document.createElement("div");
+  scrollWrap.className = "lv-table-wrap";
 
-    const han = document.createElement("span");
-    han.className = "vocab-han";
-    han.textContent = w.h;
+  const table = document.createElement("table");
+  table.className = "lv-table";
 
-    const badges = document.createElement("span");
-    badges.className = "vocab-badges";
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  [
+    ["STT", "lv-col-stt"],
+    ["Chữ Hán", "lv-col-han"],
+    ["Pinyin", "lv-col-pin"],
+    ["Nghĩa", "lv-col-mean"],
+    ["Nghe đọc", "lv-col-listen"],
+    ["Đã thuộc", "lv-col-know"]
+  ].forEach(([label, cls]) => {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.className = cls;
+    th.textContent = label;
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  const frag = document.createDocumentFragment();
+
+  words.forEach((w, idx) => {
+    const known = isKnown(w);
+    const tr = document.createElement("tr");
+    if (known) tr.className = "lv-row-known";
+
+    const tdStt = document.createElement("td");
+    tdStt.className = "lv-col-stt";
+    tdStt.textContent = String(idx + 1);
+
+    const tdHan = document.createElement("td");
+    tdHan.className = "lv-col-han";
+    tdHan.textContent = w.h;
+
+    const tdPin = document.createElement("td");
+    tdPin.className = "lv-col-pin";
+    tdPin.textContent = w.p;
+
+    const tdMean = document.createElement("td");
+    tdMean.className = "lv-col-mean";
+    const meanText = document.createElement("span");
+    meanText.className = "lv-mean-text";
+    meanText.textContent = w.m;
+    tdMean.appendChild(meanText);
     if (w.t) {
       const pos = document.createElement("span");
-      pos.className = "badge";
+      pos.className = "lv-pos-tag";
       pos.textContent = w.t;
-      badges.appendChild(pos);
+      tdMean.appendChild(pos);
     }
-    if (isKnown(w)) {
-      const known = document.createElement("span");
-      known.className = "badge ok";
-      known.textContent = "Đã thuộc";
-      badges.appendChild(known);
-    }
-    top.append(han, badges);
 
-    const pin = document.createElement("div");
-    pin.className = "vocab-pin";
-    pin.textContent = w.p;
-
-    const mean = document.createElement("div");
-    mean.className = "vocab-mean";
-    mean.textContent = w.m;
-
-    const actions = document.createElement("div");
-    actions.className = "topic-word-actions";
-
+    const tdListen = document.createElement("td");
+    tdListen.className = "lv-col-listen";
     const btnListen = document.createElement("button");
     btnListen.type = "button";
+    btnListen.className = "lv-btn lv-btn-listen";
     btnListen.textContent = "Nghe đọc";
     btnListen.setAttribute("aria-label", `Nghe phát âm ${w.h}`);
     btnListen.onclick = () => speak(w.h);
+    tdListen.appendChild(btnListen);
 
+    const tdKnow = document.createElement("td");
+    tdKnow.className = "lv-col-know";
     const btnKnow = document.createElement("button");
     btnKnow.type = "button";
-    btnKnow.className = isKnown(w) ? "" : "main";
-    btnKnow.textContent = isKnown(w) ? "Bỏ thuộc" : "Đã thuộc";
+    btnKnow.className = "lv-btn lv-btn-know" + (known ? " is-known" : "");
+    btnKnow.textContent = known ? "Bỏ thuộc" : "Đã thuộc";
     btnKnow.onclick = () => {
       const k = wordKey(w);
       if (state.known[k]) delete state.known[k];
       else state.known[k] = true;
       saveProgressToFirestore();
-      renderTopicDetail();
+      renderTopicVocabTable(words, container);
+      renderFlashcard(state.lessonFlash);
     };
+    tdKnow.appendChild(btnKnow);
 
-    actions.append(btnListen, btnKnow);
-    card.append(top, pin, mean, actions);
-    frag.appendChild(card);
+    tr.append(tdStt, tdHan, tdPin, tdMean, tdListen, tdKnow);
+    frag.appendChild(tr);
   });
 
-  listEl.appendChild(frag);
-  renderLessonGrammar(level, lessonNumber);
-  renderLessonReading(level, lessonNumber);
-  renderLessonPractice(level, lessonNumber);
-  setLessonTab(state.activeLessonTab);
+  tbody.appendChild(frag);
+  table.appendChild(tbody);
+  scrollWrap.appendChild(table);
+  sheet.appendChild(scrollWrap);
+  container.appendChild(sheet);
 }
 
 function renderLessonGrammar(level, lessonNumber) {
@@ -1337,6 +1402,10 @@ function setLessonTab(tab) {
   document.querySelectorAll(".lesson-panel").forEach(panel => {
     panel.hidden = panel.id !== `lesson-panel-${tab}`;
   });
+  if (tab === "flashcard") {
+    renderFlashcard(state.lessonFlash);
+  }
+  syncLessonVocabTheme();
 }
 
 // ---------- 2. Từ vựng: Flashcard + Tra cứu ----------
@@ -1352,8 +1421,10 @@ function refreshFlashWords() {
 
 function renderFlashcard(flashState = state) {
   const isEntFlash = flashState === state.ent;
-  const c = $(isEntFlash ? "ent-card" : "card");
-  const progress = $(isEntFlash ? "ent-prog" : "prog");
+  const isLessonFlash = flashState === state.lessonFlash;
+  const c = $(isEntFlash ? "ent-card" : isLessonFlash ? "lesson-flash-card" : "card");
+  const progress = $(isEntFlash ? "ent-prog" : isLessonFlash ? "lesson-flash-prog" : "prog");
+  if (!c || !progress) return;
   c.replaceChildren();
   const list = flashState.flashWords;
   if (!list.length) {
@@ -1415,6 +1486,10 @@ function markFlashKnown(flashState = state) {
   saveProgressToFirestore();
   goFlash(1, flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
+  if (flashState === state.lessonFlash) {
+    const lessonWords = (WORDS_BY_LEVEL[state.roadmapLevel] || []).filter(item => item.topicId === state.activeTopicId);
+    renderTopicVocabTable(lessonWords);
+  }
 }
 
 function resetFlashProgress(flashState = state) {
@@ -1424,6 +1499,10 @@ function resetFlashProgress(flashState = state) {
   saveProgressToFirestore();
   renderFlashcard(flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
+  if (flashState === state.lessonFlash) {
+    const lessonWords = (WORDS_BY_LEVEL[state.roadmapLevel] || []).filter(item => item.topicId === state.activeTopicId);
+    renderTopicVocabTable(lessonWords);
+  }
 }
 
 function renderVocabList() {
@@ -2086,6 +2165,7 @@ function handleSignedOut() {
   refreshFlashWords();
   $("app-shell").hidden = true;
   $("auth-screen").hidden = false;
+  syncLessonVocabTheme();
 }
 
 async function initFirebase() {
@@ -2199,6 +2279,26 @@ function bindEvents() {
   document.querySelectorAll("#home-topic-detail > .lesson-tabs > .lesson-tab").forEach(button => {
     button.onclick = () => setLessonTab(button.dataset.lessonTab);
   });
+  $("lesson-flash-card").onclick = () => {
+    state.lessonFlash.flipped = !state.lessonFlash.flipped;
+    renderFlashcard(state.lessonFlash);
+  };
+  $("lesson-flash-card").onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      state.lessonFlash.flipped = !state.lessonFlash.flipped;
+      renderFlashcard(state.lessonFlash);
+    }
+  };
+  $("lesson-flash-prev").onclick = () => goFlash(-1, state.lessonFlash);
+  $("lesson-flash-next").onclick = () => goFlash(1, state.lessonFlash);
+  $("lesson-flash-listen").onclick = () => {
+    const word = state.lessonFlash.flashWords[state.lessonFlash.flashIndex];
+    if (word) speak(word.h);
+  };
+  $("lesson-flash-know").onclick = () => markFlashKnown(state.lessonFlash);
+  $("lesson-flash-shuffle").onclick = () => shuffleFlash(state.lessonFlash);
+  $("lesson-flash-reset").onclick = () => resetFlashProgress(state.lessonFlash);
   $("reading-pinyin-toggle").onchange = e => {
     state.readingPinyinVisible = e.target.checked;
     document.querySelectorAll(".reading-pinyin-block").forEach(block => {

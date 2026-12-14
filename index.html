@@ -98,12 +98,29 @@
           </div>
           <div class="lesson-tabs" role="tablist" aria-label="Nội dung bài học">
             <button class="lesson-tab active" id="lesson-tab-vocab" type="button" role="tab" aria-selected="true" aria-controls="lesson-panel-vocab" data-lesson-tab="vocab">Từ mới</button>
+            <button class="lesson-tab" id="lesson-tab-flashcard" type="button" role="tab" aria-selected="false" aria-controls="lesson-panel-flashcard" data-lesson-tab="flashcard">Flashcard</button>
             <button class="lesson-tab" id="lesson-tab-grammar" type="button" role="tab" aria-selected="false" aria-controls="lesson-panel-grammar" data-lesson-tab="grammar">Ngữ pháp</button>
             <button class="lesson-tab" id="lesson-tab-reading" type="button" role="tab" aria-selected="false" aria-controls="lesson-panel-reading" data-lesson-tab="reading">Bài đọc</button>
             <button class="lesson-tab" id="lesson-tab-practice" type="button" role="tab" aria-selected="false" aria-controls="lesson-panel-practice" data-lesson-tab="practice">Luyện tập</button>
           </div>
           <section id="lesson-panel-vocab" class="lesson-panel" role="tabpanel" aria-labelledby="lesson-tab-vocab">
             <div id="topic-word-list" class="topic-word-list"></div>
+          </section>
+          <section id="lesson-panel-flashcard" class="lesson-panel" role="tabpanel" aria-labelledby="lesson-tab-flashcard" hidden>
+            <div class="home-wrap lesson-flash-wrap">
+              <div class="card" id="lesson-flash-card" tabindex="0" role="button" aria-label="Thẻ từ vựng bài học, bấm để lật"></div>
+              <div class="row">
+                <button id="lesson-flash-prev" type="button">Trước</button>
+                <button id="lesson-flash-listen" type="button">Nghe</button>
+                <button id="lesson-flash-next" type="button">Sau</button>
+              </div>
+              <div class="row">
+                <button id="lesson-flash-know" class="main" type="button">Đã thuộc</button>
+                <button id="lesson-flash-shuffle" type="button">Xáo trộn</button>
+                <button id="lesson-flash-reset" type="button">Làm lại</button>
+              </div>
+              <div id="lesson-flash-prog"></div>
+            </div>
           </section>
           <section id="lesson-panel-grammar" class="lesson-panel" role="tabpanel" aria-labelledby="lesson-tab-grammar" hidden>
             <div id="lesson-grammar-content"></div>
