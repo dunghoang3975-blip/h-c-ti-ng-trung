@@ -122,6 +122,12 @@ const state = {
   roadmapLevel: 1,
   activeTopicId: null,
   activeLessonTab: "vocab",
+  hsk4Parts: {
+    lessonKey: "",
+    vocabPart: 1,
+    readingPart: 1,
+    practicePart: 1
+  },
   readingPinyinVisible: true,
   practice: {
     lessonKey: "",
@@ -680,6 +686,11 @@ function renderRoadmap() {
   }
 }
 
+function isHsk4SplitLesson(level, lessonNumber) {
+  // Đang bật thử cho HSK 4A Bài 1; khi duyệt xong đổi thành `level === 4` cho toàn bộ 4A & 4B.
+  return level === 4 && Number(lessonNumber) === 1;
+}
+
 function renderTopicDetail() {
   const level = state.roadmapLevel;
   const topicId = state.activeTopicId;
@@ -690,6 +701,14 @@ function renderTopicDetail() {
   const lessonNumber = level === 4
     ? Number(topicId)
     : getTopicsForLevel(level).findIndex(item => item.id === topicId) + 1;
+  const currentLessonKey = `${level}-${lessonNumber}`;
+  if (state.hsk4Parts.lessonKey !== currentLessonKey) {
+    state.hsk4Parts.lessonKey = currentLessonKey;
+    state.hsk4Parts.vocabPart = 1;
+    state.hsk4Parts.readingPart = 1;
+    state.hsk4Parts.practicePart = 1;
+  }
+
   $("topic-title").textContent = `Bài ${lessonNumber}: ${topicTitle}`;
   $("topic-sub").textContent = level === 3
     ? `${levelDisplayName(level)} · ${words.length} từ vựng · ${topic?.subtitle || ""}`
@@ -699,7 +718,7 @@ function renderTopicDetail() {
 
   const listEl = $("topic-word-list");
   listEl.replaceChildren();
-  renderTopicVocabTable(words, listEl);
+  renderTopicVocabTable(words, listEl, level, lessonNumber);
 
   renderLessonGrammar(level, lessonNumber);
   renderLessonReading(level, lessonNumber);
@@ -707,7 +726,7 @@ function renderTopicDetail() {
   setLessonTab(state.activeLessonTab);
 }
 
-function renderTopicVocabTable(words, container = $("topic-word-list")) {
+function renderTopicVocabTable(words, container = $("topic-word-list"), level = state.roadmapLevel, lessonNumber = Number(state.activeTopicId)) {
   container.replaceChildren();
   if (!words.length) {
     const empty = document.createElement("div");
@@ -715,6 +734,40 @@ function renderTopicVocabTable(words, container = $("topic-word-list")) {
     empty.textContent = "Chưa có từ vựng trong bài này.";
     container.appendChild(empty);
     return;
+  }
+
+  let displayWords = words;
+  let sttOffset = 0;
+
+  if (isHsk4SplitLesson(level, lessonNumber) && words.length > 1) {
+    const splitAt = Math.ceil(words.length / 2);
+    const activePart = state.hsk4Parts.vocabPart === 2 ? 2 : 1;
+
+    const partBar = document.createElement("div");
+    partBar.className = "hsk4-part-bar hsk4-vocab-part-bar";
+    partBar.setAttribute("role", "tablist");
+    partBar.setAttribute("aria-label", "Chọn phần từ mới");
+
+    [
+      { part: 1, label: `Phần 1 (1–${splitAt})` },
+      { part: 2, label: `Phần 2 (${splitAt + 1}–${words.length})` }
+    ].forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hsk4-part-btn" + (activePart === item.part ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(activePart === item.part));
+      btn.textContent = item.label;
+      btn.onclick = () => {
+        state.hsk4Parts.vocabPart = item.part;
+        renderTopicVocabTable(words, container, level, lessonNumber);
+      };
+      partBar.appendChild(btn);
+    });
+    container.appendChild(partBar);
+
+    displayWords = activePart === 1 ? words.slice(0, splitAt) : words.slice(splitAt);
+    sttOffset = activePart === 1 ? 0 : splitAt;
   }
 
   const sheet = document.createElement("div");
@@ -748,14 +801,14 @@ function renderTopicVocabTable(words, container = $("topic-word-list")) {
   const tbody = document.createElement("tbody");
   const frag = document.createDocumentFragment();
 
-  words.forEach((w, idx) => {
+  displayWords.forEach((w, idx) => {
     const known = isKnown(w);
     const tr = document.createElement("tr");
     if (known) tr.className = "lv-row-known";
 
     const tdStt = document.createElement("td");
     tdStt.className = "lv-col-stt";
-    tdStt.textContent = String(idx + 1);
+    tdStt.textContent = String(sttOffset + idx + 1);
 
     const tdHan = document.createElement("td");
     tdHan.className = "lv-col-han";
@@ -799,7 +852,7 @@ function renderTopicVocabTable(words, container = $("topic-word-list")) {
       if (state.known[k]) delete state.known[k];
       else state.known[k] = true;
       saveProgressToFirestore();
-      renderTopicVocabTable(words, container);
+      renderTopicVocabTable(words, container, level, lessonNumber);
     };
     tdKnow.appendChild(btnKnow);
 
@@ -898,22 +951,56 @@ function renderLessonReading(level, lessonNumber) {
   content.replaceChildren();
   $("reading-pinyin-toggle").checked = state.readingPinyinVisible;
 
-  const readingData = level === 1
-    ? (typeof HSK1_READINGS !== "undefined" ? HSK1_READINGS[String(lessonNumber)] : null)
-    : level === 2
-      ? (typeof HSK2_READINGS !== "undefined" ? HSK2_READINGS[String(lessonNumber)] : null)
-      : level === 3
-        ? (typeof HSK3_READINGS !== "undefined" ? HSK3_READINGS[String(lessonNumber)] : null)
-        : level === 4
-          ? (typeof HSK4A_READINGS !== "undefined" ? HSK4A_READINGS[String(lessonNumber)] : null)
-            || (typeof HSK4B_READINGS !== "undefined" ? HSK4B_READINGS[String(lessonNumber)] : null)
-          : null;
-  const texts = readingData?.texts;
+  const isSplit = isHsk4SplitLesson(level, lessonNumber);
+  let activePart = 3;
+  if (isSplit) {
+    activePart = [1, 2, 3].includes(state.hsk4Parts.readingPart) ? state.hsk4Parts.readingPart : 1;
+    const partBar = document.createElement("div");
+    partBar.className = "hsk4-part-bar";
+    partBar.setAttribute("role", "tablist");
+    partBar.setAttribute("aria-label", "Chọn phần bài đọc");
+    [1, 2, 3].forEach(part => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hsk4-part-btn" + (activePart === part ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(activePart === part));
+      btn.textContent = `Phần ${part}`;
+      btn.onclick = () => {
+        state.hsk4Parts.readingPart = part;
+        renderLessonReading(level, lessonNumber);
+      };
+      partBar.appendChild(btn);
+    });
+    content.appendChild(partBar);
+  }
+
+  let readingData = null;
+  let texts = null;
+
+  if (isSplit && (activePart === 1 || activePart === 2)) {
+    const extra = typeof HSK4_READINGS_EXTRA !== "undefined" ? HSK4_READINGS_EXTRA[String(lessonNumber)] : null;
+    texts = extra ? extra[`phan${activePart}`] : null;
+  } else {
+    readingData = level === 1
+      ? (typeof HSK1_READINGS !== "undefined" ? HSK1_READINGS[String(lessonNumber)] : null)
+      : level === 2
+        ? (typeof HSK2_READINGS !== "undefined" ? HSK2_READINGS[String(lessonNumber)] : null)
+        : level === 3
+          ? (typeof HSK3_READINGS !== "undefined" ? HSK3_READINGS[String(lessonNumber)] : null)
+          : level === 4
+            ? (typeof HSK4A_READINGS !== "undefined" ? HSK4A_READINGS[String(lessonNumber)] : null)
+              || (typeof HSK4B_READINGS !== "undefined" ? HSK4B_READINGS[String(lessonNumber)] : null)
+            : null;
+    texts = readingData?.texts;
+  }
 
   if (!Array.isArray(texts) || texts.length === 0) {
     const empty = document.createElement("div");
     empty.className = "lesson-coming";
-    empty.textContent = readingData?.note || "Bài đọc cho bài này sắp ra mắt";
+    empty.textContent = isSplit && activePart !== 3
+      ? "Sắp ra mắt"
+      : (readingData?.note || "Bài đọc cho bài này sắp ra mắt");
     content.appendChild(empty);
     return;
   }
@@ -1292,12 +1379,43 @@ function renderLessonPractice(level, lessonNumber) {
   const content = $("lesson-practice-content");
   content.replaceChildren();
 
-  const lesson = level === 3
-    ? getHsk3PracticeLessons().find(item => Number(item.bai) === lessonNumber)
-    : level === 4
-      ? getHsk4PracticeLessons().find(item => Number(item.bai) === lessonNumber)
-      : null;
-  if (!lesson) {
+  const isSplit = isHsk4SplitLesson(level, lessonNumber);
+  let activePart = 3;
+  if (isSplit) {
+    activePart = [1, 2, 3].includes(state.hsk4Parts.practicePart) ? state.hsk4Parts.practicePart : 1;
+    const partBar = document.createElement("div");
+    partBar.className = "hsk4-part-bar";
+    partBar.setAttribute("role", "tablist");
+    partBar.setAttribute("aria-label", "Chọn phần luyện tập");
+    [1, 2, 3].forEach(part => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hsk4-part-btn" + (activePart === part ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(activePart === part));
+      btn.textContent = `Phần ${part}`;
+      btn.onclick = () => {
+        state.hsk4Parts.practicePart = part;
+        renderLessonPractice(level, lessonNumber);
+      };
+      partBar.appendChild(btn);
+    });
+    content.appendChild(partBar);
+  }
+
+  let lesson = null;
+  if (isSplit && (activePart === 1 || activePart === 2)) {
+    const extra = typeof LUYENTAP_HSK4_PHAN12 !== "undefined" ? LUYENTAP_HSK4_PHAN12[String(lessonNumber)] : null;
+    lesson = extra ? extra[`phan${activePart}`] : null;
+  } else {
+    lesson = level === 3
+      ? getHsk3PracticeLessons().find(item => Number(item.bai) === lessonNumber)
+      : level === 4
+        ? getHsk4PracticeLessons().find(item => Number(item.bai) === lessonNumber)
+        : null;
+  }
+
+  if (!isSplit && !lesson) {
     const empty = document.createElement("div");
     empty.className = "lesson-coming";
     empty.textContent = "Bài luyện tập cho bài này sắp ra mắt";
@@ -1305,26 +1423,30 @@ function renderLessonPractice(level, lessonNumber) {
     return;
   }
 
-  const listeningValid = Array.isArray(lesson.nghe)
-    ? lesson.nghe.length === 15
-    : lesson.nghe
-      && typeof lesson.nghe.doan === "string"
-      && typeof lesson.nghe.pinyin === "string"
-      && typeof lesson.nghe.nghia === "string"
-      && Array.isArray(lesson.nghe.cauhoi)
-      && lesson.nghe.cauhoi.length > 0;
-  const grammarValid = Array.isArray(lesson.nguphap) && lesson.nguphap.length === 10;
-  const readingValid = Array.isArray(lesson.dochieu?.cauhoi) && lesson.dochieu.cauhoi.length === 7;
-  if (!listeningValid || !grammarValid || !readingValid) {
-    throw new Error(`Dữ liệu luyện tập HSK ${level} bài ${lessonNumber} chưa đủ số câu.`);
+  if (lesson && (!isSplit || activePart === 3)) {
+    const listeningValid = Array.isArray(lesson.nghe)
+      ? lesson.nghe.length === 15
+      : lesson.nghe
+        && typeof lesson.nghe.doan === "string"
+        && typeof lesson.nghe.pinyin === "string"
+        && typeof lesson.nghe.nghia === "string"
+        && Array.isArray(lesson.nghe.cauhoi)
+        && lesson.nghe.cauhoi.length > 0;
+    const grammarValid = Array.isArray(lesson.nguphap) && lesson.nguphap.length === 10;
+    const readingValid = Array.isArray(lesson.dochieu?.cauhoi) && lesson.dochieu.cauhoi.length === 7;
+    if (!listeningValid || !grammarValid || !readingValid) {
+      throw new Error(`Dữ liệu luyện tập HSK ${level} bài ${lessonNumber} chưa đủ số câu.`);
+    }
   }
 
   const title = document.createElement("h2");
   title.className = "grammar-lesson-title";
-  title.textContent = `Bài ${lesson.bai} · ${lesson.tieude}`;
+  title.textContent = lesson
+    ? `Bài ${lesson.bai} · ${lesson.tieude}`
+    : `Bài ${lessonNumber} · Phần ${activePart} (${activePart === 1 ? "Nửa từ đầu" : "Nửa từ sau"})`;
   content.appendChild(title);
 
-  const lessonKey = `${level}-${lessonNumber}`;
+  const lessonKey = isSplit ? `${level}-${lessonNumber}-p${activePart}` : `${level}-${lessonNumber}`;
   if (state.practice.lessonKey !== lessonKey) {
     state.practice.lessonKey = lessonKey;
     state.practice.tab = "nghe";
@@ -1368,10 +1490,32 @@ function renderLessonPractice(level, lessonNumber) {
   content.appendChild(panel);
 
   if (state.practice.tab === "nghe") {
+    if (!lesson || !lesson.nghe || (Array.isArray(lesson.nghe) ? !lesson.nghe.length : !lesson.nghe.cauhoi?.length)) {
+      const empty = document.createElement("div");
+      empty.className = "lesson-coming";
+      empty.textContent = "Sắp ra mắt";
+      panel.appendChild(empty);
+      return;
+    }
     renderPracticeListening(lesson, lessonNumber, panel, level);
   } else if (state.practice.tab === "nguphap") {
-    renderPracticeQuiz(lesson.nguphap, `${level}-${lessonNumber}-nguphap`, panel, lessonNumber);
+    if (!lesson || !Array.isArray(lesson.nguphap) || !lesson.nguphap.length) {
+      const empty = document.createElement("div");
+      empty.className = "lesson-coming";
+      empty.textContent = "Sắp ra mắt";
+      panel.appendChild(empty);
+      return;
+    }
+    const quizPrefix = isSplit && activePart !== 3 ? `${level}-${lessonNumber}-p${activePart}-nguphap` : `${level}-${lessonNumber}-nguphap`;
+    renderPracticeQuiz(lesson.nguphap, quizPrefix, panel, lessonNumber);
   } else {
+    if (!lesson || !lesson.dochieu || !Array.isArray(lesson.dochieu.cauhoi) || !lesson.dochieu.cauhoi.length) {
+      const empty = document.createElement("div");
+      empty.className = "lesson-coming";
+      empty.textContent = "Sắp ra mắt";
+      panel.appendChild(empty);
+      return;
+    }
     renderPracticeReading(lesson, lessonNumber, panel, level);
   }
 }

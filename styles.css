@@ -3052,3 +3052,51 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
     font-size: 10px;
   }
 }
+
+/* Thanh chọn Phần 1 / Phần 2 / Phần 3 cho HSK 4 */
+.hsk4-part-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.hsk4-part-btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.hsk4-part-btn:hover {
+  border-color: var(--label-gold);
+}
+
+.hsk4-part-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Màu riêng cho thanh chọn Phần 1 / Phần 2 trong tab Từ mới */
+body.lesson-vocab-mode .hsk4-vocab-part-bar .hsk4-part-btn {
+  background: rgba(255, 252, 248, 0.88);
+  border-color: #F3CFD9;
+  color: #5C4951;
+}
+
+body.lesson-vocab-mode .hsk4-vocab-part-bar .hsk4-part-btn:hover {
+  border-color: #C9607A;
+  color: #B8445A;
+}
+
+body.lesson-vocab-mode .hsk4-vocab-part-bar .hsk4-part-btn.active {
+  background: #C9607A;
+  border-color: #C9607A;
+  color: #fff;
+}
