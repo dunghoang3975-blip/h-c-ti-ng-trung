@@ -1759,6 +1759,7 @@ function showEntView(view) {
   $("ent-pinyin-view").hidden = view !== "pinyin";
   $("ent-sort-view").hidden = view !== "sort";
   $("ent-grammar-view").hidden = view !== "grammar";
+  $("ent-sentence-view").hidden = view !== "sentence";
 
   if (view === "setup") {
     $("ent-setup-mode-label").textContent = {
@@ -1767,7 +1768,8 @@ function showEntView(view) {
       meaning: "Chọn nghĩa",
       survival: "Sinh tồn 3 mạng",
       pinyin: "Gõ Pinyin",
-      sort: "Xếp từ vào nhóm"
+      sort: "Xếp từ vào nhóm",
+      sentence: "Dịch từng câu"
     }[state.ent.mode] || "Giải trí";
     renderEntTopics();
   } else if (view === "flash") {
@@ -2534,6 +2536,15 @@ function bindEvents() {
       onBack: () => showEntView("mode")
     });
   };
+  $("ent-choose-sentence").onclick = () => {
+    state.ent.mode = "sentence";
+    state.ent.level = 3;
+    state.ent.topicId = "all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.level === "3");
+    });
+    showEntView("setup");
+  };
   $("ent-setup-back").onclick = () => showEntView("mode");
   $("ent-flash-back").onclick = () => showEntView("setup");
   document.querySelectorAll(".ent-level-btn").forEach(btn => {
@@ -2576,6 +2587,26 @@ function bindEvents() {
         level: state.ent.level,
         summary: $("ent-selected-summary").textContent,
         host: $("ent-sort-view"),
+        onChooseLesson: () => showEntView("setup")
+      });
+    } else if (state.ent.mode === "sentence") {
+      showEntView("sentence");
+      if (typeof window.startSentenceGame !== "function") {
+        $("ent-sentence-view").textContent = "Không tải được game-dich-cau.js. Hãy tải lại trang.";
+        return;
+      }
+      const level = state.ent.level;
+      const topicId = state.ent.topicId;
+      const lessonNumber = topicId === "all"
+        ? null
+        : level === 4
+          ? Number(topicId)
+          : getTopicsForLevel(level).findIndex(item => item.id === topicId) + 1;
+      window.startSentenceGame({
+        level,
+        lessonNumber,
+        summary: $("ent-selected-summary").textContent,
+        host: $("ent-sentence-view"),
         onChooseLesson: () => showEntView("setup")
       });
     } else {

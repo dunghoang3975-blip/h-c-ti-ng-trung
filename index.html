@@ -229,6 +229,12 @@
                 <span class="ent-mode-desc">Tìm lỗi sai, sắp xếp câu và dịch Việt ⇄ Trung theo cấp HSK 1–4.</span>
                 <span class="ent-mode-cta">Chọn trò chơi →</span>
               </button>
+              <button id="ent-choose-sentence" class="ent-mode-card" type="button">
+                <span class="ent-seal">句</span>
+                <span class="ent-mode-title">Dịch từng câu</span>
+                <span class="ent-mode-desc">Tách từng câu từ đoạn văn bài học, luyện Hán → Pinyin và Việt → Trung.</span>
+                <span class="ent-mode-cta">Chọn chế độ →</span>
+              </button>
             </div>
           </div>
 
@@ -328,6 +334,7 @@
           <div id="ent-pinyin-view" hidden></div>
           <div id="ent-sort-view" hidden></div>
           <div id="ent-grammar-view" hidden></div>
+          <div id="ent-sentence-view" hidden></div>
 
         </div>
       </section>
@@ -387,6 +394,7 @@
   <script type="module" src="game-pinyin.js"></script>
   <script type="module" src="game-xep.js"></script>
   <script type="module" src="game-nguphap.js"></script>
+  <script type="module" src="game-dich-cau.js"></script>
   <script>
     (function () {
       if (window.location.protocol === "file:") {

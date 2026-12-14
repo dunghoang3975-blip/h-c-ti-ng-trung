@@ -3100,3 +3100,47 @@ body.lesson-vocab-mode .hsk4-vocab-part-bar .hsk4-part-btn.active {
   border-color: #C9607A;
   color: #fff;
 }
+
+/* Trò chơi "Dịch từng câu" (dùng chung giao diện Gõ Pinyin) */
+.sentence-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+
+.sentence-mode-note {
+  font-size: 13px;
+  color: var(--ink-muted, #c0c7d0);
+}
+
+.sentence-prompt-zh {
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+.sentence-prompt-vi {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.sentence-fb-status {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sentence-fb-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-align: left;
+  font-weight: 400;
+}
+
+.sentence-fb-zh {
+  font-size: 17px;
+  font-weight: 600;
+}

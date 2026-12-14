@@ -1,0 +1,568 @@
+// Trò chơi "Dịch từng câu" — lấy đúng đoạn văn có sẵn của bài đang chọn, tách câu theo 。？！
+// HSK 1–2: lấy từ Bài đọc (chỉ mở chế độ Hán → Pinyin vì chưa có nghĩa tiếng Việt)
+// HSK 3–4: lấy từ đoạn Nghe trong Luyện tập (đủ Hán + Pinyin + Nghĩa Việt, mở cả 2 chế độ)
+
+let sentenceGame = null;
+
+const SENTENCE_TONE_PAIRS = [
+  ["āáǎà", "a"],
+  ["ēéěè", "e"],
+  ["īíǐì", "i"],
+  ["ōóǒò", "o"],
+  ["ūúǔù", "u"],
+  ["ǖǘǚǜ", "ü"]
+];
+
+const sentToneMarked = new Map();
+const sentToneUnmarked = new Map();
+SENTENCE_TONE_PAIRS.forEach(([marked, plain]) => {
+  [...marked].forEach((ch, idx) => {
+    sentToneMarked.set(ch, plain);
+    sentToneUnmarked.set(`${plain}${idx + 1}`, ch);
+  });
+});
+
+function sentEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function sentBtn(label, extraClass = "") {
+  const button = sentEl("button", `seal-btn ${extraClass}`.trim(), label);
+  button.type = "button";
+  return button;
+}
+
+// Chuẩn hóa bỏ chữ hoa, khoảng trắng và dấu câu
+function stripPunctAndSpace(value) {
+  return String(value || "")
+    .toLocaleLowerCase()
+    .normalize("NFC")
+    .replace(/[\s\p{P}\p{S}]+/gu, "");
+}
+
+function normalizePinyinRaw(value) {
+  return stripPunctAndSpace(value)
+    .replace(/u:/g, "ü")
+    .replace(/v/g, "ü");
+}
+
+function markSyllable(syllable, tone) {
+  if (tone === 0 || tone === 5) return syllable;
+  const preferred = syllable.indexOf("a") >= 0
+    ? syllable.indexOf("a")
+    : syllable.indexOf("e") >= 0
+      ? syllable.indexOf("e")
+      : syllable.includes("ou")
+        ? syllable.indexOf("o")
+        : Math.max(
+          syllable.lastIndexOf("a"),
+          syllable.lastIndexOf("e"),
+          syllable.lastIndexOf("i"),
+          syllable.lastIndexOf("o"),
+          syllable.lastIndexOf("u"),
+          syllable.lastIndexOf("ü")
+        );
+  if (preferred < 0) return syllable;
+  const base = syllable[preferred];
+  const marked = sentToneUnmarked.get(`${base}${tone}`);
+  return marked
+    ? `${syllable.slice(0, preferred)}${marked}${syllable.slice(preferred + 1)}`
+    : syllable;
+}
+
+function convertNumberTones(value) {
+  const input = normalizePinyinRaw(value);
+  if (!/\d/.test(input)) return null;
+  const syllables = [...input.matchAll(/([a-zü]+)([0-5])/g)];
+  if (!syllables.length || syllables.map(m => m[0]).join("") !== input) return null;
+  return syllables.map(([, syl, tone]) => markSyllable(syl, Number(tone))).join("");
+}
+
+function canonicalPinyin(value) {
+  const norm = normalizePinyinRaw(value);
+  return convertNumberTones(norm) || norm;
+}
+
+function removeTones(value) {
+  return [...canonicalPinyin(value)]
+    .map(ch => sentToneMarked.get(ch) || ch)
+    .join("");
+}
+
+// Chấm điểm: 2 = đúng hoàn toàn, 1 = đúng pinyin nhưng sai/thiếu thanh điệu, 0 = sai
+function gradeSentenceAnswer(typed, item, mode) {
+  const raw = String(typed || "").trim();
+  if (!raw) return 0;
+
+  if (mode === "vi-zh") {
+    const typedHan = stripPunctAndSpace(raw);
+    const expectedHan = stripPunctAndSpace(item.zh);
+    if (typedHan && typedHan === expectedHan) return 2;
+  }
+
+  const typedTone = canonicalPinyin(raw);
+  const expectedTone = canonicalPinyin(item.py);
+  if (typedTone && typedTone === expectedTone) return 2;
+
+  const typedPlain = removeTones(raw);
+  const expectedPlain = removeTones(item.py);
+  if (typedPlain && typedPlain === expectedPlain) return 1;
+
+  return 0;
+}
+
+// Tách câu tiếng Trung theo dấu 。？！ (giữ kèm dấu ngoặc đóng ”」 nếu có)
+function splitChineseSentences(text) {
+  const src = String(text || "").trim();
+  if (!src) return [];
+  const matches = src.match(/[^。？！]+[。？！]+(?:[”’」』])?|[^。？！]+$/g) || [];
+  return matches.map(s => s.trim()).filter(Boolean);
+}
+
+// Tách câu Pinyin / Tiếng Việt theo dấu . ? ! (không cắt dấu chấm viết tắt hoặc số thập phân)
+function splitLatinSentences(text) {
+  const src = String(text || "").trim();
+  if (!src) return [];
+  const matches = src.match(/[^.?!]+[.?!]+(?:["”’')\]])?|[^.?!]+$/g) || [];
+  return matches.map(s => s.trim()).filter(Boolean);
+}
+
+function extractFromPassage(zhText, pyText, viText) {
+  const zhList = splitChineseSentences(zhText);
+  if (!zhList.length) return [];
+  const pyList = splitLatinSentences(pyText);
+  const viList = viText ? splitLatinSentences(viText) : [];
+
+  const pyAligned = pyList.length === zhList.length;
+  const viAligned = !viText || viList.length === zhList.length;
+
+  if (pyAligned && viAligned) {
+    return zhList.map((zh, i) => ({
+      zh,
+      py: pyList[i] || "",
+      vi: viText ? (viList[i] || "") : ""
+    }));
+  }
+
+  // Nếu số dấu câu không khớp 1-1 giữa Hán/Pinyin/Việt, giữ nguyên đoạn đã tách theo câu ngắn nhất hoặc ghép nguyên câu
+  if (zhList.length === 1) {
+    return [{ zh: zhList[0], py: String(pyText || "").trim(), vi: String(viText || "").trim() }];
+  }
+
+  // Cố gắng ghép tỉ lệ tương ứng để không bịa câu mới
+  return zhList.map((zh, i) => ({
+    zh,
+    py: pyAligned
+      ? pyList[i]
+      : (pyList[Math.min(i, pyList.length - 1)] || String(pyText || "").trim()),
+    vi: !viText
+      ? ""
+      : viAligned
+        ? viList[i]
+        : (viList[Math.min(i, viList.length - 1)] || String(viText || "").trim())
+  }));
+}
+
+function getHsk3PracticePool() {
+  return [
+    ...(typeof LUYENTAP_HSK3 !== "undefined" ? LUYENTAP_HSK3 : []),
+    ...(typeof LUYENTAP_HSK3_BAI4_6 !== "undefined" ? LUYENTAP_HSK3_BAI4_6 : []),
+    ...(typeof LUYENTAP_HSK3_BAI7_9 !== "undefined" ? LUYENTAP_HSK3_BAI7_9 : []),
+    ...(typeof LUYENTAP_HSK3_BAI10_12 !== "undefined" ? LUYENTAP_HSK3_BAI10_12 : []),
+    ...(typeof LUYENTAP_HSK3_BAI13_15 !== "undefined" ? LUYENTAP_HSK3_BAI13_15 : []),
+    ...(typeof LUYENTAP_HSK3_BAI16_18 !== "undefined" ? LUYENTAP_HSK3_BAI16_18 : [])
+  ].sort((a, b) => Number(a.bai) - Number(b.bai));
+}
+
+function getHsk4PracticePool() {
+  return [
+    ...(typeof LUYENTAP_HSK4A_BAI1_3 !== "undefined" ? LUYENTAP_HSK4A_BAI1_3 : []),
+    ...(typeof LUYENTAP_HSK4A_BAI4_6 !== "undefined" ? LUYENTAP_HSK4A_BAI4_6 : []),
+    ...(typeof LUYENTAP_HSK4A_BAI7_9 !== "undefined" ? LUYENTAP_HSK4A_BAI7_9 : []),
+    ...(typeof LUYENTAP_HSK4A_BAI10 !== "undefined" ? LUYENTAP_HSK4A_BAI10 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI1_3 !== "undefined" ? LUYENTAP_HSK4B_BAI1_3 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI4_6 !== "undefined" ? LUYENTAP_HSK4B_BAI4_6 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI7_9 !== "undefined" ? LUYENTAP_HSK4B_BAI7_9 : []),
+    ...(typeof LUYENTAP_HSK4B_BAI10 !== "undefined" ? LUYENTAP_HSK4B_BAI10 : [])
+  ].sort((a, b) => Number(a.bai) - Number(b.bai));
+}
+
+function collectSentencesForSelection(level, lessonNumber) {
+  const sentences = [];
+
+  if (level === 1 || level === 2) {
+    const readings = level === 1
+      ? (typeof HSK1_READINGS !== "undefined" ? HSK1_READINGS : {})
+      : (typeof HSK2_READINGS !== "undefined" ? HSK2_READINGS : {});
+    const keys = lessonNumber
+      ? [String(lessonNumber)]
+      : Object.keys(readings).sort((a, b) => Number(a) - Number(b));
+
+    keys.forEach(k => {
+      const entry = readings[k];
+      if (!entry || !Array.isArray(entry.texts)) return;
+      entry.texts.forEach(text => {
+        if (Array.isArray(text.lines) && text.lines.length) {
+          text.lines.forEach(line => {
+            sentences.push(...extractFromPassage(line.zh, line.py, ""));
+          });
+        } else if (text.zhBlock) {
+          sentences.push(...extractFromPassage(text.zhBlock, text.pyBlock || "", ""));
+        }
+      });
+    });
+    return sentences;
+  }
+
+  if (level === 3) {
+    const pool = getHsk3PracticePool();
+    const lessons = lessonNumber
+      ? pool.filter(item => Number(item.bai) === Number(lessonNumber))
+      : pool;
+    lessons.forEach(lesson => {
+      if (Array.isArray(lesson.nghe)) {
+        lesson.nghe.forEach(item => {
+          if (item && item.text) {
+            sentences.push(...extractFromPassage(item.text, item.pinyin || "", item.nghia || ""));
+          }
+        });
+      } else if (lesson.nghe && lesson.nghe.doan) {
+        sentences.push(...extractFromPassage(lesson.nghe.doan, lesson.nghe.pinyin || "", lesson.nghe.nghia || ""));
+      }
+    });
+    return sentences;
+  }
+
+  if (level === 4) {
+    const pool = getHsk4PracticePool();
+    const lessons = lessonNumber
+      ? pool.filter(item => Number(item.bai) === Number(lessonNumber))
+      : pool;
+    lessons.forEach(lesson => {
+      if (lesson.nghe && lesson.nghe.doan) {
+        sentences.push(...extractFromPassage(lesson.nghe.doan, lesson.nghe.pinyin || "", lesson.nghe.nghia || ""));
+      }
+    });
+    return sentences;
+  }
+
+  return sentences;
+}
+
+function startSentenceGame(config) {
+  const sentences = collectSentencesForSelection(config.level, config.lessonNumber)
+    .filter(item => item.zh && item.py);
+  const hasVietnamese = sentences.some(item => item.vi && item.vi.trim());
+
+  sentenceGame = {
+    ...config,
+    sentences,
+    hasVietnamese,
+    mode: "han-py", // "han-py" | "vi-zh"
+    index: 0,
+    correctCount: 0,
+    toneWarnCount: 0,
+    wrongItems: [],
+    hintUsed: false,
+    submitted: false,
+    finished: false
+  };
+
+  if (!sentences.length) {
+    renderSentenceEmpty();
+    return;
+  }
+  renderSentenceQuestion();
+}
+
+function renderSentenceEmpty() {
+  const game = sentenceGame;
+  game.finished = true;
+  game.host.replaceChildren();
+  const topbar = sentEl("div", "ink-topbar");
+  const back = sentBtn("← Chọn bài khác");
+  back.onclick = game.onChooseLesson;
+  topbar.append(back, sentEl("div", "ink-badge", game.summary));
+  game.host.append(
+    topbar,
+    sentEl("p", "meaning-storage-warning", "Bài này chưa có đoạn văn sẵn trong trang. Hãy chọn bài khác.")
+  );
+}
+
+function renderSentenceQuestion() {
+  const game = sentenceGame;
+  const item = game.sentences[game.index];
+  game.submitted = false;
+  game.hintUsed = false;
+  game.finished = false;
+  game.host.replaceChildren();
+
+  const topbar = sentEl("div", "ink-topbar");
+  const back = sentBtn("← Quay lại");
+  back.onclick = () => {
+    game.finished = true;
+    game.onChooseLesson();
+  };
+  topbar.append(back, sentEl("div", "ink-badge", game.summary));
+
+  // Bộ chọn 2 chế độ: Hán → Pinyin / Việt → Trung
+  const modeBar = sentEl("div", "sentence-mode-bar");
+  const btnHanPy = sentBtn("Hán → Pinyin", game.mode === "han-py" ? "primary" : "");
+  btnHanPy.onclick = () => {
+    if (game.mode === "han-py") return;
+    game.mode = "han-py";
+    restartCurrentSentenceMode();
+  };
+  const btnViZh = sentBtn("Việt → Trung", game.mode === "vi-zh" ? "primary" : "");
+  btnViZh.disabled = !game.hasVietnamese;
+  if (!game.hasVietnamese) {
+    btnViZh.title = "HSK 1–2 lấy từ Bài đọc chưa có nghĩa tiếng Việt";
+  }
+  btnViZh.onclick = () => {
+    if (!game.hasVietnamese || game.mode === "vi-zh") return;
+    game.mode = "vi-zh";
+    restartCurrentSentenceMode();
+  };
+  modeBar.append(btnHanPy, btnViZh);
+  if (!game.hasVietnamese) {
+    modeBar.appendChild(
+      sentEl("span", "sentence-mode-note", "HSK 1–2 lấy từ Bài đọc (chưa có nghĩa tiếng Việt) nên chỉ mở chế độ Hán → Pinyin.")
+    );
+  }
+
+  const hud = sentEl("div", "meaning-hud");
+  hud.append(
+    sentEl("span", "meaning-stat", `${game.index + 1}/${game.sentences.length}`),
+    sentEl("span", "meaning-stat", `Đúng ${game.correctCount}`)
+  );
+
+  const prompt = sentEl("div", "meaning-prompt pinyin-prompt");
+  if (game.mode === "han-py") {
+    prompt.appendChild(sentEl("div", "meaning-hanzi sentence-prompt-zh", item.zh));
+  } else {
+    prompt.appendChild(sentEl("div", "meaning-vietnamese sentence-prompt-vi", item.vi));
+  }
+
+  const form = document.createElement("form");
+  form.className = "pinyin-answer-form";
+  const input = document.createElement("input");
+  input.className = "meaning-select pinyin-answer-input";
+  input.type = "text";
+  input.autocomplete = "off";
+  input.autocapitalize = "none";
+  input.spellcheck = false;
+  input.setAttribute("aria-label", game.mode === "han-py" ? "Nhập pinyin của câu" : "Nhập chữ Hán hoặc pinyin");
+  input.placeholder = game.mode === "han-py"
+    ? "Gõ pinyin của câu..."
+    : "Gõ chữ Hán hoặc pinyin...";
+  game.input = input;
+
+  const controls = sentEl("div", "meaning-result-actions pinyin-controls");
+  const check = sentBtn("Kiểm tra", "primary");
+  check.type = "submit";
+  const hint = sentBtn("Gợi ý");
+  hint.onclick = showSentenceHint;
+  const listen = sentBtn("Nghe");
+  listen.onclick = () => speakSentence(item.zh);
+  const next = sentBtn(game.index + 1 === game.sentences.length ? "Xem kết quả" : "Tiếp");
+  next.onclick = goNextSentenceQuestion;
+  controls.append(check, hint, listen, next);
+
+  const hintText = sentEl("p", "pinyin-hint");
+  const feedback = sentEl("div", "pinyin-feedback");
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    checkSentenceAnswer();
+  };
+
+  form.append(input, controls, hintText, feedback);
+  game.checkButton = check;
+  game.hintButton = hint;
+  game.nextButton = next;
+  game.hintText = hintText;
+  game.feedback = feedback;
+  game.host.append(topbar, modeBar, hud, prompt, form);
+
+  input.focus();
+  requestAnimationFrame(() => input.focus());
+}
+
+function restartCurrentSentenceMode() {
+  const game = sentenceGame;
+  game.index = 0;
+  game.correctCount = 0;
+  game.toneWarnCount = 0;
+  game.wrongItems = [];
+  renderSentenceQuestion();
+}
+
+function checkSentenceAnswer() {
+  const game = sentenceGame;
+  if (!game || game.submitted) return;
+  const item = game.sentences[game.index];
+  const grade = gradeSentenceAnswer(game.input.value, item, game.mode);
+
+  game.submitted = true;
+  game.input.disabled = true;
+  if (game.checkButton) game.checkButton.disabled = true;
+  game.hintText.textContent = "";
+
+  game.feedback.replaceChildren();
+  if (grade === 2) {
+    game.correctCount += 1;
+    game.feedback.className = "pinyin-feedback correct";
+    game.feedback.appendChild(sentEl("div", "sentence-fb-status", "Đúng hoàn toàn!"));
+  } else if (grade === 1) {
+    game.correctCount += 1;
+    game.toneWarnCount += 1;
+    game.feedback.className = "pinyin-feedback partial";
+    game.feedback.appendChild(sentEl("div", "sentence-fb-status", "Đúng · Chú ý thanh điệu"));
+  } else {
+    game.wrongItems.push(item);
+    game.feedback.className = "pinyin-feedback wrong";
+    game.feedback.appendChild(sentEl("div", "sentence-fb-status", "Chưa đúng"));
+  }
+
+  // Sau khi kiểm tra, hiện đủ Chữ Hán, Pinyin chuẩn, Nghĩa tiếng Việt
+  const detail = sentEl("div", "sentence-fb-detail");
+  detail.append(
+    sentEl("div", "sentence-fb-zh", `Chữ Hán: ${item.zh}`),
+    sentEl("div", "sentence-fb-py", `Pinyin chuẩn: ${item.py}`)
+  );
+  if (item.vi) {
+    detail.appendChild(sentEl("div", "sentence-fb-vi", `Nghĩa: ${item.vi}`));
+  }
+  game.feedback.appendChild(detail);
+
+  if (game.nextButton) {
+    game.nextButton.classList.add("primary");
+  }
+  updateSentenceHud();
+}
+
+function showSentenceHint() {
+  const game = sentenceGame;
+  if (!game || game.submitted || game.hintUsed) return;
+  const item = game.sentences[game.index];
+  game.hintUsed = true;
+  if (game.hintButton) game.hintButton.disabled = true;
+
+  if (game.mode === "han-py") {
+    const words = item.py.split(/\s+/).filter(Boolean);
+    const preview = words.slice(0, Math.min(3, words.length)).join(" ");
+    game.hintText.textContent = `Gợi ý đầu câu: ${preview}...`;
+  } else {
+    const previewHan = [...item.zh].slice(0, Math.min(4, [...item.zh].length)).join("");
+    const previewPy = item.py.split(/\s+/).filter(Boolean).slice(0, 3).join(" ");
+    game.hintText.textContent = `Gợi ý: ${previewHan}... (${previewPy}...)`;
+  }
+  if (game.input && !game.input.disabled) game.input.focus();
+}
+
+function updateSentenceHud() {
+  const game = sentenceGame;
+  const stats = game.host.querySelectorAll(".meaning-stat");
+  if (stats[1]) stats[1].textContent = `Đúng ${game.correctCount}`;
+}
+
+function goNextSentenceQuestion() {
+  const game = sentenceGame;
+  if (!game || game.finished) return;
+  if (game.index + 1 >= game.sentences.length) {
+    renderSentenceResult();
+    return;
+  }
+  game.index += 1;
+  renderSentenceQuestion();
+}
+
+function handleSentenceKeydown(event) {
+  const game = sentenceGame;
+  if (!game || game.finished || !game.sentences.length) return;
+  if (!game.host || game.host.hidden || game.host.offsetParent === null) return;
+  if (event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+
+  if (event.key === "Enter") {
+    event.preventDefault();
+    if (!game.submitted) {
+      checkSentenceAnswer();
+    } else {
+      goNextSentenceQuestion();
+    }
+    return;
+  }
+
+  if (
+    event.key === "ArrowUp" ||
+    event.key === "ArrowDown" ||
+    event.key === "ArrowLeft" ||
+    event.key === "ArrowRight"
+  ) {
+    event.preventDefault();
+    goNextSentenceQuestion();
+  }
+}
+
+document.addEventListener("keydown", handleSentenceKeydown);
+
+function renderSentenceResult() {
+  const game = sentenceGame;
+  game.finished = true;
+  game.host.replaceChildren();
+
+  const topbar = sentEl("div", "ink-topbar");
+  const back = sentBtn("← Quay lại");
+  back.onclick = game.onChooseLesson;
+  topbar.append(back, sentEl("div", "ink-badge", game.summary));
+
+  const heading = sentEl("h2", "meaning-heading", "Kết quả Dịch từng câu");
+  const stats = sentEl("div", "meaning-result-grid pinyin-result-grid");
+  [
+    ["Số câu đúng", `${game.correctCount}/${game.sentences.length}`],
+    ["Cần chú ý thanh điệu", String(game.toneWarnCount)],
+    ["Chế độ", game.mode === "han-py" ? "Hán → Pinyin" : "Việt → Trung"]
+  ].forEach(([label, value]) => {
+    const box = sentEl("div", "meaning-result-box");
+    box.append(
+      sentEl("div", "match-result-label", label),
+      sentEl("div", "match-result-val", value)
+    );
+    stats.appendChild(box);
+  });
+
+  const wrongHeading = sentEl("h3", "meaning-wrong-title", "Câu cần ôn lại");
+  const wrongList = sentEl("div", "match-wrong-list");
+  if (!game.wrongItems.length) {
+    wrongList.appendChild(sentEl("p", "ink-sub", "Không có câu sai."));
+  } else {
+    game.wrongItems.forEach(item => {
+      const line = item.vi
+        ? `${item.zh} (${item.py}) · ${item.vi}`
+        : `${item.zh} (${item.py})`;
+      wrongList.appendChild(sentEl("div", "match-wrong-item", line));
+    });
+  }
+
+  const actions = sentEl("div", "meaning-result-actions");
+  const replay = sentBtn("Chơi lại", "primary");
+  replay.onclick = restartCurrentSentenceMode;
+  const chooseLesson = sentBtn("Chọn bài khác");
+  chooseLesson.onclick = game.onChooseLesson;
+  actions.append(replay, chooseLesson);
+
+  game.host.append(topbar, heading, stats, wrongHeading, wrongList, actions);
+}
+
+function speakSentence(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "zh-CN";
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance);
+}
+
+window.startSentenceGame = startSentenceGame;
