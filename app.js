@@ -122,12 +122,6 @@ const state = {
   roadmapLevel: 1,
   activeTopicId: null,
   activeLessonTab: "vocab",
-  lessonFlash: {
-    topicKey: "",
-    flashWords: [],
-    flashIndex: 0,
-    flipped: false
-  },
   readingPinyinVisible: true,
   practice: {
     lessonKey: "",
@@ -707,15 +701,6 @@ function renderTopicDetail() {
   listEl.replaceChildren();
   renderTopicVocabTable(words, listEl);
 
-  const currentTopicKey = `${level}:${topicId}`;
-  if (state.lessonFlash.topicKey !== currentTopicKey) {
-    state.lessonFlash.topicKey = currentTopicKey;
-    state.lessonFlash.flashWords = [...words];
-    state.lessonFlash.flashIndex = 0;
-    state.lessonFlash.flipped = false;
-  }
-  renderFlashcard(state.lessonFlash);
-
   renderLessonGrammar(level, lessonNumber);
   renderLessonReading(level, lessonNumber);
   renderLessonPractice(level, lessonNumber);
@@ -815,7 +800,6 @@ function renderTopicVocabTable(words, container = $("topic-word-list")) {
       else state.known[k] = true;
       saveProgressToFirestore();
       renderTopicVocabTable(words, container);
-      renderFlashcard(state.lessonFlash);
     };
     tdKnow.appendChild(btnKnow);
 
@@ -1402,9 +1386,6 @@ function setLessonTab(tab) {
   document.querySelectorAll(".lesson-panel").forEach(panel => {
     panel.hidden = panel.id !== `lesson-panel-${tab}`;
   });
-  if (tab === "flashcard") {
-    renderFlashcard(state.lessonFlash);
-  }
   syncLessonVocabTheme();
 }
 
@@ -1421,9 +1402,8 @@ function refreshFlashWords() {
 
 function renderFlashcard(flashState = state) {
   const isEntFlash = flashState === state.ent;
-  const isLessonFlash = flashState === state.lessonFlash;
-  const c = $(isEntFlash ? "ent-card" : isLessonFlash ? "lesson-flash-card" : "card");
-  const progress = $(isEntFlash ? "ent-prog" : isLessonFlash ? "lesson-flash-prog" : "prog");
+  const c = $(isEntFlash ? "ent-card" : "card");
+  const progress = $(isEntFlash ? "ent-prog" : "prog");
   if (!c || !progress) return;
   c.replaceChildren();
   const list = flashState.flashWords;
@@ -1486,10 +1466,6 @@ function markFlashKnown(flashState = state) {
   saveProgressToFirestore();
   goFlash(1, flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
-  if (flashState === state.lessonFlash) {
-    const lessonWords = (WORDS_BY_LEVEL[state.roadmapLevel] || []).filter(item => item.topicId === state.activeTopicId);
-    renderTopicVocabTable(lessonWords);
-  }
 }
 
 function resetFlashProgress(flashState = state) {
@@ -1499,10 +1475,6 @@ function resetFlashProgress(flashState = state) {
   saveProgressToFirestore();
   renderFlashcard(flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
-  if (flashState === state.lessonFlash) {
-    const lessonWords = (WORDS_BY_LEVEL[state.roadmapLevel] || []).filter(item => item.topicId === state.activeTopicId);
-    renderTopicVocabTable(lessonWords);
-  }
 }
 
 function renderVocabList() {
@@ -2279,26 +2251,6 @@ function bindEvents() {
   document.querySelectorAll("#home-topic-detail > .lesson-tabs > .lesson-tab").forEach(button => {
     button.onclick = () => setLessonTab(button.dataset.lessonTab);
   });
-  $("lesson-flash-card").onclick = () => {
-    state.lessonFlash.flipped = !state.lessonFlash.flipped;
-    renderFlashcard(state.lessonFlash);
-  };
-  $("lesson-flash-card").onkeydown = e => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      state.lessonFlash.flipped = !state.lessonFlash.flipped;
-      renderFlashcard(state.lessonFlash);
-    }
-  };
-  $("lesson-flash-prev").onclick = () => goFlash(-1, state.lessonFlash);
-  $("lesson-flash-next").onclick = () => goFlash(1, state.lessonFlash);
-  $("lesson-flash-listen").onclick = () => {
-    const word = state.lessonFlash.flashWords[state.lessonFlash.flashIndex];
-    if (word) speak(word.h);
-  };
-  $("lesson-flash-know").onclick = () => markFlashKnown(state.lessonFlash);
-  $("lesson-flash-shuffle").onclick = () => shuffleFlash(state.lessonFlash);
-  $("lesson-flash-reset").onclick = () => resetFlashProgress(state.lessonFlash);
   $("reading-pinyin-toggle").onchange = e => {
     state.readingPinyinVisible = e.target.checked;
     document.querySelectorAll(".reading-pinyin-block").forEach(block => {

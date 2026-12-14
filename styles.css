@@ -2700,12 +2700,17 @@ input[type="text"] {
    CSS RIÊNG CHO TAB "TỪ MỚI" TRONG TRANG BÀI HỌC (body.lesson-vocab-mode)
    Chỉ áp dụng khi đang mở tab Từ mới; chuyển tab/trang khác giữ nguyên cũ.
    ========================================================================== */
+body.lesson-vocab-mode {
+  background: #F7F0E8;
+}
+
 body.lesson-vocab-mode .app-shell {
   position: relative;
-  background: #F7F0E8;
+  background: transparent;
   background-image: none;
 }
 
+/* Lớp ảnh nền đứng yên khi cuộn trang */
 body.lesson-vocab-mode .app-shell::before {
   content: "";
   position: fixed;
@@ -2713,18 +2718,34 @@ body.lesson-vocab-mode .app-shell::before {
   z-index: 0;
   pointer-events: none;
   background-color: #F7F0E8;
-  background-image:
-    linear-gradient(
-      to right,
-      #F7F0E8 0%,
-      #F7F0E8 calc(100% - 48vh),
-      rgba(247, 240, 232, 0.72) calc(100% - 40vh),
-      rgba(247, 240, 232, 0) calc(100% - 26vh)
-    ),
-    url("nen-tu-vung.png");
-  background-position: left top, right center;
-  background-size: 100% 100%, auto 100vh;
-  background-repeat: no-repeat, no-repeat;
+  background-image: url("nen-tu-vung.png");
+  background-position: right center;
+  background-size: auto 100vh;
+  background-repeat: no-repeat;
+}
+
+/* Lớp làm mờ dần mép trái ảnh (ảnh rộng ~46.2vh khi cao 100vh) để liền màu kem #F7F0E8 */
+body.lesson-vocab-mode .app-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    #F7F0E8 0%,
+    #F7F0E8 calc(100% - 46.5vh),
+    rgba(247, 240, 232, 0.72) calc(100% - 41vh),
+    rgba(247, 240, 232, 0) calc(100% - 33vh)
+  );
+}
+
+body.lesson-vocab-mode .app-shell > .main-content {
+  position: relative;
+  z-index: 2;
+  margin-left: 0;
+  margin-right: auto;
+  max-width: min(860px, calc(100% - 34vh));
 }
 
 body.lesson-vocab-mode #home-topic-detail {
@@ -2740,7 +2761,7 @@ body.lesson-vocab-mode #home-topic-detail #topic-sub {
 }
 
 body.lesson-vocab-mode #home-topic-detail #topic-back {
-  background: rgba(255, 252, 248, 0.9);
+  background: rgba(255, 252, 248, 0.92);
   color: #B8445A;
   border-color: #F0C4D1;
 }
@@ -2756,7 +2777,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs {
 }
 
 body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab {
-  background: rgba(255, 252, 248, 0.85);
+  background: rgba(255, 252, 248, 0.88);
   color: #5C4951;
   border-color: #F3CFD9;
 }
@@ -2772,16 +2793,15 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
   color: #fff;
 }
 
-/* Ghi đè dạng thẻ -> khung trắng ngà lệch trái chứa bảng kiểu Word */
+/* Ghi đè dạng thẻ -> khung trắng ngà hơi trong suốt lệch trái chứa bảng kiểu Word */
 #lesson-panel-vocab .topic-word-list {
   display: block;
 }
 
 #lesson-panel-vocab .lv-sheet {
   width: 100%;
-  max-width: min(860px, calc(100% - 34vh));
   margin: 0 auto 24px 0;
-  background: rgba(255, 252, 248, 0.86);
+  background: rgba(255, 252, 248, 0.84);
   backdrop-filter: blur(8px);
   border: 1px solid #F3CFD9;
   border-radius: 16px;
@@ -2791,8 +2811,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
 
 #lesson-panel-vocab .lv-table-wrap {
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
 }
 
 #lesson-panel-vocab .lv-table {
@@ -2807,7 +2826,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
   color: #2E2A2E;
   font-weight: 700;
   text-align: left;
-  padding: 12px 12px;
+  padding: 12px 10px;
   border-bottom: 1.5px solid #EFC1CE;
   border-right: 1px solid #F6DCE3;
   white-space: nowrap;
@@ -2820,7 +2839,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
 }
 
 #lesson-panel-vocab .lv-table tbody td {
-  padding: 11px 12px;
+  padding: 11px 10px;
   border-bottom: 1px solid #F5D6DF;
   border-right: 1px solid #F8E3E9;
   vertical-align: middle;
@@ -2839,7 +2858,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
 }
 
 #lesson-panel-vocab .lv-col-stt {
-  width: 48px;
+  width: 44px;
   text-align: center;
   color: #7D646D;
   font-weight: 600;
@@ -2856,13 +2875,12 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
 #lesson-panel-vocab .lv-col-pin {
   color: #B8445A;
   font-weight: 600;
-  white-space: nowrap;
 }
 
 #lesson-panel-vocab .lv-col-mean {
   color: #2E2A2E;
-  min-width: 170px;
   line-height: 1.45;
+  word-break: break-word;
 }
 
 #lesson-panel-vocab .lv-pos-tag {
@@ -2878,7 +2896,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
 
 #lesson-panel-vocab .lv-col-listen,
 #lesson-panel-vocab .lv-col-know {
-  width: 108px;
+  width: 96px;
   text-align: center;
   white-space: nowrap;
 }
@@ -2888,7 +2906,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
@@ -2926,10 +2944,6 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
   background: rgba(201, 96, 122, 0.14);
 }
 
-#lesson-panel-flashcard .lesson-flash-wrap {
-  margin-top: 8px;
-}
-
 @media (max-width: 860px) {
   body.lesson-vocab-mode .app-shell::before {
     background-image: url("nen-tu-vung.png");
@@ -2938,20 +2952,103 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
     background-repeat: no-repeat;
   }
 
+  body.lesson-vocab-mode .app-shell::after {
+    display: none;
+  }
+
+  body.lesson-vocab-mode .app-shell > .main-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  #home-topic-detail > .lesson-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+  }
+
+  #home-topic-detail > .lesson-tabs > .lesson-tab {
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 2px;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   #lesson-panel-vocab .lv-sheet {
+    width: 100%;
     max-width: 100%;
     margin-left: 0;
     margin-right: 0;
-    background: rgba(255, 252, 248, 0.9);
+    border-radius: 12px;
+    background: rgba(255, 252, 248, 0.88);
+  }
+
+  #lesson-panel-vocab .lv-table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 12.5px;
   }
 
   #lesson-panel-vocab .lv-table thead th,
   #lesson-panel-vocab .lv-table tbody td {
-    padding: 9px 8px;
-    font-size: 13.5px;
+    padding: 8px 4px;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  #lesson-panel-vocab .lv-table thead th {
+    font-size: 11px;
+    text-align: center;
+  }
+
+  #lesson-panel-vocab .lv-col-stt {
+    width: 8%;
+    font-size: 11.5px;
   }
 
   #lesson-panel-vocab .lv-col-han {
-    font-size: 18px;
+    width: 17%;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  #lesson-panel-vocab .lv-col-pin {
+    width: 19%;
+    font-size: 12px;
+  }
+
+  #lesson-panel-vocab .lv-col-mean {
+    width: 26%;
+    font-size: 12px;
+  }
+
+  #lesson-panel-vocab .lv-col-listen,
+  #lesson-panel-vocab .lv-col-know {
+    width: 15%;
+    text-align: center;
+  }
+
+  #lesson-panel-vocab .lv-btn {
+    width: 100%;
+    min-height: 32px;
+    padding: 4px 3px;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  #lesson-panel-vocab .lv-pos-tag {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 0 4px;
+    font-size: 10px;
   }
 }
