@@ -1,0 +1,577 @@
+TỪ VỰNG CHIA PHẦN & NGỮ PHÁP — HSK 4A (Bài 1–10)
+Nguồn: hsk4.js & ngu-phap-hsk4a.js (giữ nguyên dữ liệu gốc, chia đôi giống hệt web)
+
+====================================================================
+MẪU CẤU TRÚC DỮ LIỆU CỦA hsk4a-phan12.js (biến HSK4A_PHAN12)
+====================================================================
+"1": {
+  baidoc: {
+    phan1: [
+      {
+        id: 1,
+        title: "Phần 1 · Đoạn 1",
+        type: "dialogue", // hoặc "narrative"
+        zhBlock: "A：你好！\nB：你好！",
+        pyBlock: "A: Nǐ hǎo!\nB: Nǐ hǎo!",
+        lines: [
+          { speaker: "A", speakerPy: "A", zh: "你好！", py: "Nǐ hǎo!" }
+        ]
+      }
+    ],
+    phan2: []
+  },
+  luyentap: {
+    phan1: {
+      sach: "HSK4A",
+      bai: 1,
+      tieude: "Tiêu đề bài · Phần 1",
+      nghe: {
+        doan: "Đoạn nghe chữ Hán...",
+        pinyin: "Pinyin đoạn nghe...",
+        nghia: "Nghĩa tiếng Việt...",
+        cauhoi: [
+          { cauhoi: "...", dapan: ["A", "B", "C", "D"], dung: 0, giaithich: "..." }
+        ]
+      },
+      nguphap: [
+        { cauhoi: "...", dapan: ["A", "B", "C", "D"], dung: 1, giaithich: "..." }
+      ],
+      dochieu: {
+        doan: "Đoạn đọc hiểu chữ Hán...",
+        pinyin: "Pinyin đoạn đọc hiểu...",
+        cauhoi: [
+          { cauhoi: "...", dapan: ["A", "B", "C", "D"], dung: 2, giaithich: "..." }
+        ]
+      }
+    },
+    phan2: null
+  }
+}
+====================================================================
+
+--------------------------------------------------------------------
+BÀI 1: Chúng tôi đã đến Trung Quốc học tập (我们来中国学习了) — Tổng: 40 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–20 · 20 từ):
+1. 签证 | qiānzhèng | thị thực, visa [n.]
+2. 入学 | rùxué | nhập học [v.]
+3. 通知 | tōngzhī | thông báo [v./n.]
+4. 证件 | zhèngjiàn | giấy tờ tùy thân, chứng từ [n.]
+5. 材料 | cáiliào | tài liệu, hồ sơ [n.]
+6. 证 | zhèng | giấy chứng nhận, thẻ [n.]
+7. 任何 | rènhé | bất kỳ [pron.]
+8. 食堂 | shítáng | nhà ăn, căng tin [n.]
+9. 座 | zuò | tòa, ngọn (lượng từ cho núi, tòa nhà) [m.]
+10. 申请 | shēnqǐng | xin, đăng ký [v.]
+11. 奖学金 | jiǎngxuéjīn | học bổng [n.]
+12. 表现 | biǎoxiàn | biểu hiện, thể hiện [v.]
+13. 获得 | huòdé | giành được, đạt được [v.]
+14. 要是 | yàoshi | nếu như [conj.]
+15. 减轻 | jiǎnqīng | giảm nhẹ [v.]
+16. 经济 | jīngjì | kinh tế [n.]
+17. 压力 | yālì | áp lực [n.]
+18. 加油 | jiāyóu | cố lên [v.]
+19. 随着 | suízhe | cùng với, theo [prep.]
+20. 课程 | kèchéng | khóa học, môn học [n.]
+
+>>> PHẦN 2 (STT 21–40 · 20 từ):
+21. 专业 | zhuānyè | chuyên ngành; chuyên nghiệp [n./adj.]
+22. 本科 | běnkē | hệ đại học, cử nhân [n.]
+23. 硕士 | shuòshì | thạc sĩ [n.]
+24. 研究生 | yánjiūshēng | nghiên cứu sinh, học viên cao học [n.]
+25. 博士 | bóshì | tiến sĩ [n.]
+26. 研究 | yánjiū | nghiên cứu [v.]
+27. 活动 | huódòng | hoạt động [n./v.]
+28. 通过 | tōngguò | thông qua [prep./v.]
+29. 交流 | jiāoliú | giao lưu, trao đổi [v.]
+30. 适应 | shìyìng | thích nghi [v.]
+31. 将来 | jiānglái | tương lai [n.]
+32. 国际 | guójì | quốc tế [adj./n.]
+33. 当 | dāng | làm (nghề gì) [v.]
+34. 教育 | jiàoyù | giáo dục [n./v.]
+35. 成为 | chéngwéi | trở thành [v.]
+36. 教师 | jiàoshī | giáo viên [n.]
+37. 贸易 | màoyì | thương mại [n.]
+38. 方面 | fāngmiàn | phương diện, mặt [n.]
+39. 知识 | zhīshi | kiến thức [n.]
+40. 另 | lìng | khác [pron.]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 1:
+1. Đại từ chỉ thị “任何” (指示代词“任何”)
+   - Cấu trúc: 任何 + Danh từ (không thêm 的) + ... + 都 / 也 + Vị ngữ
+   - Giải thích: Mang nghĩa “bất kỳ / bất cứ”. Khi bổ nghĩa cho danh từ thường không mang “的”, phía sau hay đi kèm phó từ “都” hoặc “也”.
+2. Câu phức giả thiết “要是……，就……” (假设复句“要是……，就……”)
+   - Cấu trúc: 要是 + Giả thiết，(Chủ ngữ 2) + 就 + Kết quả
+   - Giải thích: Vế trước đưa ra giả thiết, vế sau biểu thị kết quả phát sinh nếu giả thiết đó thành hiện thực (“nếu… thì…”), dùng nhiều trong khẩu ngữ.
+3. Giới từ “随着” (介词“随着”)
+   - Cấu trúc: 随着 + Cụm từ / Mệnh đề chỉ sự biến đổi，+ Kết quả biến đổi kèm theo
+   - Giải thích: Phía sau “随着” thường là từ ngữ hoặc mệnh đề chỉ sự thay đổi, phát triển, làm điều kiện kéo theo sự thay đổi ở vế sau (“cùng với / theo sự…”).
+4. Câu phức đẳng lập “一方面……，另一方面……” (并列复句“一方面……，另一方面……”)
+   - Cấu trúc: 一方面 + Vế 1，另一方面 + Vế 2
+   - Giải thích: Dùng để trình bày hai khía cạnh, hai nguyên nhân hoặc hai tình huống tồn tại song song cùng lúc (“một mặt…, mặt khác…”).
+
+--------------------------------------------------------------------
+BÀI 2: Đã thuê được căn nhà phù hợp (租到了合适的房子) — Tổng: 37 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–19 · 19 từ):
+1. 房东 | fángdōng | chủ nhà [n.]
+2. 出租 | chūzū | cho thuê [v.]
+3. 房租 | fángzū | tiền thuê nhà [n.]
+4. 收拾 | shōushi | dọn dẹp, thu dọn [v.]
+5. 租 | zū | thuê [v.]
+6. 嗯 | ng | ừ, ừm [int.]
+7. 亮 | liàng | sáng, chiếu sáng [adj./v.]
+8. 就是 | jiùshì | thế là được (dùng cuối câu với 了) [part.]
+9. 种 | zhòng | trồng (cây) [v.]
+10. 周围 | zhōuwéi | xung quanh [n.]
+11. 不过 | búguò | nhưng, tuy nhiên [conj.]
+12. 毕业 | bìyè | tốt nghiệp [v.]
+13. 恐怕 | kǒngpà | e rằng, có lẽ [adv.]
+14. 热闹 | rènao | náo nhiệt, vui vẻ [v./adj./n.]
+15. 入住 | rùzhù | dọn vào ở, nhận phòng [v.]
+16. 日记 | rìjì | nhật ký [n.]
+17. 顺利 | shùnlì | thuận lợi [adj.]
+18. 并 | bìng | và, hơn nữa; hoàn toàn không [conj./adv.]
+19. 客厅 | kètīng | phòng khách [n.]
+
+>>> PHẦN 2 (STT 20–37 · 18 từ):
+20. 台 | tái | chiếc, cái (lượng từ cho máy móc, TV) [m.]
+21. 厨房 | chúfáng | nhà bếp [n.]
+22. 平常 | píngcháng | ngày thường, bình thường [n./adj.]
+23. 基本上 | jīběnshàng | về cơ bản [adv.]
+24. 整个 | zhěnggè | toàn bộ [adj.]
+25. 毛巾 | máojīn | khăn mặt, khăn bông [n.]
+26. 建议 | jiànyì | đề nghị, gợi ý [n./v.]
+27. 查看 | chákàn | xem xét, kiểm tra [v.]
+28. 信息 | xìnxī | thông tin [n.]
+29. 查找 | cházhǎo | tìm kiếm [v.]
+30. 接着 | jiēzhe | tiếp theo, sau đó [adv./v.]
+31. 同时 | tóngshí | đồng thời [conj./n.]
+32. 位置 | wèizhì | vị trí [n.]
+33. 价格 | jiàgé | giá cả [n.]
+34. 理想 | lǐxiǎng | lý tưởng [adj./n.]
+35. 由于 | yóuyú | do, bởi vì [conj./prep.]
+36. 工资 | gōngzī | tiền lương [n.]
+37. 感 | gǎn | cảm giác (hậu tố, vd: 安全感) [suf.]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 2:
+1. Cấu trúc cố định “×就是了” (固定格式“×就是了”)
+   - Cấu trúc: V / Cụm động từ + 就是了
+   - Giải thích: Dùng ở cuối câu trong khẩu ngữ để biểu thị sự khẳng định dứt khoát, trấn an hoặc đề nghị đơn giản (“cứ… là được thôi”).
+2. Câu phức chuyển ngoặt “……，不过……” (转折复句“……，不过……”)
+   - Cấu trúc: Vế 1，不过 + Vế 2 (ý chuyển ngoặt nhẹ / bổ sung hạn chế)
+   - Giải thích: Liên từ “不过” đặt ở đầu vế câu thứ hai để biểu thị sự chuyển ngoặt nhẹ nhàng hoặc bổ sung thêm thông tin đối lập (“tuy nhiên / có điều là”).
+3. Liên từ / Phó từ “并” (连词/副词“并”)
+   - Cấu trúc: (1) Liên từ: V2 âm tiết / Vế 1 + 并 + V2 âm tiết / Vế 2  |  (2) Phó từ: 并 + 不 / 没(有) + V / Adj
+   - Giải thích: (1) Làm liên từ nối hai động từ song âm tiết hoặc vế câu đẳng lập có ý tiến thêm một bước (“và / đồng thời”). (2) Làm phó từ đứng trước từ phủ định để nhấn mạnh ngữ khí phủ định, bác bỏ suy đoán (“thực ra không hề…”).
+4. Liên từ / Giới từ “由于” (连词/介词“由于”)
+   - Cấu trúc: 由于 + Nguyên nhân，(所以 / 因此) + Kết quả
+   - Giải thích: Đứng ở đầu vế trước để chỉ nguyên nhân hoặc lý do (thường dùng trong văn viết hoặc ngữ cảnh trang trọng), vế sau hay phối hợp với “所以” hoặc “因此”.
+
+--------------------------------------------------------------------
+BÀI 3: Quét bằng điện thoại một cái (手机扫一下) — Tổng: 43 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–22 · 22 từ):
+1. 下载 | xiàzài | tải xuống [v.]
+2. 进行 | jìnxíng | tiến hành [v.]
+3. 支付 | zhīfù | thanh toán, chi trả [v.]
+4. 软件 | ruǎnjiàn | phần mềm [n.]
+5. 不仅 | bùjǐn | không những [conj.]
+6. 扫码 | sǎomǎ | quét mã QR [v.]
+7. 结账 | jiézhàng | tính tiền, thanh toán hóa đơn [v.]
+8. 购物 | gòuwù | mua sắm [v.]
+9. 订 | dìng | đặt hàng, đặt trước [v.]
+10. 快递 | kuàidì | chuyển phát nhanh [n.]
+11. 微信 | Wēixìn | WeChat [n. riêng]
+12. 支付宝 | Zhīfùbǎo | Alipay [n. riêng]
+13. 现金 | xiànjīn | tiền mặt [n.]
+14. 网购 | wǎnggòu | mua sắm trực tuyến [v.]
+15. 寄 | jì | gửi (bưu phẩm) [v.]
+16. 等 | děng | vân vân, v.v. [part.]
+17. 货 | huò | hàng hóa [n.]
+18. 甚至 | shènzhì | thậm chí [conj.]
+19. 改变 | gǎibiàn | thay đổi [v.]
+20. 手指 | shǒuzhǐ | ngón tay [n.]
+21. 乱 | luàn | bừa bãi, lộn xộn [adv./adj.]
+22. 管 | guǎn | quản lý, kiềm chế [v.]
+
+>>> PHẦN 2 (STT 23–43 · 21 từ):
+23. 提供 | tígōng | cung cấp [v.]
+24. 身份证 | shēnfènzhèng | thẻ căn cước/CMND [n.]
+25. 个人 | gèrén | cá nhân [n.]
+26. 能否 | néngfǒu | có thể hay không [v.]
+27. 保护 | bǎohù | bảo vệ [v.]
+28. 于是 | yúshì | thế là, do đó [conj.]
+29. 密码 | mìmǎ | mật khẩu [n.]
+30. 随便 | suíbiàn | tùy tiện, bừa bãi [adj./v./conj.]
+31. 技术 | jìshù | kỹ thuật, công nghệ [n.]
+32. 法律 | fǎlǜ | pháp luật [n.]
+33. 手段 | shǒuduàn | biện pháp, thủ đoạn [n.]
+34. 保证 | bǎozhèng | bảo đảm [v./n.]
+35. 网络 | wǎngluò | mạng internet [n.]
+36. 十字路口 | shízì lùkǒu | ngã tư [n.]
+37. 直接 | zhíjiē | trực tiếp, thẳng [adj.]
+38. 转 | zhuǎn | rẽ, chuyển [v.]
+39. 正好 | zhènghǎo | vừa hay, đúng lúc [adv./adj.]
+40. 熟悉 | shúxī | quen thuộc [v.]
+41. 正 | zhèng | chính (hướng), thẳng [adj.]
+42. 目的地 | mùdìdì | điểm đến [n.]
+43. 等 | děng | đợi đến khi [prep.]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 3:
+1. Câu phức chuyển ngoặt “……×是×，就是/不过……” (转折复句“……×是×，就是/不过……”)
+   - Cấu trúc: Chủ ngữ + Adj/V + 是 + Adj/V，就是 / 不过 + Điểm hạn chế
+   - Giải thích: Khẳng định tạm thời một tính chất hay sự việc ở vế trước (“…thì có… thật đấy”), sau đó dùng “就是” hoặc “不过” để nêu điểm hạn chế, mặt trái ở vế sau (“nhưng mà / chỉ có điều là…”).
+2. Câu phức tăng tiến “不仅/不光……，还/而且……” (递进复句“不仅/不光……，还/而且……”)
+   - Cấu trúc: Chủ ngữ + 不仅 / 不光 + Vế 1，还 / 而且 + Vế 2
+   - Giải thích: Biểu thị quan hệ tăng tiến (vế sau mở rộng, nâng cao thêm ý của vế trước: “không chỉ…, mà còn…”). Bài này tập trung vào dạng hai vế có chung một chủ ngữ.
+3. Liên từ “甚至” (连词“甚至”)
+   - Cấu trúc: ……，甚至 + Trường hợp nổi bật / vượt ngoài dự đoán
+   - Giải thích: Dùng để nhấn mạnh một tình huống nổi bật, mức độ sâu hơn hoặc vượt ngoài dự kiến thông thường (“thậm chí…”).
+4. Câu phức nối tiếp “……，于是……” (承接复句“……，于是……”)
+   - Cấu trúc: Sự việc / Nguyên nhân trước，于是 + Hành động / Kết quả tiếp theo
+   - Giải thích: “于是” đặt ở đầu vế câu sau để nối hai sự việc diễn ra liên tiếp theo trình tự thời gian và có quan hệ nhân quả – nối tiếp tự nhiên (“thế là / vì vậy liền…”).
+
+--------------------------------------------------------------------
+BÀI 4: Rất vui vì có thể giúp được bạn (很高兴能帮到你) — Tổng: 39 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–20 · 20 từ):
+1. 啊 | ā | a, ô [int.]
+2. 停 | tíng | dừng lại, đỗ xe [v.]
+3. 交 | jiāo | nộp, đóng (tiền) [v.]
+4. 费 | fèi | phí, chi phí; tốn [n./v.]
+5. 信号 | xìnhào | tín hiệu, sóng (điện thoại) [n.]
+6. 感谢 | gǎnxiè | cảm ơn [v.]
+7. 联系 | liánxì | liên hệ [v.]
+8. 方式 | fāngshì | phương thức, cách thức [n.]
+9. 客气 | kèqi | khách sáo [v./adj.]
+10. 剩 | shèng | còn lại, thừa [v.]
+11. 提 | tí | xách [v.]
+12. 袋子 | dàizi | túi, bao [n.]
+13. 重 | zhòng | nặng; trọng lượng [adj./n.]
+14. 算 | suàn | coi như, tính là [v.]
+15. 再说 | zàishuō | vả lại, hơn nữa [conj.]
+16. 之间 | zhījiān | giữa [n.]
+17. 互相 | hùxiāng | lẫn nhau [adv.]
+18. 辛苦 | xīnkǔ | vất vả [v./adj.]
+19. 出行 | chūxíng | đi lại, ra ngoài [v.]
+20. 距离 | jùlí | khoảng cách, cách [n./v.]
+
+>>> PHẦN 2 (STT 21–39 · 19 từ):
+21. 往往 | wǎngwǎng | thường, thường hay [adv.]
+22. 既 | jì | vừa... [adv.]
+23. 电动车 | diàndòngchē | xe đạp điện, xe máy điện [n.]
+24. 速度 | sùdù | tốc độ [n.]
+25. 充电 | chōngdiàn | sạc điện [v.]
+26. 流行 | liúxíng | thịnh hành, phổ biến [v.]
+27. 省 | shěng | tiết kiệm [v.]
+28. 力气 | lìqi | sức lực [n.]
+29. 乘客 | chéngkè | hành khách [n.]
+30. 购买 | gòumǎi | mua [v.]
+31. 食物 | shíwù | thức ăn, thực phẩm [n.]
+32. 免费 | miǎnfèi | miễn phí [v.]
+33. 早餐 | zǎocān | bữa sáng [n.]
+34. 来得及 | láidejí | kịp lúc [v.]
+35. 鲜花 | xiānhuā | hoa tươi [n.]
+36. 顺便 | shùnbiàn | tiện thể, nhân tiện [adv.]
+37. 心情 | xīnqíng | tâm trạng [n.]
+38. 更加 | gèngjiā | càng thêm [adv.]
+39. 愉快 | yúkuài | vui vẻ [adj.]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 4:
+1. Bổ ngữ khả năng “Động từ + 得/不 + 了 (liǎo)” (可能补语“动词+得/不+了”)
+   - Cấu trúc: V + 得/不 + 了 (liǎo)  |  Từ ly hợp AB → A + 得/不 + 了 + B
+   - Giải thích: Đặt “得了” hoặc “不了” sau động từ (hoặc chen vào giữa từ ly hợp như 上不了网) để biểu thị hành động hoặc kết quả có khả năng hoàn thành, thực hiện được hay không.
+2. Liên từ “再说” (连词“再说”)
+   - Cấu trúc: Lý do / Tình huống 1，再说 + Lý do / Tình huống 2 (bổ sung)
+   - Giải thích: Dùng sau khi đã nêu một lý do hoặc tình huống để bổ sung thêm một lý do khác nhằm củng cố ý kiến (“vả lại / hơn nữa”).
+3. Câu phức đẳng lập “既……，又/也……” (并列复句“既……，又/也……”)
+   - Cấu trúc: 既 + Adj/V/Cụm 1，又 / 也 + Adj/V/Cụm 2 (，还 + ...)
+   - Giải thích: Nối các tính từ, động từ hoặc cụm từ để biểu thị đồng thời có nhiều tính chất hoặc tồn tại nhiều tình huống song song (“vừa…, lại vừa…”).
+4. Cụm từ cố định “来得及 / 来不及” (固定短语“来得及/来不及”)
+   - Cấu trúc: (Chủ ngữ) + 来得及 / 来不及 + (Động từ / Cụm động từ)
+   - Giải thích: “来得及” biểu thị vẫn còn đủ thời gian để làm kịp; “来不及” biểu thị thời gian quá gấp, không còn kịp làm việc gì đó.
+
+--------------------------------------------------------------------
+BÀI 5: “Không sợ cay” và “Sợ không cay” (“不怕辣”和“怕不辣”) — Tổng: 43 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–22 · 22 từ):
+1. 至少 | zhìshǎo | ít nhất [adv.]
+2. 中餐 | zhōngcān | món ăn Trung Quốc, bữa trưa [n.]
+3. 专门 | zhuānmén | chuyên môn, đặc biệt [adv./adj.]
+4. 煮 | zhǔ | nấu, luộc [v.]
+5. 油 | yóu | dầu ăn [n.]
+6. 道 | dào | món (lượng từ cho món ăn, bước) [m.]
+7. 熟 | shú/shóu | chín (thức ăn); quen thuộc [adj.]
+8. 倒 | dào | đổ, rót [v.]
+9. 辣椒 | làjiāo | ớt [n.]
+10. 辣 | là | cay [adj.]
+11. 水煮鱼 | Shuǐzhǔyú | Cá luộc cay Tứ Xuyên [n. riêng]
+12. 敢 | gǎn | dám [v.]
+13. 肚子 | dùzi | bụng [n.]
+14. 相同 | xiāngtóng | giống nhau [adj.]
+15. 顺序 | shùnxù | thứ tự, trình tự [n.]
+16. 够 | gòu | đủ; khá, rất [adv./v.]
+17. 不够 | búgòu | không đủ [adv./v.]
+18. 达到 | dádào | đạt tới [v.]
+19. 聚 | jù | tụ tập, gặp gỡ [v.]
+20. 午餐 | wǔcān | bữa trưa [n.]
+21. 咸 | xián | mặn [adj.]
+22. 凉 | liáng | nguội, mát [adj.]
+
+>>> PHẦN 2 (STT 23–43 · 21 từ):
+23. 酸 | suān | chua; nhức mỏi [adj.]
+24. 汤 | tāng | canh, súp [n.]
+25. 各 | gè | mỗi, từng [adv./pron.]
+26. 付 | fù | trả tiền [v.]
+27. 聚餐 | jùcān | liên hoan, ăn uống cùng nhau [v.]
+28. 辣子鸡 | Làzijī | Gà xào ớt [n. riêng]
+29. 松鼠鳜鱼 | Sōngshǔ Guìyú | Cá quế hình sóc [n. riêng]
+30. 红烧羊肉 | Hóngshāo Yángròu | Thịt cừu kho tàu [n. riêng]
+31. 贵州 | Guìzhōu | Quý Châu [n. riêng]
+32. 酸汤米线 | Suāntāng Mǐxiàn | Bún canh chua [n. riêng]
+33. 随意 | suíyì | tùy ý, thoải mái [adj.]
+34. 正式 | zhèngshì | chính thức, trang trọng [adj.]
+35. 普通 | pǔtōng | bình thường, phổ thông [adj.]
+36. 重视 | zhòngshì | coi trọng [v.]
+37. 座位 | zuòwèi | chỗ ngồi [n.]
+38. 安排 | ānpái | sắp xếp [v.]
+39. 按照 | ànzhào | theo, dựa theo [prep.]
+40. 年龄 | niánlíng | tuổi tác [n.]
+41. 面对 | miànduì | đối diện, đối mặt [v.]
+42. 主人 | zhǔrén | chủ nhà [n.]
+43. 尊重 | zūnzhòng | tôn trọng [v.]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 5:
+1. Phó từ phạm vi “至少” (范围副词“至少”)
+   - Cấu trúc: 至少 + Số lượng / Thời gian / Vế câu
+   - Giải thích: Biểu thị thời gian, số lượng hoặc mức độ không thấp hơn một giới hạn tối thiểu nào đó (“ít nhất / tối thiểu”).
+2. Phó từ / Động từ “够” (副词/动词“够”)
+   - Cấu trúc: (1) Phó từ: 够 + Adj + 的 (mức độ cao)  |  (2) Động từ: (不)够 + (Adj / V)
+   - Giải thích: (1) Làm phó từ trong mẫu “够……的” để nhấn mạnh mức độ cao (“thật là… / đủ sức…”). (2) Làm động từ biểu thị đủ về số lượng hoặc đạt tới một tiêu chuẩn, mức độ nào đó.
+3. Cấu trúc cố định “各×各的” (固定格式“各×各的”)
+   - Cấu trúc: Chủ ngữ (số nhiều) + 各 + Động từ + 各的 + (Tân ngữ)
+   - Giải thích: Biểu thị mỗi người tự làm phần việc cùng loại của riêng mình một cách độc lập, không ảnh hưởng đến nhau (“ai nấy tự…”).
+4. Giới từ “等” (介词“等”)
+   - Cấu trúc: 等 + Thời điểm / Sự kiện (xảy ra xong)，+ Hành động tiếp theo
+   - Giải thích: Trong bài này “等” là giới từ mang nghĩa “đợi đến khi / chờ lúc”, dùng để dẫn ra mốc thời gian hoặc điều kiện.
+
+--------------------------------------------------------------------
+BÀI 6: Anh đi khám bệnh cùng em (我陪你去看病) — Tổng: 40 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–20 · 20 từ):
+1. 咳嗽 | késou | ho [v.]
+2. 咳 | ké | ho [v.]
+3. 厉害 | lìhai | dữ dội, nghiêm trọng; lợi hại [adj.]
+4. 严重 | yánzhòng | nghiêm trọng [adj.]
+5. 赶快 | gǎnkuài | mau chóng, lập tức [adv.]
+6. 陪 | péi | đi cùng, ở bên [v.]
+7. 翻译 | fānyì | phiên dịch [v./n.]
+8. 护士 | hùshi | y tá [n.]
+9. 表 | biǎo | bảng biểu, mẫu đơn [n.]
+10. 性别 | xìngbié | giới tính [n.]
+11. 国籍 | guójí | quốc tịch [n.]
+12. 家庭 | jiātíng | gia đình [n.]
+13. 地址 | dìzhǐ | địa chỉ [n.]
+14. 挂号 | guàhào | đăng ký khám bệnh [v.]
+15. 排队 | páiduì | xếp hàng [v.]
+16. 大厅 | dàtīng | đại sảnh [n.]
+17. 偶尔 | ǒu'ěr | thỉnh thoảng [adv./adj.]
+18. 身 | shēn | thân thể; bộ (quần áo) [n./m.]
+19. 结果 | jiéguǒ | kết quả [n./conj.]
+20. 性 | xìng | tính chất (hậu tố, vd: 流行性) [suf.]
+
+>>> PHẦN 2 (STT 21–40 · 20 từ):
+21. 体温 | tǐwēn | thân nhiệt [n.]
+22. 降 | jiàng | hạ, giảm [v.]
+23. 光 | guāng | chỉ [adv.]
+24. 打针 | dǎzhēn | tiêm thuốc [v.]
+25. 有效 | yǒuxiào | có hiệu quả [v.]
+26. 按时 | ànshí | đúng giờ [adv.]
+27. 汗 | hàn | mồ hôi [n.]
+28. 醒 | xǐng | tỉnh dậy [v.]
+29. 感觉 | gǎnjué | cảm thấy, cảm giác [v./n.]
+30. 低 | dī | thấp [adj.]
+31. 难受 | nánshòu | khó chịu [adj.]
+32. 通 | tōng | thông, hiểu [v.]
+33. 过程 | guòchéng | quá trình [n.]
+34. 部 | bù | khoa, bộ phận [n.]
+35. 收费 | shōufèi | thu phí [v.]
+36. 情况 | qíngkuàng | tình hình [n.]
+37. 好 | hǎo | để, cho tiện [v.]
+38. 治疗 | zhìliáo | điều trị [v.]
+39. 步 | bù | bước [n.]
+40. 部 | bù | bộ (lượng từ cho phim, sách) [m.]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 6:
+1. Tính từ “厉害” làm bổ ngữ mức độ (形容词“厉害”)
+   - Cấu trúc: Động từ + 得 + (Phó từ) + 厉害  |  Tính từ + 得 + 厉害
+   - Giải thích: Đặt sau động từ hoặc tính từ (kèm “得”) để biểu thị mức độ rất cao, dữ dội, nghiêm trọng (“dữ dội / nặng / ghê gớm”).
+2. Cấu trúc cố định “(没)有什么(好)×的” (固定格式“(没)有什么(好)×的”)
+   - Cấu trúc: Chủ ngữ + (没)有什么 + (好) + V / Adj + 的
+   - Giải thích: Biểu thị không có gì đáng để làm, hoặc không cần thiết phải có cảm xúc, trạng thái nào đó (“có gì đâu mà… / chẳng có gì đáng…”).
+3. Phó từ tần suất “偶尔” (频率副词“偶尔”)
+   - Cấu trúc: Chủ ngữ + 偶尔 + (才/会) + Động từ
+   - Giải thích: Biểu thị hành động hoặc tình huống chỉ xảy ra rất ít lần, không thường xuyên (“thỉnh thoảng / đôi khi”).
+4. Câu phức mục đích “……，好……” (目的复句“……，好……”)
+   - Cấu trúc: Hành động / Tình huống 1，好 + Mục đích cần đạt được
+   - Giải thích: Vế trước nêu hành động hoặc điều kiện chuẩn bị, vế sau dùng “好” dẫn ra mục đích của hành động đó (“để / hầu có thể…”).
+
+--------------------------------------------------------------------
+BÀI 7: Học hỏi ngay trong công việc (在工作中学习) — Tổng: 39 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–20 · 20 từ):
+1. 打扰 | dǎrǎo | làm phiền [v.]
+2. 市场 | shìchǎng | thị trường, chợ [n.]
+3. 调查 | diàochá | điều tra, khảo sát [v.]
+4. 计划 | jìhuà | kế hoạch, lên kế hoạch [n./v.]
+5. 内容 | nèiróng | nội dung [n.]
+6. 改 | gǎi | sửa, thay đổi [v.]
+7. 细心 | xìxīn | cẩn thận, tỉ mỉ [adj.]
+8. 客户 | kèhù | khách hàng [n.]
+9. 真正 | zhēnzhèng | thực sự, chân chính [adj./adv.]
+10. 想法 | xiǎngfǎ | suy nghĩ, ý tưởng [n.]
+11. 任务 | rènwù | nhiệm vụ [n.]
+12. 及时 | jíshí | kịp thời [adv./adj.]
+13. 出差 | chūchāi | đi công tác [v.]
+14. 经验 | jīngyàn | kinh nghiệm [n.]
+15. 采访 | cǎifǎng | phỏng vấn [v.]
+16. 产品 | chǎnpǐn | sản phẩm [n.]
+17. 看法 | kànfǎ | cách nhìn, quan điểm [n.]
+18. 提前 | tíqián | làm trước, sớm hơn dự định [v.]
+19. 便于 | biànyú | tiện cho việc [v.]
+20. 既然 | jìrán | đã... thì... [conj.]
+
+>>> PHẦN 2 (STT 21–39 · 19 từ):
+21. 谈 | tán | nói chuyện, bàn bạc [v.]
+22. 笔 | bǐ | khoản (lượng từ cho tiền, giao dịch) [m.]
+23. 生意 | shēngyi | việc kinh doanh, buôn bán [n.]
+24. 困难 | kùnnan | khó khăn [n./adj.]
+25. 优点 | yōudiǎn | ưu điểm [n.]
+26. 缺点 | quēdiǎn | khuyết điểm [n.]
+27. 实际 | shíjì | thực tế [adj./n.]
+28. 效果 | xiàoguǒ | hiệu quả [n.]
+29. 点 | diǎn | điểm [n.]
+30. 一下 | yíxià | bỗng chốc, ngay lập tức [adv.]
+31. 份 | fèn | phần, bản, suất [m.]
+32. 积累 | jīlěi | tích lũy [v.]
+33. 使 | shǐ | khiến, làm cho [v.]
+34. 进入 | jìnrù | bước vào, tiến vào [v.]
+35. 社会 | shèhuì | xã hội [n.]
+36. 管理 | guǎnlǐ | quản lý [v.]
+37. 基础 | jīchǔ | nền tảng, cơ sở [n.]
+38. 能力 | nénglì | năng lực [n.]
+39. 今后 | jīnhòu | sau này, từ nay về sau [n.]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 7:
+1. Cấu trúc cố định “在……方面” (固定格式“在……方面”)
+   - Cấu trúc: 在 + Danh từ / Cụm từ chỉ lĩnh vực + 方面，+ Nội dung bàn luận
+   - Giải thích: Dùng để giới hạn phạm vi, lĩnh vực đang được bàn luận hoặc đánh giá (“về mặt / trong lĩnh vực…”).
+2. Câu phức nhân quả “既然……，就……” (因果复句“既然……，就……”)
+   - Cấu trúc: 既然 + Tiền đề đã rõ / đã xác định，(Chủ ngữ 2) + 就 + Kết luận / Đề nghị
+   - Giải thích: Vế trước nêu ra một sự thật hoặc tiền đề đã biết, vế sau dùng “就” suy ra kết luận hoặc phương án hành động hợp lý từ tiền đề đó (“một khi đã / đã… thì…”).
+3. Cấu trúc cố định “拿……来说” (固定格式“拿……来说”)
+   - Cấu trúc: 拿 + Sự việc / Ví dụ cụ thể + 来说，+ Giải thích
+   - Giải thích: Dùng để dẫn ra một khía cạnh hoặc ví dụ cụ thể nhằm minh họa cho nhận định vừa nêu (“lấy… mà nói / đơn cử như…”).
+4. Câu kiêm ngữ với “使” (兼语句“主语+使+宾语+动词短语”)
+   - Cấu trúc: Chủ ngữ (nguyên nhân) + 使 + Tân ngữ + Cụm động từ / Tính từ
+   - Giải thích: Biểu thị một tình huống hoặc nguyên nhân nào đó làm cho người hay sự vật thay đổi hoặc dẫn đến một kết quả nhất định (“khiến cho / làm cho”).
+
+--------------------------------------------------------------------
+BÀI 8: Lúc cần thư giãn thì cứ thư giãn (该放松时就放松) — Tổng: 40 từ
+--------------------------------------------------------------------
+>>> PHẦN 1 (STT 1–20 · 20 từ):
+1. 紧张 | jǐnzhāng | căng thẳng, hồi hộp [adj.]
+2. 放松 | fàngsōng | thư giãn [v.]
+3. 呀 | yā | a, ôi [int.]
+4. 不管 | bùguǎn | bất kể, cho dù [conj.]
+5. 郊区 | jiāoqū | ngoại ô [n.]
+6. 游玩 | yóuwán | du ngoạn, đi chơi [v.]
+7. 主意 | zhǔyi | ý kiến, chủ ý [n.]
+8. 外出 | wàichū | ra ngoài [v.]
+9. 戴 | dài | đội (mũ), đeo (kính) [v.]
+10. 帽子 | màozi | cái mũ [n.]
+11. 长城 | Chángchéng | Vạn Lý Trường Thành [n. riêng]
+12. 项目 | xiàngmù | dự án, hạng mục [n.]
+13. 加班 | jiābān | tăng ca [v.]
+14. 熬夜 | áoyè | thức khuya [v.]
+15. 否则 | fǒuzé | nếu không thì [conj.]
+16. 失去 | shīqù | mất đi [v.]
+17. 值得 | zhídé | đáng, xứng đáng [v.]
+18. 暂停 | zàntíng | tạm dừng [v.]
+19. 之后 | zhīhòu | sau đó [n.]
+20. 风景 | fēngjǐng | phong cảnh [n.]
+
+>>> PHẦN 2 (STT 21–40 · 20 từ):
+21. 效率 | xiàolǜ | hiệu suất [n.]
+22. 下降 | xiàjiàng | giảm xuống [v.]
+23. 相比 | xiāngbǐ | so sánh với [v.]
+24. 因此 | yīncǐ | vì vậy, do đó [conj.]
+25. 提醒 | tíxǐng | nhắc nhở [v.]
+26. 与 | yǔ | với, và [prep./conj.]
+27. 大自然 | dàzìrán | thiên nhiên [n.]
+28. 美丽 | měilì | xinh đẹp [adj.]
+29. 景色 | jǐngsè | cảnh sắc [n.]
+30. 首都 | shǒudū | thủ đô [n.]
+31. 市区 | shìqū | nội thành [n.]
+32. 眼前 | yǎnqián | trước mắt [n.]
+33. 美景 | měijǐng | cảnh đẹp [n.]
+34. 参观 | cānguān | tham quan [v.]
+35. 景点 | jǐngdiǎn | điểm tham quan [n.]
+36. 交通 | jiāotōng | giao thông [n.]
+37. 乘坐 | chéngzuò | đi, ngồi (xe) [v.]
+38. 十分 | shífēn | vô cùng, rất [adv.]
+39. 实际上 | shíjìshàng | thực tế là [adv.]
+40. 故宫 | Gùgōng | Cố Cung (Tử Cấm Thành) [n. riêng]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 8:
+1. Câu phức điều kiện “不管……，都/也……” (条件复句“不管……，都/也……”)
+   - Cấu trúc: 不管 + Điều kiện / Tình huống / Thay đổi，(Chủ ngữ) + 都 / 也 + Kết quả không đổi
+   - Giải thích: Vế trước đưa ra các điều kiện hoặc khả năng khác nhau (thường đi với đại từ nghi vấn hoặc câu lựa chọn A还是B), vế sau nhấn mạnh kết quả vẫn không thay đổi (“bất kể… đều/cũng…”).
+2. Câu phức giả thiết “……，否则……” (假设复句“……，否则……”)
+   - Cấu trúc: Yêu cầu / Đề nghị / Điều kiện，否则 + Hậu quả xấu nếu không thực hiện
+   - Giải thích: Vế trước nêu yêu cầu, lời khuyên hoặc điều kiện, vế sau dùng “否则” nêu hậu quả xảy ra nếu vế trước không được thực hiện (“nếu không thì…”).
+3. Câu so sánh “跟……相比” (比较句“跟……相比”)
+   - Cấu trúc: 跟 / 与 + Đối tượng so sánh + 相比，+ Kết quả so sánh
+   - Giải thích: Dùng để so sánh hai đối tượng hoặc tình huống (“so với…”). Giới từ “跟” hay dùng trong khẩu ngữ, còn “与” dùng nhiều hơn trong văn viết, tình huống trang trọng.
+4. Cụm từ cố định “有A有B” (固定短语“有A有B”)
+   - Cấu trúc: 有 + A + 有 + B (A, B chủ yếu là từ đơn âm tiết có nghĩa liên quan, gần nhau hoặc đối lập)
+   - Giải thích: Diễn tả sự phong phú, đa dạng hoặc cùng tồn tại hai yếu tố sóng đôi (“có… có…”, như 有山有水, 有大有小, 有男有女).
+
+--------------------------------------------------------------------
+BÀI 9: Gặp được em, thật vừa vặn (遇见你，刚刚好) — Tổng: 0 từ
+--------------------------------------------------------------------
+[Chưa có từ vựng trong hsk4.js cho bài này]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 9:
+1. Câu phức tỉnh lược “不……也……” (紧缩复句“不……也……”)
+   - Cấu trúc: Chủ ngữ + 不 + V1 + 也 + V2
+   - Giải thích: Biểu thị ngay cả trong điều kiện phủ định thì kết quả phía sau vẫn chắc chắn xảy ra (“không… cũng vẫn…”), hay dùng trong khẩu ngữ.
+2. Câu phức chuyển ngoặt “尽管……，但是/可是……” (转折复句“尽管……，但是/可是……”)
+   - Cấu trúc: 尽管 + Tình huống thực tế，但是 / 可是 + Kết quả trái ngược
+   - Giải thích: “尽管” tương đương “虽然” (“mặc dù / dẫu cho”), vế sau dùng “但是” hoặc “可是” nêu tình huống hoặc kết quả ngược lại.
+3. Đại từ chỉ thị “此” (指示代词“此”)
+   - Cấu trúc: 此 + Danh từ / Lượng từ (此次, 此人, 此材料, 此生...)
+   - Giải thích: Tương đương “这 / 这个” (“này / cái này”), dùng chủ yếu trong văn viết hoặc ngữ cảnh trang trọng.
+4. Phó từ thời gian “从来” (时间副词“从来”)
+   - Cấu trúc: Chủ ngữ + 从来 + 不 / 没(有) + V  |  (hoặc khẳng định: 从来都是...)
+   - Giải thích: Chỉ từ trước đến nay vẫn luôn như vậy (“từ trước tới giờ / xưa nay”). Thường dùng trong câu phủ định, đôi khi cũng dùng trong câu khẳng định.
+
+--------------------------------------------------------------------
+BÀI 10: Người miền Nam không hiểu cái lạnh miền Bắc (南方不懂北方的冷) — Tổng: 0 từ
+--------------------------------------------------------------------
+[Chưa có từ vựng trong hsk4.js cho bài này]
+
+>>> ĐIỂM NGỮ PHÁP BÀI 10:
+1. Cấu trúc cố định “说什么/怎么(着)也得×” (固定格式“说什么/怎么(着)也得×”)
+   - Cấu trúc: Chủ ngữ + 说什么 / 怎么(着) + 也得 + Động từ / Cụm động từ
+   - Giải thích: Biểu thị ý bắt buộc, nhất định phải làm bằng được, hay dùng trong khẩu ngữ (“nói gì thì nói cũng phải / thế nào cũng nhất định phải”).
+2. Cụm từ cố định “有的是” (固定短语“有的是”)
+   - Cấu trúc: [Trang 110–119 trong PDF gốc là ảnh scan chưa có lớp chữ]
+   - Giải thích: Mục ngữ pháp số 2 của Bài 10 (có trong Mục lục giáo trình). Trang giải thích và ví dụ gốc nằm trong phần trang scan chưa có lớp văn bản (OCR) của file hsk-course-4a.pdf, cần bổ sung từ ảnh chụp sách.
+3. Liên từ “而” (连词“而”)
+   - Cấu trúc: [Trang 110–119 trong PDF gốc là ảnh scan chưa có lớp chữ]
+   - Giải thích: Mục ngữ pháp số 3 của Bài 10 (có trong Mục lục giáo trình). Trang giải thích và ví dụ gốc nằm trong phần trang scan chưa có lớp văn bản (OCR) của file hsk-course-4a.pdf, cần bổ sung từ ảnh chụp sách.
+4. Phó từ tần suất “再次” (频率副词“再次”)
+   - Cấu trúc: [Trang 110–119 trong PDF gốc là ảnh scan chưa có lớp chữ]
+   - Giải thích: Mục ngữ pháp số 4 của Bài 10 (có trong Mục lục giáo trình). Trang giải thích và ví dụ gốc nằm trong phần trang scan chưa có lớp văn bản (OCR) của file hsk-course-4a.pdf, cần bổ sung từ ảnh chụp sách.
