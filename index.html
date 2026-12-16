@@ -31,6 +31,11 @@
     <header class="mobile-bar">
       <button id="menu-toggle" type="button" aria-label="Mở menu">☰ Menu</button>
       <div id="mobile-title" class="mobile-title">Trang chủ</div>
+      <div class="font-size-controls mobile-font-controls" role="group" aria-label="Điều chỉnh cỡ chữ">
+        <button class="font-size-btn" data-font-step="-1" type="button" aria-label="Giảm cỡ chữ">A-</button>
+        <span class="font-size-pct" aria-live="polite">100%</span>
+        <button class="font-size-btn" data-font-step="1" type="button" aria-label="Tăng cỡ chữ">A+</button>
+      </div>
       <div id="mobile-avatar" class="avatar sm" aria-hidden="true"></div>
     </header>
 
@@ -63,6 +68,11 @@
       </nav>
 
       <div class="sidebar-foot">
+        <div class="font-size-controls sidebar-font-controls" role="group" aria-label="Điều chỉnh cỡ chữ">
+          <button class="font-size-btn" data-font-step="-1" type="button" aria-label="Giảm cỡ chữ">A-</button>
+          <span class="font-size-pct" aria-live="polite">100%</span>
+          <button class="font-size-btn" data-font-step="1" type="button" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
         <button id="logout-btn" class="logout-btn" type="button">Đăng xuất</button>
       </div>
     </aside>

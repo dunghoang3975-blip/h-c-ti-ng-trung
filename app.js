@@ -2672,6 +2672,56 @@ function initSelectors() {
   refreshFlashWords();
 }
 
+const FONT_SCALES = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+const FONT_SCALE_STORAGE_KEY = "web-font-scale";
+let fontScaleIndex = 2; // 1.0 (100%)
+
+function applyFontScale(idx, persist = true) {
+  fontScaleIndex = Math.max(0, Math.min(FONT_SCALES.length - 1, idx));
+  const scale = FONT_SCALES[fontScaleIndex];
+  document.documentElement.style.setProperty("--fs-scale", String(scale));
+  const pct = `${Math.round(scale * 100)}%`;
+  document.querySelectorAll(".font-size-pct").forEach(el => {
+    el.textContent = pct;
+  });
+  document.querySelectorAll(".font-size-btn[data-font-step='-1']").forEach(btn => {
+    btn.disabled = fontScaleIndex <= 0;
+  });
+  document.querySelectorAll(".font-size-btn[data-font-step='1']").forEach(btn => {
+    btn.disabled = fontScaleIndex >= FONT_SCALES.length - 1;
+  });
+  if (persist) {
+    try {
+      localStorage.setItem(FONT_SCALE_STORAGE_KEY, String(scale));
+    } catch (_) {}
+  }
+}
+
+function initFontScale() {
+  let saved = 1;
+  try {
+    const raw = parseFloat(localStorage.getItem(FONT_SCALE_STORAGE_KEY));
+    if (Number.isFinite(raw)) saved = raw;
+  } catch (_) {}
+  let bestIdx = 2;
+  let bestDiff = Infinity;
+  FONT_SCALES.forEach((v, i) => {
+    const d = Math.abs(v - saved);
+    if (d < bestDiff) {
+      bestDiff = d;
+      bestIdx = i;
+    }
+  });
+  applyFontScale(bestIdx, false);
+  document.querySelectorAll(".font-size-btn").forEach(btn => {
+    btn.onclick = () => {
+      const step = Number(btn.dataset.fontStep || 0);
+      applyFontScale(fontScaleIndex + step, true);
+    };
+  });
+}
+
+initFontScale();
 initSelectors();
 bindEvents();
 initFirebase();

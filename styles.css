@@ -16,7 +16,18 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   --shadow-book: 0 8px 18px rgba(0, 0, 0, 0.45);
   --radius-card: 16px;
-  --sidebar-w: 268px;
+  --sidebar-w: 284px;
+
+  /* Hệ thống biến cỡ chữ dùng chung (nhân với --fs-scale từ nút A- / A+) */
+  --fs-scale: 1;
+  --fs-title: max(16px, calc(32px * var(--fs-scale)));
+  --fs-reading-zh: max(16px, calc(28px * var(--fs-scale)));
+  --fs-question: max(16px, calc(28px * var(--fs-scale)));
+  --fs-option: max(16px, calc(25px * var(--fs-scale)));
+  --fs-body: max(16px, calc(20px * var(--fs-scale)));
+  --fs-pinyin: max(16px, calc(18px * var(--fs-scale)));
+  --fs-ui: max(16px, calc(18px * var(--fs-scale)));
+  --fs-min: max(16px, calc(16px * var(--fs-scale)));
 }
 
 * {
@@ -3143,4 +3154,384 @@ body.lesson-vocab-mode .hsk4-vocab-part-bar .hsk4-part-btn.active {
 .sentence-fb-zh {
   font-size: 17px;
   font-weight: 600;
+}
+
+/* ==========================================================================
+   HỆ THỐNG CỠ CHỮ DÙNG CHUNG & NÚT A- / A+ (ÁP DỤNG CHO TOÀN BỘ WEB)
+   ========================================================================== */
+.font-size-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-font-controls {
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.mobile-font-controls {
+  gap: 4px;
+}
+
+.font-size-btn {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.font-size-pct {
+  min-width: 52px;
+  text-align: center;
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--label-gold);
+}
+
+/* 1. Nền cơ bản, nút bấm, menu, input (18px máy tính / 16px điện thoại) */
+body {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+.nav-item,
+.logout-btn,
+.back-btn,
+.seal-btn,
+.lesson-tab,
+.hsk4-part-btn,
+.reading-listen-btn,
+.reading-pinyin-toggle,
+.meaning-select,
+.meaning-field-label,
+.ink-toggle,
+.brand,
+.mobile-title,
+.user-name {
+  font-size: var(--fs-ui);
+  line-height: 1.35;
+}
+
+button,
+.seal-btn,
+.lesson-tab,
+.hsk4-part-btn,
+.nav-item,
+.back-btn,
+.reading-listen-btn {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.user-email,
+.nav-tag,
+.badge,
+.hsk-tier-label,
+.roadmap-code,
+.roadmap-count,
+.ink-badge,
+.match-stat,
+.meaning-stat,
+.match-result-label,
+.grammar-level-tag,
+.grammar-q-num,
+.grammar-diff-badge,
+.grammar-dir-badge,
+.grammar-sub-label,
+.grammar-slot-placeholder,
+.lv-pos-tag,
+.lv-col-stt,
+.vocab-count,
+.sync-note,
+.ink-sync-note,
+.auth-badge,
+.sentence-mode-note,
+.flash-type,
+.flash-source,
+.ent-topic-code,
+.ent-topic-count,
+.sort-group-count {
+  font-size: var(--fs-min);
+  line-height: 1.4;
+}
+
+/* 2. Tiêu đề (32px máy tính / 28px điện thoại) */
+.page-header h1,
+.auth-card h1,
+.ink-header h1,
+.hsk-group-title,
+.grammar-lesson-title,
+.meaning-heading,
+.match-result h2,
+.section-subtitle {
+  font-size: var(--fs-title);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.hsk-card-title,
+.roadmap-volume-title,
+.ent-mode-title,
+.reading-card-title,
+.grammar-point-card h3,
+.sort-section-title,
+.meaning-wrong-title,
+.match-result h3 {
+  font-size: max(var(--fs-min), calc(var(--fs-title) - 4px));
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* 3. Nội dung bài đọc tiếng Trung (28px, line-height 2 trên máy tính) */
+.reading-chinese-text {
+  font-size: var(--fs-reading-zh);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.reading-block h4,
+.grammar-point-card h4 {
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+}
+
+/* 4. Ví dụ ngữ pháp, câu hỏi, chữ Hán nổi bật (28px máy tính / 24px điện thoại) */
+.grammar-examples td:first-child,
+#lesson-panel-practice .grammar-point-card > h3 + .grammar-explanation,
+.grammar-sentence-zh,
+.sentence-prompt-zh,
+.vocab-han,
+.match-han,
+.sort-word-hanzi,
+#lesson-panel-vocab .lv-col-han {
+  font-size: var(--fs-question);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.meaning-hanzi,
+.modal-han {
+  font-size: max(var(--fs-question), calc(42px * var(--fs-scale)));
+  line-height: 1.35;
+}
+
+/* 5. Đáp án trắc nghiệm, mảnh từ, ô nhập câu trả lời (25px máy tính / 21px điện thoại) */
+#lesson-panel-practice [role="radiogroup"] .reading-pinyin-toggle,
+#lesson-panel-practice [role="radiogroup"] .reading-pinyin-toggle span,
+.grammar-choice-btn,
+.grammar-choice-text,
+.meaning-option,
+.grammar-chip,
+.grammar-text-input,
+.pinyin-answer-input {
+  font-size: var(--fs-option);
+  line-height: 1.45;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+
+.grammar-choice-btn,
+.meaning-option {
+  padding: 14px 16px;
+}
+
+.grammar-choice-letter {
+  flex: 0 0 auto;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  font-size: var(--fs-ui);
+}
+
+/* 6. Giải thích, nghĩa tiếng Việt, mô tả (20px máy tính / 16px điện thoại) */
+.sub,
+.ink-sub,
+.auth-desc,
+.hsk-card-desc,
+.hsk-card-link,
+.roadmap-title,
+.roadmap-subtitle,
+.grammar-structure,
+.grammar-explanation,
+.grammar-examples th,
+.grammar-examples td:nth-child(3),
+#lesson-panel-practice [role="radiogroup"] + .grammar-explanation,
+.vocab-mean,
+.modal-mean,
+#lesson-panel-vocab .lv-col-mean,
+#lesson-panel-vocab .lv-table thead th,
+.match-mean,
+.match-col-head,
+.match-wrong-item,
+.meaning-vietnamese,
+.meaning-setup-note,
+.meaning-record,
+.meaning-new-record,
+.meaning-storage-warning,
+.pinyin-hint,
+.pinyin-feedback,
+.sort-word-meaning,
+.sort-group-name,
+.sort-notice,
+.sort-empty,
+.ent-mode-desc,
+.ent-mode-cta,
+.ent-topic-name,
+.grammar-sentence-vi,
+.grammar-hint-line,
+.grammar-fb-status,
+.grammar-fb-answer,
+.grammar-fb-explain,
+.grammar-error-msg,
+.sentence-prompt-vi,
+.sentence-fb-detail,
+.sentence-fb-zh,
+.lesson-coming,
+.coming-box,
+#prog,
+#ent-prog {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* 7. Pinyin (18px máy tính / 16px điện thoại) */
+.reading-pinyin-text,
+.grammar-examples td:nth-child(2),
+.vocab-pin,
+.modal-pin,
+#lesson-panel-vocab .lv-col-pin,
+.match-pin,
+.meaning-pinyin,
+.sort-word-pinyin,
+.grammar-sentence-py,
+.grammar-fb-pinyin,
+.sentence-fb-py {
+  font-size: var(--fs-pinyin);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Nút trong bảng Từ mới tự giãn gọn */
+#lesson-panel-vocab .lv-btn {
+  font-size: var(--fs-ui);
+  padding: 8px 12px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+#lesson-panel-vocab .lv-col-han,
+#lesson-panel-vocab .lv-col-pin {
+  white-space: normal;
+}
+
+#lesson-panel-vocab .lv-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.lesson-vocab-mode .app-shell > .main-content {
+  max-width: min(980px, calc(100% - 30vh));
+}
+
+/* Khung & bảng ngữ pháp không bị tràn */
+.grammar-examples-wrap {
+  overflow-x: auto;
+}
+
+.grammar-examples td,
+.grammar-examples th {
+  padding: 10px 12px;
+  vertical-align: top;
+}
+
+/* Trên điện thoại: giảm ~4px mỗi mức, KHÔNG BAO GIỜ dưới 16px */
+@media (max-width: 859px) {
+  :root {
+    --fs-title: max(16px, calc(28px * var(--fs-scale)));
+    --fs-reading-zh: max(16px, calc(24px * var(--fs-scale)));
+    --fs-question: max(16px, calc(24px * var(--fs-scale)));
+    --fs-option: max(16px, calc(21px * var(--fs-scale)));
+    --fs-body: max(16px, calc(16px * var(--fs-scale)));
+    --fs-pinyin: max(16px, calc(16px * var(--fs-scale)));
+    --fs-ui: max(16px, calc(16px * var(--fs-scale)));
+    --fs-min: max(16px, calc(16px * var(--fs-scale)));
+  }
+
+  .mobile-bar {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mobile-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .font-size-btn {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 4px 8px;
+  }
+
+  .font-size-pct {
+    min-width: 44px;
+  }
+
+  .lesson-tabs,
+  #home-topic-detail > .lesson-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #home-topic-detail > .lesson-tabs > .lesson-tab {
+    font-size: var(--fs-ui);
+    padding: 8px 6px;
+    white-space: normal;
+  }
+
+  #lesson-panel-vocab .lv-table {
+    table-layout: auto;
+    width: 100%;
+  }
+
+  #lesson-panel-vocab .lv-table thead th,
+  #lesson-panel-vocab .lv-table tbody td {
+    padding: 10px 8px;
+    font-size: var(--fs-body);
+  }
+
+  #lesson-panel-vocab .lv-col-han {
+    font-size: var(--fs-question);
+  }
+
+  #lesson-panel-vocab .lv-col-pin {
+    font-size: var(--fs-pinyin);
+  }
+
+  #lesson-panel-vocab .lv-col-stt {
+    font-size: var(--fs-min);
+  }
+
+  #lesson-panel-vocab .lv-btn {
+    font-size: var(--fs-ui);
+    padding: 6px 10px;
+    min-height: 40px;
+    width: auto;
+  }
 }
