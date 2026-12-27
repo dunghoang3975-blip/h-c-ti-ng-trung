@@ -1,4 +1,4 @@
-/* Từ vựng giáo trình Tân HSK 4: 695 mục theo 17 bài.
+/* Từ vựng giáo trình Tân HSK 4: 736 mục theo 18 bài.
    Mỗi từ: [chữ Hán, pinyin, nghĩa tiếng Việt, từ loại, số bài, nguồn bài trong sách].
    Dữ liệu gốc giữ nguyên thứ tự; từ mới Bài 9–10 được bổ sung theo bài để giữ ổn định UID đã lưu. */
 
@@ -697,7 +697,48 @@ const HSK4 = [
   ["感受","gǎnshòu","cảm nhận; cảm nhận được","n./v.",9,"Bài 9 (4A)"],
   ["尤其","yóuqí","đặc biệt là","adv.",9,"Bài 9 (4A)"],
   ["日子","rìzi","ngày tháng; cuộc sống","n.",9,"Bài 9 (4A)"],
-  ["从来","cónglái","từ trước tới nay, xưa nay","adv.",9,"Bài 9 (4A)"]
+  ["从来","cónglái","từ trước tới nay, xưa nay","adv.",9,"Bài 9 (4A)"],
+  ["小伙子","xiǎohuǒzi","chàng trai, thanh niên","n.",10,"Bài 10 (4A)"],
+  ["气温","qìwēn","nhiệt độ không khí","n.",10,"Bài 10 (4A)"],
+  ["零下","língxià","dưới 0 độ, âm","cụm từ",10,"Bài 10 (4A)"],
+  ["度","dù","độ (đơn vị đo)","m.",10,"Bài 10 (4A)"],
+  ["冻","dòng","rét cóng; đông lạnh","v.",10,"Bài 10 (4A)"],
+  ["后悔","hòuhuǐ","hối hận","v.",10,"Bài 10 (4A)"],
+  ["就是","jiùshì","đúng vậy, chính là","adv.",10,"Bài 10 (4A)"],
+  ["温度","wēndù","nhiệt độ","n.",10,"Bài 10 (4A)"],
+  ["差别","chābié","sự khác biệt, chênh lệch","n.",10,"Bài 10 (4A)"],
+  ["厚","hòu","dày","adj.",10,"Bài 10 (4A)"],
+  ["寒假","hánjià","kỳ nghỉ đông","n.",10,"Bài 10 (4A)"],
+  ["暖和","nuǎnhuo","ấm áp; làm ấm","adj./v.",10,"Bài 10 (4A)"],
+  ["低于","dīyú","thấp hơn","v.",10,"Bài 10 (4A)"],
+  ["摄氏度","shèshìdù","độ C (Celsius)","m.",10,"Bài 10 (4A)"],
+  ["受不了","shòubuliǎo","không chịu nổi","v.",10,"Bài 10 (4A)"],
+  ["举办","jǔbàn","tổ chức, đăng cai","v.",10,"Bài 10 (4A)"],
+  ["各种","gèzhǒng","các loại, đủ loại","pron.",10,"Bài 10 (4A)"],
+  ["植物","zhíwù","thực vật, cây cối","n.",10,"Bài 10 (4A)"],
+  ["公里","gōnglǐ","kilômét (km)","m.",10,"Bài 10 (4A)"],
+  ["气候","qìhòu","khí hậu","n.",10,"Bài 10 (4A)"],
+  ["而","ér","mà, nhưng, còn; nối mục đích/nguyên nhân với hành động","conj.",10,"Bài 10 (4A)"],
+  ["此外","cǐwài","ngoài ra","conj.",10,"Bài 10 (4A)"],
+  ["方言","fāngyán","phương ngữ, tiếng địa phương","n.",10,"Bài 10 (4A)"],
+  ["普通话","pǔtōnghuà","tiếng Phổ thông (tiếng Trung chuẩn)","n.",10,"Bài 10 (4A)"],
+  ["较","jiào","khá, tương đối; hơn","adv.",10,"Bài 10 (4A)"],
+  ["使用","shǐyòng","sử dụng","v.",10,"Bài 10 (4A)"],
+  ["引起","yǐnqǐ","gây ra, dẫn đến","v.",10,"Bài 10 (4A)"],
+  ["误会","wùhuì","hiểu lầm; sự hiểu lầm","n./v.",10,"Bài 10 (4A)"],
+  ["亲爱","qīn'ài","thân yêu","adj.",10,"Bài 10 (4A)"],
+  ["再次","zàicì","một lần nữa, lại","adv.",10,"Bài 10 (4A)"],
+  ["开展","kāizhǎn","triển khai, tiến hành","v.",10,"Bài 10 (4A)"],
+  ["绿色","lǜsè","xanh, thân thiện môi trường","adj.",10,"Bài 10 (4A)"],
+  ["环保","huánbǎo","bảo vệ môi trường; thân thiện môi trường","n./adj.",10,"Bài 10 (4A)"],
+  ["拒绝","jùjué","từ chối","v.",10,"Bài 10 (4A)"],
+  ["浪费","làngfèi","lãng phí","v.",10,"Bài 10 (4A)"],
+  ["节约","jiéyuē","tiết kiệm","v.",10,"Bài 10 (4A)"],
+  ["资源","zīyuán","tài nguyên, nguồn lực","n.",10,"Bài 10 (4A)"],
+  ["光","guāng","hết, sạch hết (吃光)","adj.",10,"Bài 10 (4A)"],
+  ["垃圾","lājī","rác, rác thải","n.",10,"Bài 10 (4A)"],
+  ["分类","fēnlèi","phân loại","v.",10,"Bài 10 (4A)"],
+  ["日常","rìcháng","hằng ngày, thường nhật","adj.",10,"Bài 10 (4A)"]
 ].map(([h, p, m, t, bai, nguon]) => ({h, p, m, t, bai, nguon}));
 
 const HSK4_LESSONS = {
@@ -710,6 +751,7 @@ const HSK4_LESSONS = {
   7: {book: "4A", zh: "在工作中学习", vi: "Học hỏi ngay trong công việc"},
   8: {book: "4A", zh: "该放松时就放松", vi: "Lúc cần thư giãn thì cứ thư giãn"},
   9: {book: "4A", zh: "遇见你，刚刚好", vi: "Gặp được em, thật vừa vặn"},
+  10: {book: "4A", zh: "南方不懂北方的冷", vi: "Người miền Nam không hiểu cái lạnh miền Bắc"},
   11: {book: "4B", zh: "活到老学到老", vi: "Học đến già"},
   12: {book: "4B", zh: "幸福的家庭", vi: "Gia đình hạnh phúc"},
   13: {book: "4B", zh: "美好的日子", vi: "Những ngày tươi đẹp"},
