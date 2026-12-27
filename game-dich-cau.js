@@ -91,15 +91,36 @@ function removeTones(value) {
     .join("");
 }
 
-// Chấm điểm: 2 = đúng hoàn toàn, 1 = đúng pinyin nhưng sai/thiếu thanh điệu, 0 = sai
+// Chỉ cho phép đổi vị trí trạng ngữ thời gian với chủ ngữ đại từ rõ ràng.
+// Không đảo từ tùy ý, bỏ phủ định, bổ ngữ hoặc tự suy đoán đồng nghĩa.
+function acceptedHanziAnswers(item) {
+  const accepted = new Set();
+  const subjects = "(?:我们|你们|他们|她们|我|你|您|他|她)";
+  const times = "(?:今天|昨天|明天|前天|后天|现在|刚才|今年|去年|明年|上个月|下个月|这个月|上周|下周|这周|每天|每年|每周|早上|上午|中午|下午|晚上|星期[一二三四五六日天])(?:早上|上午|中午|下午|晚上)?";
+  const before = new RegExp("^(" + times + ")(" + subjects + ")([\\p{Script=Han}0-9]+)$", "u");
+  const after = new RegExp("^(" + subjects + ")(" + times + ")([\\p{Script=Han}0-9]+)$", "u");
+  const alternatives = Array.isArray(item.zhAlternatives) ? item.zhAlternatives : [];
+  for (const source of [item.zh, ...alternatives]) {
+    const text = stripPunctAndSpace(source);
+    if (!text || !/\p{Script=Han}/u.test(text)) continue;
+    accepted.add(text);
+    // Chỉ áp dụng đối với mệnh đề đơn, tránh tự đảo trong câu hỏi, câu ghép.
+    if (/[，,；;：:？！?!]/.test(source) || /(?:因为|所以|如果|虽然|但是|要是|否则|难道|吗|呢|吧|的)/.test(text)) continue;
+    const match = text.match(before) || text.match(after);
+    if (match) accepted.add(match[2] + match[1] + match[3]);
+  }
+  return accepted;
+}
+
+// Chấm điểm: 2 = khớp đáp án hợp lệ, 1 = đúng pinyin nhưng sai/thiếu thanh điệu, 0 = chưa khớp.
+// Với Việt → Trung, chỉ chữ Hán mới được chấm; câu chưa có trong tập đáp án không khẳng định sai ngữ pháp.
 function gradeSentenceAnswer(typed, item, mode) {
   const raw = String(typed || "").trim();
   if (!raw) return 0;
 
   if (mode === "vi-zh") {
     const typedHan = stripPunctAndSpace(raw);
-    const expectedHan = stripPunctAndSpace(item.zh);
-    if (typedHan && typedHan === expectedHan) return 2;
+    return /\p{Script=Han}/u.test(typedHan) && acceptedHanziAnswers(item).has(typedHan) ? 2 : 0;
   }
 
   const typedTone = canonicalPinyin(raw);
@@ -353,10 +374,10 @@ function renderSentenceQuestion() {
   input.autocomplete = "off";
   input.autocapitalize = "none";
   input.spellcheck = false;
-  input.setAttribute("aria-label", game.mode === "han-py" ? "Nhập pinyin của câu" : "Nhập chữ Hán hoặc pinyin");
+  input.setAttribute("aria-label", game.mode === "han-py" ? "Nhập pinyin của câu" : "Nhập chữ Hán");
   input.placeholder = game.mode === "han-py"
     ? "Gõ pinyin của câu..."
-    : "Gõ chữ Hán hoặc pinyin...";
+    : "Gõ chữ Hán...";
   game.input = input;
 
   const controls = sentEl("div", "meaning-result-actions pinyin-controls");
@@ -414,7 +435,7 @@ function checkSentenceAnswer() {
   if (grade === 2) {
     game.correctCount += 1;
     game.feedback.className = "pinyin-feedback correct";
-    game.feedback.appendChild(sentEl("div", "sentence-fb-status", "Đúng hoàn toàn!"));
+    game.feedback.appendChild(sentEl("div", "sentence-fb-status", "Đúng!"));
   } else if (grade === 1) {
     game.correctCount += 1;
     game.toneWarnCount += 1;
@@ -423,7 +444,12 @@ function checkSentenceAnswer() {
   } else {
     game.wrongItems.push(item);
     game.feedback.className = "pinyin-feedback wrong";
-    game.feedback.appendChild(sentEl("div", "sentence-fb-status", "Chưa đúng"));
+    const status = game.mode === "vi-zh"
+      ? (/\p{Script=Han}/u.test(game.input.value)
+        ? "Chưa khớp đáp án mẫu — có thể tồn tại cách diễn đạt khác"
+        : "Hãy nhập câu bằng chữ Hán, không dùng pinyin")
+      : "Chưa đúng";
+    game.feedback.appendChild(sentEl("div", "sentence-fb-status", status));
   }
 
   // Sau khi kiểm tra, hiện đủ Chữ Hán, Pinyin chuẩn, Nghĩa tiếng Việt

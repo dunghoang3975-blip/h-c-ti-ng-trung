@@ -23,3 +23,19 @@ for (const [input, target, grade] of [
   assert.equal(pinyin.gradePinyinAnswer(input,target),grade,input);
 }
 console.log('PASS: Pinyin chữ ü, u:, v, thanh số, thanh điệu, chữ hoa, NFC, đầu vào rỗng');
+const example = {zh:'今天我去学校。',py:'jīntiān wǒ qù xuéxiào',vi:'Hôm nay tôi đi học.'};
+for (const input of ['今天我去学校。','我今天去学校',' 我 今天 去 学校。 ']) {
+  assert.equal(sentence.gradeSentenceAnswer(input,example,'vi-zh'),2,input);
+}
+for (const input of ['jīntiān wǒ qù xuéxiào','jin1 tian1 wo3 qu4 xue2 xiao4','今天我不去学校','明天我去学校','今天学校去我','']) {
+  assert.equal(sentence.gradeSentenceAnswer(input,example,'vi-zh'),0,input);
+}
+assert.equal(sentence.gradeSentenceAnswer('今天我去学校', {zh:'我今天去学校。'}, 'vi-zh'),2);
+assert.equal(sentence.gradeSentenceAnswer('我明天不去学校', {zh:'明天我不去学校。'}, 'vi-zh'),2);
+assert.equal(sentence.gradeSentenceAnswer('明天我去学校', {zh:'我明天不去学校。'}, 'vi-zh'),0);
+assert.equal(sentence.gradeSentenceAnswer('我很喜欢汉语', {zh:'我喜欢汉语',zhAlternatives:['我很喜欢汉语']},'vi-zh'),2);
+assert.equal(sentence.gradeSentenceAnswer('你好吗', {zh:'你好吗？'},'vi-zh'),2);
+assert.equal(sentence.gradeSentenceAnswer(example.py,example,'han-py'),2);
+console.log('PASS: Việt → Trung yêu cầu chữ Hán, hỗ trợ biến thể thời gian và danh sách đáp án, không đảo từ tùy ý');
+assert.equal(sentence.gradeSentenceAnswer('我们今天去学校', {zh:'今天我们去学校。'},'vi-zh'),2);
+assert.equal(sentence.gradeSentenceAnswer('我今天们去学校', {zh:'今天我们去学校。'},'vi-zh'),0);
