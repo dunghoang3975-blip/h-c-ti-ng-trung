@@ -26,14 +26,14 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 | 4B | 14 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 15 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 16 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
-| 4B | 17 | — | — | 15/10/7 |
+| 4B | 17 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 18 | — | — | 15/10/7 |
 | 4B | 19 | — | — | 15/10/7 |
 | 4B | 20 | — | — | 15/10/7 |
 
 
 ## Tổng kết
-- Hoàn thành 48/60 phần (3.360 câu đạt mục tiêu; 4A và 4B đến Bài 16).
+- Hoàn thành 51/60 phần (3.570 câu đạt mục tiêu; 4A và 4B đến Bài 17).
 - HSK4A: hoàn thành 30/30 phần, 2.100 câu. Giữ nguyên; đang bổ sung HSK4B theo yêu cầu mới.
 - Bài 1 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh một vài câu ngữ pháp cũ có khả năng nhiều đáp án.
 - Bài 2 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh các câu ngữ pháp dễ có hơn một đáp án.
@@ -78,3 +78,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 
 - Bài 16: bổ sung 178 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
 - Bài 16: pinyin được chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.
+
+
+- Bài 17: bổ sung 178 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
+- Bài 17: pinyin được chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.
