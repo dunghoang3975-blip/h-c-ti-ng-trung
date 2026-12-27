@@ -17,7 +17,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 | 4A | 5 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4A | 6 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4A | 7 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
-| 4A | 8 | 10/10/10 | 10/10/10 | 15/10/7 |
+| 4A | 8 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4A | 9 | — | — | 15/10/7 |
 | 4A | 10 | — | — | 15/10/7 |
 | 4B | 11 | ✅ 30/20/20 | — | 15/10/7 |
@@ -33,8 +33,8 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 
 
 ## Tổng kết
-- Hoàn thành 22/60 phần (1.540 câu đạt mục tiêu; gồm Bài 1–7 và Bài 11 Phần 1).
-- Bài tiếp theo: Bài 8 (cả 3 phần).
+- Hoàn thành 25/60 phần (1.750 câu đạt mục tiêu; gồm Bài 1–8 và Bài 11 Phần 1).
+- Bài tiếp theo: Bài 9 (cả 3 phần; bổ sung điều hướng tối thiểu vì mục bài chưa có).
 - Bài 1 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh một vài câu ngữ pháp cũ có khả năng nhiều đáp án.
 - Bài 2 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh các câu ngữ pháp dễ có hơn một đáp án.
 - Commit hoàn tất Bài 1: 0ba5933f0eec23e03f5ef6fc17050e26fc8b530c.
@@ -48,5 +48,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 - Bài 6 bổ sung 118 câu; sử dụng lại 92 câu, làm rõ mẫu ngữ pháp và tập trung các ví dụ mới vào giao tiếp, thủ tục hành chính bệnh viện.
 - Commit hoàn tất Bài 6: 16b48135db55367327e4dc68a81065adb49d6226.
 - Bài 7 bổ sung 118 câu; sử dụng lại 92 câu, làm rõ một số mẫu ngữ pháp có đáp án dễ gây mơ hồ.
+- Commit hoàn tất Bài 7: a7f52c535872a684aaa6df72e3fe715c545d2d2f.
+- Bài 8 bổ sung 118 câu; sử dụng lại 92 câu, sửa mẫu sắp xếp câu sai và các câu mơ hồ.
 - Chạy kiểm thử hồi quy tại thư mục repo: `node kiem-tra-hsk4.cjs` (chỉ dùng module chuẩn Node.js, mô phỏng DOM và Web Speech, không khởi tạo Firebase).
 - Các phần chưa đủ vẫn giữ nguyên dữ liệu cũ.
