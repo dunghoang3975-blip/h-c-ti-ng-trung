@@ -369,41 +369,122 @@ function populateLessonSelect(selectEl, levelVal, includeCount) {
 }
 
 // ---------- Firestore Sync ----------
-async function loadProgressFromFirestore(uid) {
-  if (!db || !fsApi) return;
+// Chỉ ghi từng khóa đã thay đổi. Không gửi lại cả map known của thiết bị.
+let progressSession = null;
+
+function stopProgressSync() {
+  if (progressSession?.unsubscribe) progressSession.unsubscribe();
+  progressSession = null;
+}
+
+function progressIsCurrent(session) {
+  return progressSession === session && state.user?.uid === session.uid;
+}
+
+function refreshProgressViews() {
+  if (state.activePage === "vocab") {
+    renderFlashcard();
+    renderVocabList();
+  } else if (state.activePage === "home" && state.homeView === "topic" && state.activeLessonTab === "vocab") {
+    const level = state.roadmapLevel;
+    const words = (WORDS_BY_LEVEL[level] || []).filter(w => w.topicId === state.activeTopicId);
+    const lessonNumber = level === 4 ? Number(state.activeTopicId) : getTopicsForLevel(level).findIndex(t => t.id === state.activeTopicId) + 1;
+    renderTopicVocabTable(words, $("topic-word-list"), level, lessonNumber);
+  } else if (state.activePage === "game" && state.ent.view === "flash") {
+    renderFlashcard(state.ent);
+  }
+  updateModalKnowBtn();
+}
+
+function applyProgressSnapshot(session) {
+  if (!progressIsCurrent(session)) return;
+  const next = { ...session.remoteKnown };
+  for (const [key, entry] of session.pending) next[key] = entry.value;
+  state.known = next;
+}
+
+function loadProgressFromFirestore(uid) {
+  stopProgressSync();
+  state.known = {};
+  if (!db || !fsApi || state.user?.uid !== uid) return;
+  const session = { uid, ready: false, remoteKnown: {}, pending: new Map(), serial: 0, unsubscribe: null, error: "" };
+  progressSession = session;
   setSyncNote("Đang tải tiến độ từ Google...");
   try {
     const ref = fsApi.doc(db, "users", uid);
-    const snap = await fsApi.getDoc(ref);
-    if (snap.exists()) {
-      const data = snap.data();
-      state.known = data && data.known && typeof data.known === "object" ? { ...data.known } : {};
-    } else {
-      state.known = {};
-    }
-    setSyncNote("Đã đồng bộ với tài khoản Google");
+    session.unsubscribe = fsApi.onSnapshot(ref, { includeMetadataChanges: true }, snap => {
+      if (!progressIsCurrent(session)) return;
+      const data = snap.exists() ? snap.data() : {};
+      session.remoteKnown = data.known && typeof data.known === "object" && !Array.isArray(data.known) ? { ...data.known } : {};
+      if (!snap.metadata.fromCache) session.ready = true;
+      applyProgressSnapshot(session);
+      if (session.error) setSyncNote(session.error);
+      else if (session.pending.size || snap.metadata.hasPendingWrites) setSyncNote("Tiến độ đang chờ lưu — không đóng trang khi chưa đồng bộ.");
+      else if (snap.metadata.fromCache) setSyncNote("Đang dùng dữ liệu bộ nhớ đệm; chờ xác nhận từ Google.");
+      else setSyncNote("Đã đồng bộ với tài khoản Google");
+      refreshProgressViews();
+    }, err => {
+      if (!progressIsCurrent(session)) return;
+      session.ready = false;
+      session.error = "Không tải được Firestore (kiểm tra Rules/mạng): " + (err.code || err.message);
+      setSyncNote(session.error);
+    });
   } catch (err) {
-    setSyncNote("Không tải được Firestore (kiểm tra Firestore Rules / mạng): " + err.code);
+    session.error = "Không tải được tiến độ: " + (err.code || err.message);
+    setSyncNote(session.error);
   }
 }
 
-async function saveProgressToFirestore() {
-  if (!db || !fsApi || !state.user) return;
+function progressCanChange() {
+  if (progressSession?.ready && progressIsCurrent(progressSession)) return true;
+  const msg = "Tiến độ chưa được xác nhận từ Google. Chờ đồng bộ hoặc tải lại trang trước khi đánh dấu từ.";
+  setSyncNote(msg);
+  window.alert?.(msg);
+  return false;
+}
+
+async function saveProgressToFirestore(changes) {
+  if (!progressCanChange()) return false;
+  const session = progressSession;
+  // Không ghi map rỗng, vì Firestore có thể xóa toàn map khi merge map rỗng.
+  const patch = Object.fromEntries(Object.entries(changes || {}).filter(([key, value]) => key && typeof value === "boolean"));
+  if (!Object.keys(patch).length) return true;
+  const serial = ++session.serial;
+  session.error = "";
+  for (const [key, value] of Object.entries(patch)) session.pending.set(key, { value, serial });
+  applyProgressSnapshot(session);
   setSyncNote("Đang lưu tiến độ...");
   try {
-    const ref = fsApi.doc(db, "users", state.user.uid);
-    await fsApi.setDoc(
-      ref,
-      {
-        known: state.known,
-        updatedAt: fsApi.serverTimestamp()
-      },
-      { mergeFields: ["known", "updatedAt"] }
-    );
-    setSyncNote("Đã lưu đồng bộ lên Google");
+    const ref = fsApi.doc(db, "users", session.uid);
+    // FieldPath đảm bảo dấu chấm, dấu ngoặc và ký tự của khóa cũ được giữ nguyên.
+    // Merge ở cấp từng khóa cho phép hai thiết bị học hai từ khác nhau mà không ghi đè nhau.
+    const mergeFields = [...Object.keys(patch).map(key => new fsApi.FieldPath("known", key)), "updatedAt"];
+    await fsApi.setDoc(ref, { known: patch, updatedAt: fsApi.serverTimestamp() }, { mergeFields });
+    if (!progressIsCurrent(session)) return true;
+    for (const key of Object.keys(patch)) {
+      if (session.pending.get(key)?.serial === serial) session.pending.delete(key);
+    }
+    applyProgressSnapshot(session);
+    setSyncNote(session.pending.size ? "Tiến độ đang chờ lưu..." : "Đã lưu đồng bộ lên Google");
+    refreshProgressViews();
+    return true;
   } catch (err) {
-    setSyncNote("Lỗi lưu Firestore: " + (err.code || err.message));
+    if (!progressIsCurrent(session)) return false;
+    for (const key of Object.keys(patch)) {
+      if (session.pending.get(key)?.serial === serial) session.pending.delete(key);
+    }
+    applyProgressSnapshot(session);
+    session.error = "Lỗi lưu Firestore: " + (err.code || err.message) + ". Chưa lưu thay đổi; hãy thử lại.";
+    setSyncNote(session.error);
+    refreshProgressViews();
+    return false;
   }
+}
+
+function setWordKnown(w, value) {
+  if (!progressCanChange()) return false;
+  void saveProgressToFirestore({ [wordKey(w)]: Boolean(value) });
+  return true;
 }
 
 // ---------- Navigation & Mobile Sidebar ----------
@@ -854,10 +935,7 @@ function renderTopicVocabTable(words, container = $("topic-word-list"), level = 
     btnKnow.className = "lv-btn lv-btn-know" + (known ? " is-known" : "");
     btnKnow.textContent = known ? "Bỏ thuộc" : "Đã thuộc";
     btnKnow.onclick = () => {
-      const k = wordKey(w);
-      if (state.known[k]) delete state.known[k];
-      else state.known[k] = true;
-      saveProgressToFirestore();
+      if (!setWordKnown(w, !isKnown(w))) return;
       renderTopicVocabTable(words, container, level, lessonNumber);
     };
     tdKnow.appendChild(btnKnow);
@@ -1780,17 +1858,17 @@ function shuffleFlash(flashState = state) {
 function markFlashKnown(flashState = state) {
   if (!flashState.flashWords.length) return;
   const w = flashState.flashWords[flashState.flashIndex];
-  state.known[wordKey(w)] = true;
-  saveProgressToFirestore();
+  if (!setWordKnown(w, true)) return;
   goFlash(1, flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
 }
 
 function resetFlashProgress(flashState = state) {
-  flashState.flashWords.forEach(w => {
-    delete state.known[wordKey(w)];
-  });
-  saveProgressToFirestore();
+  if (!progressCanChange()) return;
+  const changed = flashState.flashWords.filter(isKnown);
+  if (!changed.length) return;
+  if (!window.confirm("Bỏ đánh dấu đã thuộc cho " + changed.length + " mục từ trong bộ thẻ này?")) return;
+  void saveProgressToFirestore(Object.fromEntries(changed.map(w => [wordKey(w), false])));
   renderFlashcard(flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
 }
@@ -2424,6 +2502,7 @@ function renderEntTopics() {
 // ---------- Auth & Boot ----------
 async function handleSignedIn(user) {
   state.user = user;
+  loadProgressFromFirestore(user.uid);
   const displayName = user.displayName || "bạn";
   $("home-greeting").textContent = `Xin chào, ${displayName}!`;
   $("user-name").textContent = displayName;
@@ -2435,12 +2514,12 @@ async function handleSignedIn(user) {
   $("auth-screen").hidden = true;
   $("app-shell").hidden = false;
 
-  await loadProgressFromFirestore(user.uid);
   refreshFlashWords();
   navigate(state.activePage || "home");
 }
 
 function handleSignedOut() {
+  stopProgressSync();
   pauseEntMatch();
   window.setMeaningGameActive?.(false);
   window.setSortGameActive?.(false);
@@ -2546,8 +2625,13 @@ function bindEvents() {
     }
   };
 
+  window.addEventListener("beforeunload", event => {
+    if (progressSession?.pending.size) { event.preventDefault(); event.returnValue = ""; }
+  });
+
   $("logout-btn").onclick = async () => {
     if (auth && authApi) {
+      if (progressSession?.pending.size && !window.confirm("Còn thay đổi chưa được lưu. Thoát ngay có thể làm mất các thay đổi mới. Vẫn đăng xuất?")) return;
       await authApi.signOut(auth);
     }
   };
@@ -2608,9 +2692,9 @@ function bindEvents() {
   $("listen").onclick = () => {
     if (state.flashWords.length) speak(state.flashWords[state.flashIndex].h);
   };
-  $("know").onclick = markFlashKnown;
+  $("know").onclick = () => markFlashKnown();
   $("shuffle").onclick = shuffleFlash;
-  $("reset").onclick = resetFlashProgress;
+  $("reset").onclick = () => resetFlashProgress();
 
   // Vocabulary search & modal
   $("vocab-search").oninput = renderVocabList;
@@ -2629,10 +2713,7 @@ function bindEvents() {
   };
   $("modal-know").onclick = () => {
     if (!state.modalWord) return;
-    const key = wordKey(state.modalWord);
-    if (state.known[key]) delete state.known[key];
-    else state.known[key] = true;
-    saveProgressToFirestore();
+    if (!setWordKnown(state.modalWord, !isKnown(state.modalWord))) return;
     updateModalKnowBtn();
     renderVocabList();
     renderFlashcard();
