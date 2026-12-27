@@ -22,7 +22,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 | 4A | 10 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 11 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 12 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
-| 4B | 13 | — | — | 15/10/7 |
+| 4B | 13 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 14 | — | — | 15/10/7 |
 | 4B | 15 | — | — | 15/10/7 |
 | 4B | 16 | — | — | 15/10/7 |
@@ -33,7 +33,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 
 
 ## Tổng kết
-- Hoàn thành 36/60 phần (2.520 câu đạt mục tiêu; 4A và 4B đến Bài 12).
+- Hoàn thành 39/60 phần (2.730 câu đạt mục tiêu; 4A và 4B đến Bài 13).
 - HSK4A: hoàn thành 30/30 phần, 2.100 câu. Giữ nguyên; đang bổ sung HSK4B theo yêu cầu mới.
 - Bài 1 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh một vài câu ngữ pháp cũ có khả năng nhiều đáp án.
 - Bài 2 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh các câu ngữ pháp dễ có hơn một đáp án.
@@ -61,4 +61,8 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 
 
 - Bài 12: bổ sung 178 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
-- Bài 12: pinyin được chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.\n
+- Bài 12: pinyin được chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.
+
+
+- Bài 13: bổ sung 178 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
+- Bài 13: pinyin được chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.
