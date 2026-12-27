@@ -397,6 +397,7 @@ let progressSession = null;
 
 function stopProgressSync() {
   if (progressSession?.unsubscribe) progressSession.unsubscribe();
+  if (progressSession?.fallbackTimer) clearTimeout(progressSession.fallbackTimer);
   progressSession = null;
 }
 
@@ -426,20 +427,58 @@ function applyProgressSnapshot(session) {
   state.known = next;
 }
 
+function seedKnownReviews() {
+  window.HSKStudy?.seedKnown(ALL_WORDS.filter(isKnown).map(w => w.progressId).filter(Boolean));
+}
+
+function useLocalProgress(session) {
+  if (!progressIsCurrent(session) || !window.HSKStudy || session.pending.size) return false;
+  if (session.fallbackTimer) clearTimeout(session.fallbackTimer);
+  session.fallbackTimer = null;
+  if (session.unsubscribe) session.unsubscribe();
+  session.unsubscribe = null;
+  session.local = true;
+  session.ready = true;
+  window.HSKStudy.enterLocalMode(session.remoteKnown);
+  session.remoteKnown = window.HSKStudy.snapshot().known;
+  applyProgressSnapshot(session);
+  seedKnownReviews();
+  setSyncNote(window.HSKStudy.error() || "Lưu trên trình duyệt này · chưa đồng bộ Google.");
+  refreshProgressViews();
+  return true;
+}
+
 function loadProgressFromFirestore(uid) {
   stopProgressSync();
   state.known = {};
-  if (!db || !fsApi || state.user?.uid !== uid) return;
-  const session = { uid, ready: false, remoteKnown: {}, pending: new Map(), serial: 0, unsubscribe: null, error: "" };
+  if (state.user?.uid !== uid) return;
+  const session = { uid, ready: false, remoteKnown: {}, pending: new Map(), serial: 0, unsubscribe: null, error: "", local: false, fallbackTimer: null };
   progressSession = session;
+  if (window.HSKStudy) {
+    session.remoteKnown = window.HSKStudy.snapshot().known;
+    applyProgressSnapshot(session);
+    if (window.HSKStudy.isLocalOnly() || !db || !fsApi) { useLocalProgress(session); return; }
+    session.fallbackTimer = setTimeout(() => { if (!session.ready) useLocalProgress(session); }, 5000);
+  }
+  if (!db || !fsApi) return;
   setSyncNote("Đang tải tiến độ từ Google...");
   try {
     const ref = fsApi.doc(db, "users", uid);
     session.unsubscribe = fsApi.onSnapshot(ref, { includeMetadataChanges: true }, snap => {
-      if (!progressIsCurrent(session)) return;
+      if (!progressIsCurrent(session) || session.local) return;
       const data = snap.exists() ? snap.data() : {};
+      if (!snap.exists() && !snap.metadata.fromCache && window.HSKStudy && Object.keys(window.HSKStudy.snapshot().known).length && useLocalProgress(session)) return;
       session.remoteKnown = data.known && typeof data.known === "object" && !Array.isArray(data.known) ? { ...data.known } : {};
-      if (!snap.metadata.fromCache) session.ready = true;
+      if (!snap.metadata.fromCache) {
+        session.ready = true;
+        if (session.fallbackTimer) clearTimeout(session.fallbackTimer);
+        session.fallbackTimer = null;
+        if (!snap.metadata.hasPendingWrites) {
+          window.HSKStudy?.backupKnown(session.remoteKnown);
+          applyProgressSnapshot(session);
+          seedKnownReviews();
+        }
+      }
       applyProgressSnapshot(session);
       if (session.error) setSyncNote(session.error);
       else if (session.pending.size || snap.metadata.hasPendingWrites) setSyncNote("Tiến độ đang chờ lưu — không đóng trang khi chưa đồng bộ.");
@@ -447,12 +486,14 @@ function loadProgressFromFirestore(uid) {
       else setSyncNote("Đã đồng bộ với tài khoản Google");
       refreshProgressViews();
     }, err => {
-      if (!progressIsCurrent(session)) return;
+      if (!progressIsCurrent(session) || session.local) return;
+      if (useLocalProgress(session)) return;
       session.ready = false;
       session.error = "Không tải được Firestore (kiểm tra Rules/mạng): " + (err.code || err.message);
       setSyncNote(session.error);
     });
   } catch (err) {
+    if (useLocalProgress(session)) return;
     session.error = "Không tải được tiến độ: " + (err.code || err.message);
     setSyncNote(session.error);
   }
@@ -472,6 +513,14 @@ async function saveProgressToFirestore(changes) {
   // Không ghi map rỗng, vì Firestore có thể xóa toàn map khi merge map rỗng.
   const patch = Object.fromEntries(Object.entries(changes || {}).filter(([key, value]) => key && typeof value === "boolean"));
   if (!Object.keys(patch).length) return true;
+  if (session.local) {
+    const saved = window.HSKStudy.patchKnown(patch);
+    session.remoteKnown = window.HSKStudy.snapshot().known;
+    applyProgressSnapshot(session);
+    setSyncNote(saved ? "Đã lưu trên trình duyệt này · chưa đồng bộ Google." : window.HSKStudy.error());
+    refreshProgressViews();
+    return saved;
+  }
   const serial = ++session.serial;
   session.error = "";
   for (const [key, value] of Object.entries(patch)) session.pending.set(key, { value, serial });
@@ -507,6 +556,7 @@ async function saveProgressToFirestore(changes) {
 function setWordKnown(w, value) {
   if (!progressCanChange()) return false;
   void saveProgressToFirestore(wordProgressPatch(w, value));
+  window.HSKStudy?.wordKnown(w.progressId, Boolean(value));
   return true;
 }
 
@@ -1892,6 +1942,7 @@ function resetFlashProgress(flashState = state) {
   if (!changed.length) return;
   if (!window.confirm("Bỏ đánh dấu đã thuộc cho " + changed.length + " mục từ trong bộ thẻ này?")) return;
   void saveProgressToFirestore(Object.assign({}, ...changed.map(w => wordProgressPatch(w, false))));
+  window.HSKStudy?.seedKnown(changed.map(w => w.progressId).filter(Boolean));
   renderFlashcard(flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
 }
@@ -2525,6 +2576,7 @@ function renderEntTopics() {
 // ---------- Auth & Boot ----------
 async function handleSignedIn(user) {
   state.user = user;
+  window.HSKStudy?.useAccount(user.uid);
   loadProgressFromFirestore(user.uid);
   const displayName = user.displayName || "bạn";
   $("home-greeting").textContent = `Xin chào, ${displayName}!`;
@@ -2543,6 +2595,7 @@ async function handleSignedIn(user) {
 
 function handleSignedOut() {
   stopProgressSync();
+  window.HSKStudy?.useAccount(null);
   pauseEntMatch();
   window.setMeaningGameActive?.(false);
   window.setSortGameActive?.(false);
