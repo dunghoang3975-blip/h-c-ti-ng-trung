@@ -20,7 +20,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 | 4A | 8 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4A | 9 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4A | 10 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
-| 4B | 11 | ✅ 30/20/20 | — | 15/10/7 |
+| 4B | 11 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 12 | — | — | 15/10/7 |
 | 4B | 13 | — | — | 15/10/7 |
 | 4B | 14 | — | — | 15/10/7 |
@@ -33,8 +33,8 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 
 
 ## Tổng kết
-- Hoàn thành 31/60 phần (2.170 câu đạt mục tiêu; gồm toàn bộ Bài 1–10 của 4A và Bài 11 Phần 1 của 4B).
-- HSK4A: hoàn thành 30/30 phần, 2.100 câu. Dừng tại đây theo yêu cầu mới nhất; nếu người dùng yêu cầu 4B, tiếp tục từ Bài 11 Phần 2 và Phần 3.
+- Hoàn thành 33/60 phần (2.310 câu đạt mục tiêu; 4A và 4B đến Bài 11).
+- HSK4A: hoàn thành 30/30 phần, 2.100 câu. Giữ nguyên; đang bổ sung HSK4B theo yêu cầu mới.
 - Bài 1 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh một vài câu ngữ pháp cũ có khả năng nhiều đáp án.
 - Bài 2 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh các câu ngữ pháp dễ có hơn một đáp án.
 - Commit hoàn tất Bài 1: 0ba5933f0eec23e03f5ef6fc17050e26fc8b530c.
@@ -56,3 +56,5 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 - Bài 10: thêm 41 mục từ theo trang 108, 111, 113, 115 của giáo trình; 7 đoạn bài đọc tự biên soạn (4 cho Phần 1–2, 3 thay vị trí OCR trống của Phần 3); hoàn thiện 3 mục ngữ pháp 有的是, 而, 再次; 178 câu mới, giữ 32 câu cũ. Đã kiểm tra điều hướng, bài đọc, đáp án, chấm ngay và điều khiển âm thanh.
 - Chạy kiểm thử hồi quy tại thư mục repo: `node kiem-tra-hsk4.cjs` (chỉ dùng module chuẩn Node.js, mô phỏng DOM và Web Speech, không khởi tạo Firebase).
 - Các phần chưa đủ vẫn giữ nguyên dữ liệu cũ.
+
+- Bài 11: bổ sung 108 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
