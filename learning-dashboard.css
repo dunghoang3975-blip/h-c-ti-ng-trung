@@ -1,0 +1,51 @@
+/* Tổng hợp — dùng bảng màu và cỡ chữ hiện có. */
+#study-dashboard { display:grid; gap:18px; max-width:1200px; margin:0 auto; }
+.study-header h2, .study-card h3 { margin:0; color:var(--title-red); }
+.study-header p, .study-card p { margin:8px 0; }
+.study-header h2 { font-size:var(--fs-title); }
+.study-muted, .study-note { color:var(--muted); font-size:.88em; }
+.study-note { border-top:1px solid var(--line); padding-top:12px; line-height:1.5; }
+.study-tabs, .study-actions, .study-line { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.study-line { justify-content:space-between; }
+.study-tabs { border-bottom:1px solid var(--line); padding-bottom:12px; }
+.study-tabs button.study-selected { background:var(--accent-soft); border-color:var(--accent); color:var(--ink); }
+.study-body { display:grid; gap:16px; min-width:0; }
+.study-card { border:1px solid var(--line); border-radius:var(--radius-card); background:var(--card); box-shadow:var(--shadow); padding:20px; min-width:0; overflow-wrap:anywhere; }
+.study-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:12px; }
+.study-metric { display:flex; flex-direction:column; gap:8px; padding:16px; }
+.study-value { font-size:clamp(22px,2.8vw,32px); color:var(--ink); font-variant-numeric:tabular-nums; }
+.study-overview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.study-level { margin-top:16px; }
+.study-level progress { display:block; width:100%; height:12px; margin-top:8px; accent-color:var(--ok); }
+.study-chart { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin-top:20px; }
+.study-chart-column { display:grid; justify-items:center; grid-template-rows:auto 120px auto; gap:6px; min-width:0; font-size:12px; }
+.study-chart-bars { display:flex; align-items:flex-end; justify-content:center; width:100%; background:var(--surface); border-radius:8px; overflow:hidden; }
+.study-chart-bar { width:100%; background:var(--ok); border-radius:6px 6px 0 0; }
+.study-chart-count { font-variant-numeric:tabular-nums; }
+.study-field { display:flex; flex-direction:column; gap:5px; color:var(--muted); font-size:.88em; }
+.study-field select { max-width:100%; min-height:38px; border-radius:8px; color:var(--ink); background:var(--bg); border:1px solid var(--line); padding:6px 10px; font:inherit; }
+.study-review-card { display:grid; justify-items:center; text-align:center; gap:12px; }
+.study-han { font-size:clamp(40px,8vw,72px); line-height:1.45; color:var(--title-red); }
+.study-answer { width:100%; padding:12px; background:var(--surface); border-radius:12px; }
+.study-pinyin { color:var(--label-gold); font-size:var(--fs-pinyin); }
+.study-meaning, .study-prompt { font-size:var(--fs-body); }
+.study-ratings { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; width:100%; }
+.study-rating { min-height:72px; white-space:normal; font-weight:bold; }
+.study-rating small { display:block; font-size:12px; font-weight:normal; margin-top:4px; }
+.study-again, .study-bad { color:var(--title-red); }
+.study-easy, .study-good { color:var(--ok); }
+.study-mistakes { display:grid; gap:10px; }
+.study-error-card .study-prompt, .study-context { white-space:pre-wrap; line-height:1.65; }
+.study-retry-card { display:grid; justify-items:start; gap:12px; }
+.study-context { width:100%; padding:12px; background:var(--surface); border-radius:10px; }
+.study-retry-controls { display:grid; width:100%; gap:10px; }
+.study-retry-controls input { width:100%; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--bg); color:var(--ink); font-size:var(--fs-body); }
+.study-option { text-align:left; white-space:normal; }
+.study-feedback, .study-warning { padding:12px; border-radius:10px; background:var(--surface); overflow-wrap:anywhere; }
+.study-warning { color:var(--title-red); }
+@media(max-width:720px) {
+  .study-overview-grid { grid-template-columns:1fr; }
+  .study-metrics, .study-ratings { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .study-card { padding:14px; }
+  .study-review-card { gap:10px; }
+}

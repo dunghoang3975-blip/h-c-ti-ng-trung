@@ -42,3 +42,21 @@ Tài liệu:
 - https://firebase.google.com/docs/firestore/query-data/listen
 - https://firebase.google.com/docs/firestore/security/rules-conditions
 - https://firebase.google.com/docs/rules/unit-tests
+
+## Giai đoạn 2 — học tập cá nhân (hoàn thành)
+
+Sau khi người dùng xác nhận không cần tạo Firestore Database, không triển khai Rules và không chỉnh cấu hình Firebase. Google Authentication vẫn như cũ. Nếu Firestore không truy cập được, trang có thể lưu trạng thái đã thuộc cục bộ theo UID, bao gồm bản sao tiến độ cũ nếu từng tải thành công; không ghi đè dữ liệu cloud. Lựa chọn lưu cục bộ được giữ giữa các lần mở để tránh trộn dữ liệu khi Firestore có mặt sau này.
+
+- **Sổ lỗi tự động:** các chế độ chọn nghĩa, Pinyin, dịch câu, phân loại, ghép từ, ngữ pháp và bài luyện trong giáo trình ghi câu sai, đáp án, số lần sai và bài/cấp tương ứng. Bài trắc nghiệm trong giáo trình thống kê lượt chọn đầu tiên cho từng câu trong phiên, không đếm việc đổi đáp án sau khi đã chấm. Ôn lại từ tab Tổng hợp → Sổ lỗi, lọc HSK/trạng thái, ôn từng câu hoặc nhóm tối đa 10 câu. Chỉ luyện lại đúng mới đánh dấu đã hoàn thành. Dùng chung bộ chấm của trò luyện; không tự nhận định mọi biến thể dịch tự do.
+- **Ôn tập ngắt quãng:** nếu chưa có lịch, từ đã thuộc đến hạn ôn lần đầu; từ làm sai được đưa vào lịch ôn. Có chế độ từ chưa có lịch, hiện Pinyin và nghĩa, tự đánh giá Quên/Khó/Nhớ/Dễ. Quên hẹn 10 phút, các mức khác dùng chu kỳ tăng dần. Không thay đổi trạng thái đã thuộc khi đánh giá.
+- **Tổng hợp:** số từ đã thuộc và tiến độ từng HSK dựa trên dữ liệu thật; số từ đến hạn, tỷ lệ đúng và thời gian học ước tính trong 7 ngày, số câu cần luyện lại và biểu đồ lượt luyện/ôn. Thời gian chỉ tính khi tab hiện và tương tác trong vòng 90 giây; không phải thời gian học chính xác tuyệt đối.
+- Dữ liệu mới lưu bằng localStorage riêng theo UID Google. Không truyền sổ lỗi, lịch ôn và thống kê lên mạng. Không đồng bộ giữa các trình duyệt/thiết bị; xóa dữ liệu trang sẽ mất dữ liệu cục bộ. Thống kê lượt luyện/thời gian chỉ bắt đầu từ sau nâng cấp; không tạo số liệu giả. Tải lại trang giữ dữ liệu, tài khoản khác không đọc qua giao diện của mình.
+
+Kiểm thử bổ sung:
+```sh
+node kiem-tra-hoc-tap.cjs
+node kiem-tra-so-loi.cjs
+node kiem-tra-dashboard.cjs
+```
+
+Các kiểm thử trên dùng dữ liệu/DOM mô phỏng, không truy cập tài khoản Google thật hoặc ghi vào Firestore. Kiểm thử hồi quy ID so với baseline xác nhận giữ nguyên 2.588 mục từ và nội dung HSK; 60/60 phần HSK4 vẫn đủ câu, chấm đáp án và hỗ trợ điều khiển âm thanh. Chưa thực hiện được smoke test trình duyệt thật trong môi trường này vì Chromium thiếu binary chạy được.

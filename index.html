@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Học tiếng Trung · HSK 1, 2, 3 &amp; 4</title>
   <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="learning-dashboard.css?v=2">
 </head>
 <body>
   <!-- Màn hình đăng nhập bắt buộc -->
@@ -63,7 +64,7 @@
         <button class="nav-item" data-page="vocab" type="button"><span>2. Từ vựng</span></button>
         <button class="nav-item" data-page="game" type="button"><span>3. Giải trí</span></button>
         <button class="nav-item" data-page="decks" type="button"><span>4. Bộ từ vựng</span><span class="nav-tag">Sắp có</span></button>
-        <button class="nav-item" data-page="summary" type="button"><span>5. Tổng hợp</span><span class="nav-tag">Sắp có</span></button>
+        <button class="nav-item" data-page="summary" type="button"><span>5. Tổng hợp</span></button>
         <button class="nav-item" data-page="shop" type="button"><span>6. Cửa hàng</span><span class="nav-tag">Sắp có</span></button>
       </nav>
 
@@ -349,7 +350,12 @@
         </div>
       </section>
 
-      <!-- 4, 5, 6. Sắp ra mắt -->
+      <!-- 5. Tổng hợp học tập -->
+      <section id="page-summary" hidden>
+        <div id="study-dashboard"></div>
+      </section>
+
+      <!-- 4, 6. Sắp ra mắt -->
       <section id="page-coming" hidden>
         <div class="coming-box">Sắp ra mắt</div>
       </section>
@@ -400,12 +406,13 @@
   <script src="hsk4a-phan12.js"></script>
   <script src="hsk4b-phan12.js"></script>
   <script src="chuyen-de.js"></script>
-  <script src="learning-progress.js"></script>
-  <script type="module" src="game-nghia.js"></script>
-  <script type="module" src="game-pinyin.js"></script>
-  <script type="module" src="game-xep.js"></script>
-  <script type="module" src="game-nguphap.js"></script>
-  <script type="module" src="game-dich-cau.js"></script>
+  <script src="learning-progress.js?v=2"></script>
+  <script src="learning-dashboard.js?v=2"></script>
+  <script type="module" src="game-nghia.js?v=2"></script>
+  <script type="module" src="game-pinyin.js?v=2"></script>
+  <script type="module" src="game-xep.js?v=2"></script>
+  <script type="module" src="game-nguphap.js?v=2"></script>
+  <script type="module" src="game-dich-cau.js?v=2"></script>
   <script>
     (function () {
       if (window.location.protocol === "file:") {
@@ -446,6 +453,6 @@
   <script src="hsk4-luyentap-bo-sung-bai18.js"></script>
   <script src="hsk4-luyentap-bo-sung-bai19.js"></script>
   <script src="hsk4-luyentap-bo-sung-bai20.js"></script>
-  <script type="module" src="app.js?v=15"></script>
+  <script type="module" src="app.js?v=16"></script>
 </body>
 </html>

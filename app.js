@@ -417,6 +417,7 @@ function refreshProgressViews() {
   } else if (state.activePage === "game" && state.ent.view === "flash") {
     renderFlashcard(state.ent);
   }
+  if (state.activePage === "summary") window.HSKDashboard?.refreshOverview();
   updateModalKnowBtn();
 }
 
@@ -568,6 +569,9 @@ function setSidebarOpen(open) {
 
 function navigate(page) {
   if (!state.user) return; // Chưa đăng nhập thì không vào được trang nào
+  if (state.activePage === "summary" && page !== "summary") {
+    window.HSKDashboard?.reset();
+  }
   state.activePage = page;
 
   if (page !== "game") {
@@ -588,7 +592,8 @@ function navigate(page) {
   $("page-home").hidden = page !== "home";
   $("page-vocab").hidden = page !== "vocab";
   $("page-game").hidden = page !== "game";
-  $("page-coming").hidden = !["decks", "summary", "shop"].includes(page);
+  $("page-summary").hidden = page !== "summary";
+  $("page-coming").hidden = !["decks", "shop"].includes(page);
 
   setSidebarOpen(false);
 
@@ -601,6 +606,16 @@ function navigate(page) {
   }
   if (page === "game") {
     showEntView(state.ent.view || "mode");
+  }
+  if (page === "summary") {
+    window.HSKDashboard?.render($("study-dashboard"), {
+      uid:state.user.uid, words:ALL_WORDS, isKnown, store:window.HSKStudy, speak,
+      stopAudio:()=>window.speechSynthesis?.cancel(),
+      pauseAudio:()=>{
+        const speech=window.speechSynthesis;
+        if (speech?.paused) speech.resume(); else if (speech?.speaking) speech.pause();
+      }
+    });
   }
   syncLessonVocabTheme();
 }
@@ -2586,10 +2601,27 @@ function renderEntTopics() {
   $("ent-selected-summary").textContent = `${levelDisplayName(level)} · ${selectedLabel} · ${selected.count} từ`;
 }
 
+// Ước tính thời gian hoạt động: tab nhìn thấy, tối đa 90 giây từ lần tương tác cuối.
+let studyLastActive = 0, studyLastTick = 0;
+function tickStudyTime(now = Date.now()) {
+  if (state.user && studyLastTick && document.visibilityState === "visible") {
+    const elapsed = Math.min(now - studyLastTick, studyLastActive + 90000 - studyLastTick, 15000);
+    if (elapsed > 0) window.HSKStudy?.recordTime(elapsed);
+  }
+  studyLastTick = now;
+}
+function markStudyActivity() {
+  if (!state.user || document.visibilityState !== "visible") return;
+  const now = Date.now();
+  // Không ghi localStorage cho từng phím/điểm cuộn; chốt kỳ trước khi trở lại từ trạng thái rảnh.
+  if (!studyLastActive || now - studyLastActive > 90000) tickStudyTime(now);
+  studyLastActive = now;
+}
 // ---------- Auth & Boot ----------
 async function handleSignedIn(user) {
   state.user = user;
   window.HSKStudy?.useAccount(user.uid);
+  studyLastActive = 0; studyLastTick = Date.now();
   loadProgressFromFirestore(user.uid);
   const displayName = user.displayName || "bạn";
   $("home-greeting").textContent = `Xin chào, ${displayName}!`;
@@ -2607,6 +2639,9 @@ async function handleSignedIn(user) {
 }
 
 function handleSignedOut() {
+  tickStudyTime();
+  studyLastTick = 0; studyLastActive = 0;
+  window.HSKDashboard?.reset();
   stopProgressSync();
   window.HSKStudy?.useAccount(null);
   pauseEntMatch();
@@ -2677,6 +2712,14 @@ async function initFirebase() {
 }
 
 function bindEvents() {
+  for (const type of ["pointerdown","keydown","scroll"]) {
+    document.addEventListener(type,markStudyActivity,{passive:true,capture:true});
+  }
+  document.addEventListener("visibilitychange",()=>{
+    studyLastTick = Date.now(); studyLastActive = 0;
+  });
+  window.addEventListener("pagehide",()=>tickStudyTime());
+  window.setInterval(()=>tickStudyTime(),15000);
   $("google-login-btn").onclick = async () => {
     if (authInitError) {
       showAuthStatus(authInitError, true);
