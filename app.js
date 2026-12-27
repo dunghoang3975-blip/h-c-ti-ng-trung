@@ -218,10 +218,31 @@ function formatAuthError(err) {
   }
 }
 
-function wordKey(w) {
-  return w.level === 3 || w.level === 4
+// ID được gắn cố định vào mỗi mục từ. legacyProgressKey được đóng băng
+// ở thời điểm nâng cấp để đọc dữ liệu cũ kể cả khi sửa Pinyin/nghĩa sau này.
+function legacyWordKey(w) {
+  return w.legacyProgressKey || (w.level === 3 || w.level === 4
     ? `${w.level}:${w.h}|${w.p}|${w.m}`
-    : `${w.level}:${w.h}|${w.p}`;
+    : `${w.level}:${w.h}|${w.p}`);
+}
+
+function wordKey(w) {
+  return w.progressId ? `id:${w.progressId}` : legacyWordKey(w);
+}
+
+const LEGACY_KEY_COUNTS = ALL_WORDS.reduce((counts, w) => {
+  const key = legacyWordKey(w);
+  counts.set(key, (counts.get(key) || 0) + 1);
+  return counts;
+}, new Map());
+
+function wordProgressPatch(w, value) {
+  const stable = wordKey(w), legacy = legacyWordKey(w);
+  // Ba cặp mục từ HSK2 từng dùng chung khóa cũ. Không ghi đè khóa chung để
+  // không đổi trạng thái mục còn lại; mỗi ID mới có thể học độc lập.
+  const patch = { [stable]: Boolean(value) };
+  if (stable !== legacy && LEGACY_KEY_COUNTS.get(legacy) === 1) patch[legacy] = Boolean(value);
+  return patch;
 }
 
 function lessonKey(w) {
@@ -229,7 +250,9 @@ function lessonKey(w) {
 }
 
 function isKnown(w) {
-  return Boolean(state.known[wordKey(w)]);
+  const key = wordKey(w);
+  if (Object.prototype.hasOwnProperty.call(state.known, key)) return Boolean(state.known[key]);
+  return Boolean(state.known[legacyWordKey(w)]);
 }
 
 function normalizeText(str) {
@@ -483,7 +506,7 @@ async function saveProgressToFirestore(changes) {
 
 function setWordKnown(w, value) {
   if (!progressCanChange()) return false;
-  void saveProgressToFirestore({ [wordKey(w)]: Boolean(value) });
+  void saveProgressToFirestore(wordProgressPatch(w, value));
   return true;
 }
 
@@ -1868,7 +1891,7 @@ function resetFlashProgress(flashState = state) {
   const changed = flashState.flashWords.filter(isKnown);
   if (!changed.length) return;
   if (!window.confirm("Bỏ đánh dấu đã thuộc cho " + changed.length + " mục từ trong bộ thẻ này?")) return;
-  void saveProgressToFirestore(Object.fromEntries(changed.map(w => [wordKey(w), false])));
+  void saveProgressToFirestore(Object.assign({}, ...changed.map(w => wordProgressPatch(w, false))));
   renderFlashcard(flashState);
   if (flashState === state && state.activePage === "vocab") renderVocabList();
 }

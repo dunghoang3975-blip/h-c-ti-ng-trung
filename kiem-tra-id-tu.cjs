@@ -1,0 +1,42 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+const ctx=vm.createContext({window:{},document:{getElementById(){return {}}},console});
+const files=['hsk1.js','hsk2.js','hsk3.js','hsk4.js','hsk4-luyentap-bo-sung-bai19.js','hsk4-luyentap-bo-sung-bai20.js'];
+for(const f of files)vm.runInContext(read(f),ctx,{filename:f});
+const run=s=>vm.runInContext(s,ctx);
+const all=[];
+const baseline=[
+ '0fef409b726078cb983e4b8ee46e0b6f67814f736ec05ec673dabf9df4e15114',
+ '2dcccaf588f93eb078cfc341494c36d5e6b64b25600893fe26c53441b66c98ca',
+ '4f5fc7304055c04cdf0d851f4e24a41dd84fddbb13ae4590c2db69835274f981',
+ '25796fc5c2bf597bbb73201efc9b712a3bb7c9a43f48ddd6dbae5c5d61f7b527'
+];
+const digest=value=>crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
+for(let level=1;level<=4;level++){
+ const rows=run('HSK'+level);
+ for(const w of rows){
+   assert.match(w.progressId,/^w[1-4]-\d{4,}$/);
+   assert.equal(w.progressId[1],String(level));
+   assert.ok(w.legacyProgressKey.startsWith(level+':'));
+   if(process.argv.includes('--verify-baseline'))assert.equal(w.legacyProgressKey,level+':'+w.h+'|'+w.p+(level>=3?'|'+w.m:''));
+   all.push(w.progressId);
+ }
+ if(process.argv.includes('--verify-baseline'))assert.equal(digest(rows.map(({progressId,legacyProgressKey,...rest})=>rest)),baseline[level-1]);
+}
+assert.equal(new Set(all).size,all.length);
+if(process.argv.includes('--verify-baseline')){
+ assert.equal(all.length,2588);
+ assert.equal(digest(ctx.window.HSK4_PRACTICE_SUPPLEMENTS),'7e968c6c494a280d3bd2a276127d75b14e2e3b427f3e957196874a96a834490f');
+}
+run(read('app.js').replace(/^import .*$/m,'').split('\ninitFontScale();')[0]);
+// Every previously-known word still resolves from exactly its original key.
+assert(run('state.known=Object.fromEntries(ALL_WORDS.map(w=>[w.legacyProgressKey,true])); ALL_WORDS.every(isKnown)'));
+assert(run(`(()=>{const w=WORDS_BY_LEVEL[4][0]; const edited={...w,m:'đã sửa nghĩa',p:'đã sửa pinyin',h:'字',bai:20}; return wordKey(w)===wordKey(edited) && isKnown(edited) && legacyWordKey(w)===legacyWordKey(edited)})()`));
+assert(run(`(()=>{const w=WORDS_BY_LEVEL[4][0];const patch=wordProgressPatch(w,false);Object.assign(state.known,patch);return !isKnown(w)&&patch[w.legacyProgressKey]===false&&patch[wordKey(w)]===false})()`));
+assert(run(`(()=>{const pair=WORDS_BY_LEVEL[2].filter(w=>w.legacyProgressKey==='2:老|lǎo'); if(pair.length!==2)return false;
+ const [a,b]=pair;
+ if(!isKnown(a)||!isKnown(b))return false;
+ const patch=wordProgressPatch(a,false);Object.assign(state.known,patch);
+ return !isKnown(a)&&isKnown(b)&&!Object.prototype.hasOwnProperty.call(patch,a.legacyProgressKey);
+})()`));
+console.log('PASS: '+all.length+' ID cố định duy nhất, tương thích tất cả khóa tiến độ cũ, xử lý khóa HSK2 trùng; không mất thuộc khi sửa nội dung.'+(process.argv.includes('--verify-baseline')?' Dữ liệu HSK và bài tập B19–20 khớp checksum trước nâng cấp.':''));

@@ -2139,282 +2139,376 @@ HSK4.push(...[
     "话剧",
     "huàjù",
     "kịch nói",
-    "n."
+    "n.",
+    "w4-0737",
+    "4:话剧|huàjù|kịch nói"
   ],
   [
     "排",
     "pái",
     "tập, tập dượt",
-    "v."
+    "v.",
+    "w4-0738",
+    "4:排|pái|tập, tập dượt"
   ],
   [
     "艺术",
     "yìshù",
     "nghệ thuật",
-    "n."
+    "n.",
+    "w4-0739",
+    "4:艺术|yìshù|nghệ thuật"
   ],
   [
     "内心",
     "nèixīn",
     "nội tâm",
-    "n."
+    "n.",
+    "w4-0740",
+    "4:内心|nèixīn|nội tâm"
   ],
   [
     "自信",
     "zìxìn",
     "tự tin",
-    "adj./n./v."
+    "adj./n./v.",
+    "w4-0741",
+    "4:自信|zìxìn|tự tin"
   ],
   [
     "少年",
     "shàonián",
     "thiếu niên",
-    "n."
+    "n.",
+    "w4-0742",
+    "4:少年|shàonián|thiếu niên"
   ],
   [
     "歌手",
     "gēshǒu",
     "ca sĩ",
-    "n."
+    "n.",
+    "w4-0743",
+    "4:歌手|gēshǒu|ca sĩ"
   ],
   [
     "歌声",
     "gēshēng",
     "giọng hát, tiếng hát",
-    "n."
+    "n.",
+    "w4-0744",
+    "4:歌声|gēshēng|giọng hát, tiếng hát"
   ],
   [
     "度假",
     "dùjià",
     "đi nghỉ",
-    "v."
+    "v.",
+    "w4-0745",
+    "4:度假|dùjià|đi nghỉ"
   ],
   [
     "演员",
     "yǎnyuán",
     "diễn viên",
-    "n."
+    "n.",
+    "w4-0746",
+    "4:演员|yǎnyuán|diễn viên"
   ],
   [
     "演唱",
     "yǎnchàng",
     "biểu diễn ca hát",
-    "v."
+    "v.",
+    "w4-0747",
+    "4:演唱|yǎnchàng|biểu diễn ca hát"
   ],
   [
     "留下",
     "liúxià",
     "để lại",
-    "v."
+    "v.",
+    "w4-0748",
+    "4:留下|liúxià|để lại"
   ],
   [
     "青年",
     "qīngnián",
     "thanh niên",
-    "n."
+    "n.",
+    "w4-0749",
+    "4:青年|qīngnián|thanh niên"
   ],
   [
     "观众",
     "guānzhòng",
     "khán giả",
-    "n."
+    "n.",
+    "w4-0750",
+    "4:观众|guānzhòng|khán giả"
   ],
   [
     "功课",
     "gōngkè",
     "bài vở; sự chuẩn bị",
-    "n."
+    "n.",
+    "w4-0751",
+    "4:功课|gōngkè|bài vở; sự chuẩn bị"
   ],
   [
     "转发",
     "zhuǎnfā",
     "chuyển tiếp, đăng lại",
-    "v."
+    "v.",
+    "w4-0752",
+    "4:转发|zhuǎnfā|chuyển tiếp, đăng lại"
   ],
   [
     "入口",
     "rùkǒu",
     "lối vào",
-    "n."
+    "n.",
+    "w4-0753",
+    "4:入口|rùkǒu|lối vào"
   ],
   [
     "入",
     "rù",
     "vào",
-    "v."
+    "v.",
+    "w4-0754",
+    "4:入|rù|vào"
   ],
   [
     "指",
     "zhǐ",
     "chỉ, trỏ",
-    "v."
+    "v.",
+    "w4-0755",
+    "4:指|zhǐ|chỉ, trỏ"
   ],
   [
     "功夫",
     "gōngfu",
     "công phu, kỹ năng",
-    "n."
+    "n.",
+    "w4-0756",
+    "4:功夫|gōngfu|công phu, kỹ năng"
   ],
   [
     "获奖",
     "huòjiǎng",
     "đạt giải",
-    "v."
+    "v.",
+    "w4-0757",
+    "4:获奖|huòjiǎng|đạt giải"
   ],
   [
     "奖",
     "jiǎng",
     "giải thưởng",
-    "n."
+    "n.",
+    "w4-0758",
+    "4:奖|jiǎng|giải thưởng"
   ],
   [
     "期待",
     "qīdài",
     "mong đợi",
-    "v."
+    "v.",
+    "w4-0759",
+    "4:期待|qīdài|mong đợi"
   ],
   [
     "鼓掌",
     "gǔzhǎng",
     "vỗ tay",
-    "v."
+    "v.",
+    "w4-0760",
+    "4:鼓掌|gǔzhǎng|vỗ tay"
   ],
   [
     "邀请",
     "yāoqǐng",
     "mời",
-    "v."
+    "v.",
+    "w4-0761",
+    "4:邀请|yāoqǐng|mời"
   ],
   [
     "庆祝",
     "qìngzhù",
     "chúc mừng, kỷ niệm",
-    "v."
+    "v.",
+    "w4-0762",
+    "4:庆祝|qìngzhù|chúc mừng, kỷ niệm"
   ],
   [
     "点头",
     "diǎntóu",
     "gật đầu",
-    "v."
+    "v.",
+    "w4-0763",
+    "4:点头|diǎntóu|gật đầu"
   ],
   [
     "作品",
     "zuòpǐn",
     "tác phẩm",
-    "n."
+    "n.",
+    "w4-0764",
+    "4:作品|zuòpǐn|tác phẩm"
   ],
   [
     "作者",
     "zuòzhě",
     "tác giả",
-    "n."
+    "n.",
+    "w4-0765",
+    "4:作者|zuòzhě|tác giả"
   ],
   [
     "世纪",
     "shìjì",
     "thế kỷ",
-    "n."
+    "n.",
+    "w4-0766",
+    "4:世纪|shìjì|thế kỷ"
   ],
   [
     "读者",
     "dúzhě",
     "độc giả",
-    "n."
+    "n.",
+    "w4-0767",
+    "4:读者|dúzhě|độc giả"
   ],
   [
     "作家",
     "zuòjiā",
     "nhà văn",
-    "n."
+    "n.",
+    "w4-0768",
+    "4:作家|zuòjiā|nhà văn"
   ],
   [
     "版",
     "bǎn",
     "bản, ấn bản",
-    "n."
+    "n.",
+    "w4-0769",
+    "4:版|bǎn|bản, ấn bản"
   ],
   [
     "文章",
     "wénzhāng",
     "bài viết",
-    "n."
+    "n.",
+    "w4-0770",
+    "4:文章|wénzhāng|bài viết"
   ],
   [
     "全部",
     "quánbù",
     "toàn bộ",
-    "n."
+    "n.",
+    "w4-0771",
+    "4:全部|quánbù|toàn bộ"
   ],
   [
     "整理",
     "zhěnglǐ",
     "sắp xếp, chỉnh lý",
-    "v."
+    "v.",
+    "w4-0772",
+    "4:整理|zhěnglǐ|sắp xếp, chỉnh lý"
   ],
   [
     "文字",
     "wénzì",
     "chữ viết, văn tự",
-    "n."
+    "n.",
+    "w4-0773",
+    "4:文字|wénzì|chữ viết, văn tự"
   ],
   [
     "图片",
     "túpiàn",
     "hình ảnh",
-    "n."
+    "n.",
+    "w4-0774",
+    "4:图片|túpiàn|hình ảnh"
   ],
   [
     "报考",
     "bàokǎo",
     "đăng ký dự thi",
-    "v."
+    "v.",
+    "w4-0775",
+    "4:报考|bàokǎo|đăng ký dự thi"
   ],
   [
     "文学",
     "wénxué",
     "văn học",
-    "n."
+    "n.",
+    "w4-0776",
+    "4:文学|wénxué|văn học"
   ],
   [
     "国家大剧院",
     "Guójiā Dàjùyuàn",
     "Nhà hát Lớn Quốc gia Trung Quốc",
-    "n. riêng"
+    "n. riêng",
+    "w4-0777",
+    "4:国家大剧院|Guójiā Dàjùyuàn|Nhà hát Lớn Quốc gia Trung Quốc"
   ],
   [
     "京剧",
     "Jīngjù",
     "Kinh kịch",
-    "n. riêng"
+    "n. riêng",
+    "w4-0778",
+    "4:京剧|Jīngjù|Kinh kịch"
   ],
   [
     "梅兰芳",
     "Méi Lánfāng",
     "Mai Lan Phương",
-    "n. riêng"
+    "n. riêng",
+    "w4-0779",
+    "4:梅兰芳|Méi Lánfāng|Mai Lan Phương"
   ],
   [
     "马可·波罗",
     "Mǎkě·Bōluó",
     "Marco Polo",
-    "n. riêng"
+    "n. riêng",
+    "w4-0780",
+    "4:马可·波罗|Mǎkě·Bōluó|Marco Polo"
   ],
   [
     "意大利",
     "Yìdàlì",
     "Ý",
-    "n. riêng"
+    "n. riêng",
+    "w4-0781",
+    "4:意大利|Yìdàlì|Ý"
   ],
   [
     "马可·波罗游记",
     "Mǎkě·Bōluó Yóujì",
     "Du ký Marco Polo",
-    "n. riêng"
+    "n. riêng",
+    "w4-0782",
+    "4:马可·波罗游记|Mǎkě·Bōluó Yóujì|Du ký Marco Polo"
   ],
   [
     "东方旅行日记",
     "Dōngfāng Lǚxíng Rìjì",
     "Nhật ký du lịch phương Đông",
-    "n. riêng"
+    "n. riêng",
+    "w4-0783",
+    "4:东方旅行日记|Dōngfāng Lǚxíng Rìjì|Nhật ký du lịch phương Đông"
   ]
-].map(([h,p,m,t]) => ({h,p,m,t,bai:19,nguon:"Bài 19 (4B)"})));
+].map(([h,p,m,t,progressId,legacyProgressKey]) => ({h,p,m,t,progressId,legacyProgressKey,bai:19,nguon:"Bài 19 (4B)"})));

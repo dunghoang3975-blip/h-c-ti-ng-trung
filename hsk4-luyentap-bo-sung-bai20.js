@@ -2144,300 +2144,400 @@ HSK4.push(...[
     "堵车",
     "dǔchē",
     "tắc đường",
-    "v."
+    "v.",
+    "w4-0784",
+    "4:堵车|dǔchē|tắc đường"
   ],
   [
     "乘",
     "chéng",
     "đi, ngồi phương tiện giao thông",
-    "v."
+    "v.",
+    "w4-0785",
+    "4:乘|chéng|đi, ngồi phương tiện giao thông"
   ],
   [
     "难道",
     "nándào",
     "lẽ nào, chẳng lẽ",
-    "adv."
+    "adv.",
+    "w4-0786",
+    "4:难道|nándào|lẽ nào, chẳng lẽ"
   ],
   [
     "无",
     "wú",
     "không có",
-    "v."
+    "v.",
+    "w4-0787",
+    "4:无|wú|không có"
   ],
   [
     "动车",
     "dòngchē",
     "tàu động lực, tàu cao tốc",
-    "n."
+    "n.",
+    "w4-0788",
+    "4:动车|dòngchē|tàu động lực, tàu cao tốc"
   ],
   [
     "车速",
     "chēsù",
     "tốc độ xe",
-    "n."
+    "n.",
+    "w4-0789",
+    "4:车速|chēsù|tốc độ xe"
   ],
   [
     "列",
     "liè",
     "lượng từ cho đoàn tàu, hàng",
-    "m."
+    "m.",
+    "w4-0790",
+    "4:列|liè|lượng từ cho đoàn tàu, hàng"
   ],
   [
     "晚餐",
     "wǎncān",
     "bữa tối",
-    "n."
+    "n.",
+    "w4-0791",
+    "4:晚餐|wǎncān|bữa tối"
   ],
   [
     "夜",
     "yè",
     "đêm",
-    "n./m."
+    "n./m.",
+    "w4-0792",
+    "4:夜|yè|đêm"
   ],
   [
     "大巴",
     "dàbā",
     "xe khách, xe buýt lớn",
-    "n."
+    "n.",
+    "w4-0793",
+    "4:大巴|dàbā|xe khách, xe buýt lớn"
   ],
   [
     "安检",
     "ānjiǎn",
     "kiểm tra an ninh",
-    "v."
+    "v.",
+    "w4-0794",
+    "4:安检|ānjiǎn|kiểm tra an ninh"
   ],
   [
     "登机",
     "dēngjī",
     "lên máy bay",
-    "v."
+    "v.",
+    "w4-0795",
+    "4:登机|dēngjī|lên máy bay"
   ],
   [
     "小说",
     "xiǎoshuō",
     "tiểu thuyết",
-    "n."
+    "n.",
+    "w4-0796",
+    "4:小说|xiǎoshuō|tiểu thuyết"
   ],
   [
     "航班",
     "hángbān",
     "chuyến bay",
-    "n."
+    "n.",
+    "w4-0797",
+    "4:航班|hángbān|chuyến bay"
   ],
   [
     "值机",
     "zhíjī",
     "làm thủ tục chuyến bay",
-    "v."
+    "v.",
+    "w4-0798",
+    "4:值机|zhíjī|làm thủ tục chuyến bay"
   ],
   [
     "旅客",
     "lǚkè",
     "hành khách, khách du lịch",
-    "n."
+    "n.",
+    "w4-0799",
+    "4:旅客|lǚkè|hành khách, khách du lịch"
   ],
   [
     "牌",
     "pái",
     "biển, thẻ",
-    "n."
+    "n.",
+    "w4-0800",
+    "4:牌|pái|biển, thẻ"
   ],
   [
     "靠",
     "kào",
     "dựa vào, ở sát",
-    "v."
+    "v.",
+    "w4-0801",
+    "4:靠|kào|dựa vào, ở sát"
   ],
   [
     "窗户",
     "chuānghu",
     "cửa sổ",
-    "n."
+    "n.",
+    "w4-0802",
+    "4:窗户|chuānghu|cửa sổ"
   ],
   [
     "转机",
     "zhuǎnjī",
     "chuyển chuyến bay",
-    "v."
+    "v.",
+    "w4-0803",
+    "4:转机|zhuǎnjī|chuyển chuyến bay"
   ],
   [
     "从中",
     "cóngzhōng",
     "từ trong đó",
-    "adv."
+    "adv.",
+    "w4-0804",
+    "4:从中|cóngzhōng|từ trong đó"
   ],
   [
     "总结",
     "zǒngjié",
     "tổng kết",
-    "v."
+    "v.",
+    "w4-0805",
+    "4:总结|zǒngjié|tổng kết"
   ],
   [
     "道路",
     "dàolù",
     "đường sá",
-    "n."
+    "n.",
+    "w4-0806",
+    "4:道路|dàolù|đường sá"
   ],
   [
     "特点",
     "tèdiǎn",
     "đặc điểm",
-    "n."
+    "n.",
+    "w4-0807",
+    "4:特点|tèdiǎn|đặc điểm"
   ],
   [
     "所有",
     "suǒyǒu",
     "tất cả",
-    "adj."
+    "adj.",
+    "w4-0808",
+    "4:所有|suǒyǒu|tất cả"
   ],
   [
     "意见",
     "yìjiàn",
     "ý kiến",
-    "n."
+    "n.",
+    "w4-0809",
+    "4:意见|yìjiàn|ý kiến"
   ],
   [
     "细",
     "xì",
     "chi tiết, nhỏ, mảnh",
-    "adj."
+    "adj.",
+    "w4-0810",
+    "4:细|xì|chi tiết, nhỏ, mảnh"
   ],
   [
     "烦恼",
     "fánnǎo",
     "phiền não, buồn phiền",
-    "adj."
+    "adj.",
+    "w4-0811",
+    "4:烦恼|fánnǎo|phiền não, buồn phiền"
   ],
   [
     "百分之",
     "bǎifēnzhī",
     "phần trăm",
-    "cụm"
+    "cụm",
+    "w4-0812",
+    "4:百分之|bǎifēnzhī|phần trăm"
   ],
   [
     "节省",
     "jiéshěng",
     "tiết kiệm",
-    "v."
+    "v.",
+    "w4-0813",
+    "4:节省|jiéshěng|tiết kiệm"
   ],
   [
     "当",
     "dàng",
     "coi như",
-    "v."
+    "v.",
+    "w4-0814",
+    "4:当|dàng|coi như"
   ],
   [
     "红包",
     "hóngbāo",
     "bao lì xì",
-    "n."
+    "n.",
+    "w4-0815",
+    "4:红包|hóngbāo|bao lì xì"
   ],
   [
     "卷",
     "juàn",
     "quyển, tập",
-    "m."
+    "m.",
+    "w4-0816",
+    "4:卷|juàn|quyển, tập"
   ],
   [
     "里",
     "lǐ",
     "lý (đơn vị độ dài)",
-    "m."
+    "m.",
+    "w4-0817",
+    "4:里|lǐ|lý (đơn vị độ dài)"
   ],
   [
     "要是",
     "yàoshi",
     "nếu, giả sử",
-    "conj."
+    "conj.",
+    "w4-0818",
+    "4:要是|yàoshi|nếu, giả sử"
   ],
   [
     "少数",
     "shǎoshù",
     "thiểu số, số ít",
-    "n."
+    "n.",
+    "w4-0819",
+    "4:少数|shǎoshù|thiểu số, số ít"
   ],
   [
     "民族",
     "mínzú",
     "dân tộc",
-    "n."
+    "n.",
+    "w4-0820",
+    "4:民族|mínzú|dân tộc"
   ],
   [
     "导游",
     "dǎoyóu",
     "hướng dẫn viên, hướng dẫn du lịch",
-    "n./v."
+    "n./v.",
+    "w4-0821",
+    "4:导游|dǎoyóu|hướng dẫn viên, hướng dẫn du lịch"
   ],
   [
     "解释",
     "jiěshì",
     "giải thích",
-    "v."
+    "v.",
+    "w4-0822",
+    "4:解释|jiěshì|giải thích"
   ],
   [
     "泼",
     "pō",
     "té, hắt nước",
-    "v."
+    "v.",
+    "w4-0823",
+    "4:泼|pō|té, hắt nước"
   ],
   [
     "流利",
     "liúlì",
     "lưu loát",
-    "adj."
+    "adj.",
+    "w4-0824",
+    "4:流利|liúlì|lưu loát"
   ],
   [
     "杭州",
     "Hángzhōu",
     "Hàng Châu",
-    "n. riêng"
+    "n. riêng",
+    "w4-0825",
+    "4:杭州|Hángzhōu|Hàng Châu"
   ],
   [
     "西湖",
     "Xī Hú",
     "Tây Hồ",
-    "n. riêng"
+    "n. riêng",
+    "w4-0826",
+    "4:西湖|Xī Hú|Tây Hồ"
   ],
   [
     "苏州",
     "Sūzhōu",
     "Tô Châu",
-    "n. riêng"
+    "n. riêng",
+    "w4-0827",
+    "4:苏州|Sūzhōu|Tô Châu"
   ],
   [
     "苏州园林",
     "Sūzhōu Yuánlín",
     "Vườn cổ Tô Châu",
-    "n. riêng"
+    "n. riêng",
+    "w4-0828",
+    "4:苏州园林|Sūzhōu Yuánlín|Vườn cổ Tô Châu"
   ],
   [
     "老舍",
     "Lǎo Shě",
     "Lão Xá",
-    "n. riêng"
+    "n. riêng",
+    "w4-0829",
+    "4:老舍|Lǎo Shě|Lão Xá"
   ],
   [
     "唐诗",
     "Tángshī",
     "thơ Đường",
-    "n. riêng"
+    "n. riêng",
+    "w4-0830",
+    "4:唐诗|Tángshī|thơ Đường"
   ],
   [
     "泼水节",
     "Pōshuǐjié",
     "lễ hội té nước",
-    "n. riêng"
+    "n. riêng",
+    "w4-0831",
+    "4:泼水节|Pōshuǐjié|lễ hội té nước"
   ],
   [
     "西双版纳",
     "Xīshuāngbǎnnà",
     "Tây Song Bản Nạp",
-    "n. riêng"
+    "n. riêng",
+    "w4-0832",
+    "4:西双版纳|Xīshuāngbǎnnà|Tây Song Bản Nạp"
   ],
   [
     "唐装",
     "Tángzhuāng",
     "Đường trang, trang phục truyền thống Trung Quốc",
-    "n. riêng"
+    "n. riêng",
+    "w4-0833",
+    "4:唐装|Tángzhuāng|Đường trang, trang phục truyền thống Trung Quốc"
   ]
-].map(([h,p,m,t]) => ({h,p,m,t,bai:20,nguon:"Bài 20 (4B)"})));
+].map(([h,p,m,t,progressId,legacyProgressKey]) => ({h,p,m,t,progressId,legacyProgressKey,bai:20,nguon:"Bài 20 (4B)"})));
