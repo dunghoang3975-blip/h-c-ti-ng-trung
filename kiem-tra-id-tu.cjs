@@ -40,3 +40,21 @@ assert(run(`(()=>{const pair=WORDS_BY_LEVEL[2].filter(w=>w.legacyProgressKey==='
  return !isKnown(a)&&isKnown(b)&&!Object.prototype.hasOwnProperty.call(patch,a.legacyProgressKey);
 })()`));
 console.log('PASS: '+all.length+' ID cố định duy nhất, tương thích tất cả khóa tiến độ cũ, xử lý khóa HSK2 trùng; không mất thuộc khi sửa nội dung.'+(process.argv.includes('--verify-baseline')?' Dữ liệu HSK và bài tập B19–20 khớp checksum trước nâng cấp.':''));
+// All visible vocabulary counts come from loaded rows, not hard-coded figures.
+const opts=()=>[1,2,3,4].map(value=>({value:String(value),textContent:''}));
+const els={'auth-vocab-count':{},'vocab-total-heading':{},level:{options:opts()},'vocab-level':{options:[{value:'all'},...opts()]}};
+const btns=opts().map(o=>({dataset:{level:o.value},textContent:''}));
+ctx.document.getElementById=id=>els[id];
+ctx.document.querySelectorAll=selector=>{assert.equal(selector,'.ent-level-btn');return btns};
+run('renderVocabularyCounts()');
+const expected=run('ALL_WORDS.length').toLocaleString('vi-VN');
+assert.equal(els['auth-vocab-count'].textContent,'HSK 3.0 · '+expected+' từ');
+assert.equal(els['vocab-total-heading'].textContent,'Tra cứu toàn bộ '+expected+' từ');
+assert(els['vocab-level'].options[0].textContent.includes(expected));
+for(let i=1;i<=4;i++){
+ const count=run('WORDS_BY_LEVEL['+i+'].length').toLocaleString('vi-VN');
+ assert(els.level.options[i-1].textContent.includes(count));
+ assert(els['vocab-level'].options[i].textContent.includes(count));
+ assert(btns[i-1].textContent.includes(count));
+}
+console.log('PASS: thống kê từ vựng lấy trực tiếp từ dữ liệu được nạp.');

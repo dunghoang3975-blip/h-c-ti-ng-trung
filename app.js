@@ -64,21 +64,21 @@ const HSK_GROUPS = [
       {
         level: 1,
         title: "HSK 1",
-        desc: "Chào hỏi, giới thiệu bản thân và những câu giao tiếp đầu tiên. (500 từ)",
+        desc: `Chào hỏi, giới thiệu bản thân và những câu giao tiếp đầu tiên. (${WORDS_BY_LEVEL[1].length.toLocaleString("vi-VN")} từ)`,
         img: "images/sach-hsk1.png",
         available: true
       },
       {
         level: 2,
         title: "HSK 2",
-        desc: "Mua sắm, hỏi đường và kể về thói quen hằng ngày. (772 từ)",
+        desc: `Mua sắm, hỏi đường và kể về thói quen hằng ngày. (${WORDS_BY_LEVEL[2].length.toLocaleString("vi-VN")} từ)`,
         img: "images/sach-hsk2.png",
         available: true
       },
       {
         level: 3,
         title: "HSK 3 · Giáo trình",
-        desc: "Từ vựng theo 18 bài của giáo trình New HSK Course 3. (483 từ)",
+        desc: `Từ vựng theo 18 bài của giáo trình New HSK Course 3. (${WORDS_BY_LEVEL[3].length.toLocaleString("vi-VN")} từ)`,
         img: "images/sach-hsk3.png",
         available: true
       }
@@ -92,7 +92,7 @@ const HSK_GROUPS = [
     desc: "Phát triển khả năng đọc hiểu, thảo luận công việc và chủ đề xã hội.",
     soon: false,
     cards: [
-      { level: 4, title: "HSK 4 · Giáo trình", desc: "Từ vựng theo từng bài trong hai quyển 4A và 4B. (655 từ)", img: "images/sach-hsk4.png", available: true },
+      { level: 4, title: "HSK 4 · Giáo trình", desc: `Từ vựng theo từng bài trong hai quyển 4A và 4B. (${WORDS_BY_LEVEL[4].length.toLocaleString("vi-VN")} từ)`, img: "images/sach-hsk4.png", available: true },
       { level: 5, title: "HSK 5", desc: "Sắp ra mắt", img: "images/sach-hsk5.png", available: false },
       { level: 6, title: "HSK 6", desc: "Sắp ra mắt", img: "images/sach-hsk6.png", available: false }
     ]
@@ -2938,7 +2938,32 @@ function bindEvents() {
   });
 }
 
+function renderVocabularyCounts() {
+  const fmt = count => count.toLocaleString("vi-VN");
+  $("auth-vocab-count").textContent = `HSK 3.0 · ${fmt(ALL_WORDS.length)} từ`;
+  $("vocab-total-heading").textContent = `Tra cứu toàn bộ ${fmt(ALL_WORDS.length)} từ`;
+  const levelLabels = {
+    1: "HSK 1 · 3.0", 2: "HSK 2 · Chuẩn 3.0",
+    3: "HSK 3 · Giáo trình", 4: "HSK 4 · Giáo trình"
+  };
+  for (const option of $("level").options) {
+    const lv = Number(option.value);
+    option.textContent = `${levelLabels[lv]} (${fmt(WORDS_BY_LEVEL[lv].length)} từ)`;
+  }
+  for (const option of $("vocab-level").options) {
+    const lv = Number(option.value);
+    option.textContent = option.value === "all"
+      ? `Tất cả cấp (${fmt(ALL_WORDS.length)})`
+      : `${levelDisplayName(lv)} (${fmt(WORDS_BY_LEVEL[lv].length)})`;
+  }
+  document.querySelectorAll(".ent-level-btn").forEach(btn => {
+    const lv = Number(btn.dataset.level);
+    btn.textContent = `${levelDisplayName(lv)} (${fmt(WORDS_BY_LEVEL[lv].length)} từ)`;
+  });
+}
+
 function initSelectors() {
+  renderVocabularyCounts();
   populateLessonSelect($("lesson"), "1", true);
   populateLessonSelect($("vocab-lesson"), "all", false);
   refreshFlashWords();
