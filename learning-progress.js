@@ -45,7 +45,9 @@
     }
     function mutate(fn) {
       if (!key) return false;
-      load(); fn(data); dirty = true; return persist();
+      load();
+      try { fn(data); dirty = true; return persist(); }
+      catch (e) { error = "Không ghi được dữ liệu học: " + e.message; return false; }
     }
     function daily(d, ms = now()) {
       const k = dayKey(ms);

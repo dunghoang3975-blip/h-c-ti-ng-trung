@@ -1240,7 +1240,7 @@ function renderLessonReading(level, lessonNumber) {
 
     card.append(header, chineseBlock, pinyinBlock);
     if (text.inlineQuiz) {
-      renderPracticeQuiz(text.inlineQuiz, `${level}-${lessonNumber}-p${activePart}-baidoc-${text.id}`, card, lessonNumber);
+      renderPracticeQuiz(text.inlineQuiz, `${level}-${lessonNumber}-p${activePart}-baidoc-${text.id}`, card, lessonNumber, text.zhBlock || "");
     }
     content.appendChild(card);
   });
@@ -1263,7 +1263,7 @@ function createPracticeToggle(id, labelText, checked, onChange) {
   return label;
 }
 
-function renderPracticeQuiz(questions, quizKey, container, lessonNumber) {
+function renderPracticeQuiz(questions, quizKey, container, lessonNumber, passageText = "") {
   if (!Array.isArray(questions) || questions.length === 0) {
     throw new Error(`Không có câu hỏi luyện tập HSK 3 bài ${lessonNumber} (${quizKey}).`);
   }
@@ -1333,6 +1333,15 @@ function renderPracticeQuiz(questions, quizKey, container, lessonNumber) {
       input.value = String(optionIndex);
       input.checked = currentAnswers[questionIndex] === optionIndex;
       input.onchange = () => {
+        if (!Number.isInteger(currentAnswers[questionIndex])) {
+          const listening = quizKey.includes("-nghe");
+          const reading = quizKey.includes("-dochieu") || quizKey.includes("-baidoc");
+          window.HSKStudy?.record({kind:listening ? "Nghe hiểu" : reading ? "Đọc hiểu" : "Ngữ pháp",
+            level:Number(quizKey.split("-")[0]), prompt:question.cauhoi,
+            expected:question.dapan[question.dung], actual:option, options:question.dapan,
+            answerType:"choice", correct:optionIndex===question.dung,
+            context:passageText, explanation:question.giaithich});
+        }
         currentAnswers[questionIndex] = optionIndex;
         updateSummary();
         updateFeedback();
@@ -1481,7 +1490,7 @@ function renderPracticeListening(lesson, lessonNumber, container, level = 3) {
 
   card.append(header, chineseBlock, pinyinBlock, meaningBlock);
   container.appendChild(card);
-  renderPracticeQuiz(passage.cauhoi, `${level}-${lessonNumber}-nghe`, container, lessonNumber);
+  renderPracticeQuiz(passage.cauhoi, `${level}-${lessonNumber}-nghe`, container, lessonNumber, passage.doan);
 }
 
 function renderPracticeReading(lesson, lessonNumber, container, level = 3) {
@@ -1526,7 +1535,7 @@ function renderPracticeReading(lesson, lessonNumber, container, level = 3) {
 
   passage.append(title, chineseBlock, pinyinBlock);
   container.appendChild(passage);
-  renderPracticeQuiz(lesson.dochieu.cauhoi, `${level}-${lessonNumber}-dochieu`, container, lessonNumber);
+  renderPracticeQuiz(lesson.dochieu.cauhoi, `${level}-${lessonNumber}-dochieu`, container, lessonNumber, lesson.dochieu.doan);
 }
 
 function getHsk3PracticeLessons() {
@@ -1683,7 +1692,7 @@ function renderPassageQuizzes(passages, listening, quizKey, panel, lessonNumber)
     addText("Chữ Hán", passage.doan, listening, true);
     addText("Pinyin", passage.pinyin, true);
     if (passage.nghia) addText("Nghĩa tiếng Việt", passage.nghia, true);
-    renderPracticeQuiz(passage.cauhoi, `${quizKey}-${index + 1}`, card, lessonNumber);
+    renderPracticeQuiz(passage.cauhoi, `${quizKey}-${index + 1}`, card, lessonNumber, passage.doan);
     panel.appendChild(card);
   });
 }
@@ -2326,8 +2335,12 @@ function resolveMatchSelection() {
   const left = match.selectedLeft;
   const right = match.selectedRight;
   match.locked = true;
+  const correct = left.word.uid === right.word.uid;
+  window.HSKStudy?.record({kind:"Ghép từ",level:left.word.level,wordId:left.word.progressId,
+    prompt:left.word.h,expected:left.word.m,actual:right.word.m,
+    options:match.roundWords.map(w=>w.m),answerType:"choice",correct});
 
-  if (left.word.uid === right.word.uid) {
+  if (correct) {
     match.matchedInRound.add(left.word.uid);
     match.matchedTotal += 1;
     match.correctCount += 1;

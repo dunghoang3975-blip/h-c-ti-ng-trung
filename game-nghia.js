@@ -352,6 +352,18 @@ function comboLabel(combo) {
   return `Combo x${combo}`;
 }
 
+function recordMeaningAttempt(game, question, selectedUid, correct) {
+  const label = w => game.mode === "han-to-meaning" ? w.m : w.h;
+  const word = question.word;
+  const selected = question.options.find(w => w.uid === selectedUid);
+  window.HSKStudy?.record({
+    kind: "Chọn nghĩa/chữ Hán", level: word.level || game.level, wordId: word.progressId,
+    prompt: game.mode === "han-to-meaning" ? word.h : word.m,
+    expected: label(word), actual: selected ? label(selected) : "Hết giờ",
+    options: question.options.map(label), answerType:"choice", correct
+  });
+}
+
 function answerQuestion(selectedUid) {
   const game = currentGame;
   if (!game || game.locked || game.finished) return;
@@ -363,6 +375,7 @@ function answerQuestion(selectedUid) {
     ? game.currentQuestion
     : game.questions[game.questionIndex];
   const correct = selectedUid === question.word.uid;
+  recordMeaningAttempt(game, question, selectedUid, correct);
   game.locked = true;
   game.attempts += 1;
   if (correct) {
@@ -402,6 +415,7 @@ function timeoutQuestion() {
   const question = game.type === "survival"
     ? game.currentQuestion
     : game.questions[game.questionIndex];
+  recordMeaningAttempt(game, question, null, false);
   recordWrong(question.word);
   if (game.type === "survival") loseLife();
   game.optionButtons.get(question.word.uid)?.classList.add("reveal-correct");

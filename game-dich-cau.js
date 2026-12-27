@@ -424,6 +424,11 @@ function checkSentenceAnswer() {
   if (!game || game.submitted) return;
   const item = game.sentences[game.index];
   const grade = gradeSentenceAnswer(game.input.value, item, game.mode);
+  const hanPy = game.mode === "han-py";
+  window.HSKStudy?.record({kind:hanPy ? "Pinyin câu" : "Dịch Việt → Trung",level:game.level,
+    prompt:hanPy ? item.zh : item.vi,expected:hanPy ? item.py : item.zh,actual:game.input.value,
+    pinyin:item.py,accepted:item.zhAlternatives,answerType:hanPy ? "sentence-pinyin" : "sentence-hanzi",correct:grade===2,
+    explanation:grade===1 ? "Đúng âm tiết, cần sửa thanh điệu." : ""});
 
   game.submitted = true;
   game.input.disabled = true;
@@ -590,3 +595,4 @@ function speakSentence(text) {
 }
 
 window.startSentenceGame = startSentenceGame;
+window.HSKGradeSentence = gradeSentenceAnswer;

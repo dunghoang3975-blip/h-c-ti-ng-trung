@@ -267,7 +267,12 @@ function placeSortWord(uid, groupId) {
   const word = round.words.find(item => item.uid === uid);
   if (!word) return;
   game.selectedUid = null;
-  if (String(word.topicId) === groupId) {
+  const correct = String(word.topicId) === groupId;
+  window.HSKStudy?.record({kind:"Phân loại từ",level:word.level || game.config.level,wordId:word.progressId,
+    prompt:word.h,expected:round.groups.find(g=>g.id===String(word.topicId))?.name || word.topicName,
+    actual:round.groups.find(g=>g.id===groupId)?.name || groupId,
+    options:round.groups.map(g=>g.name),answerType:"choice",correct});
+  if (correct) {
     game.assigned.set(word.uid, groupId);
     game.notice = "Xếp đúng.";
     renderSortBoard();

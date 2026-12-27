@@ -409,6 +409,8 @@ function renderErrorFindingBody(card, q) {
       st.selectedChoice = idx;
       st.doneCount += 1;
       st.isCorrect = idx === q.dung;
+      window.HSKStudy?.record({kind:"Tìm lỗi sai",level:st.level,prompt:q.cau,expected:q.dapan[q.dung],
+        actual:q.dapan[idx],options:q.dapan,answerType:"choice",correct:st.isCorrect,explanation:q.giaithich});
       if (st.isCorrect) st.correctCount += 1;
       renderGrammarStage();
     };
@@ -436,6 +438,15 @@ function renderErrorFindingBody(card, q) {
     card.appendChild(fb);
     card.appendChild(buildNextActionRow());
   }
+}
+
+function recordGrammarOrder(st,q,actual,correct) {
+  window.HSKStudy?.record({kind:"Sắp xếp câu",level:st.level,prompt:"Sắp xếp: "+[...(q.tu || [])].sort().join(" / "),
+    expected:q.dapan,actual,answerType:"grammar-exact",correct,context:q.goiy,explanation:q.giaithich});
+}
+function recordGrammarTranslation(st,q,actual,correct) {
+  window.HSKStudy?.record({kind:"Dịch tự điền",level:st.level,prompt:q.debai,expected:q.dapanMau,
+    actual,accepted:q.chapNhan,answerType:"grammar-exact",correct,explanation:q.giaithich});
 }
 
 // ---------- TRÒ 2: SẮP XẾP CÂU ----------
@@ -495,6 +506,7 @@ function renderSentenceOrderBody(card, q) {
     st.answered = true;
     st.doneCount += 1;
     st.isCorrect = normalizeAnswer(built) === normalizeAnswer(q.dapan);
+    recordGrammarOrder(st,q,built,st.isCorrect);
     if (st.isCorrect) st.correctCount += 1;
     renderGrammarStage();
   };
@@ -507,6 +519,7 @@ function renderSentenceOrderBody(card, q) {
     st.revealed = true;
     st.isCorrect = false;
     st.doneCount += 1;
+    recordGrammarOrder(st,q,"Xem đáp án",false);
     renderGrammarStage();
   };
 
@@ -561,6 +574,8 @@ function renderTranslateBody(card, q) {
         st.selectedChoice = idx;
         st.doneCount += 1;
         st.isCorrect = idx === q.dung;
+        window.HSKStudy?.record({kind:"Dịch chọn đáp án",level:st.level,prompt:q.debai,expected:q.dapan[q.dung],
+          actual:q.dapan[idx],options:q.dapan,answerType:"choice",correct:st.isCorrect,explanation:q.giaithich});
         if (st.isCorrect) st.correctCount += 1;
         renderGrammarStage();
       };
@@ -600,6 +615,7 @@ function renderTranslateBody(card, q) {
       st.revealed = true;
       st.isCorrect = false;
       st.doneCount += 1;
+      recordGrammarTranslation(st,q,"Xem đáp án",false);
       renderGrammarStage();
     };
     btnRow.append(checkBtn, revealBtn);
@@ -632,6 +648,7 @@ function submitTranslateInput(q) {
   st.answered = true;
   st.doneCount += 1;
   st.isCorrect = accepted.includes(userNorm);
+  recordGrammarTranslation(st,q,st.typedValue,st.isCorrect);
   if (st.isCorrect) st.correctCount += 1;
   renderGrammarStage();
 }
@@ -683,3 +700,4 @@ function renderGrammarResult(topbar) {
 }
 
 window.startGrammarHub = startGrammarHub;
+window.HSKNormalizeGrammarAnswer = normalizeAnswer;

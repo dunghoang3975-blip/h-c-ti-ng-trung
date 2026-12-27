@@ -203,6 +203,9 @@ function checkPinyinAnswer() {
   if (!game || game.submitted) return;
   const word = game.words[game.index];
   const points = gradePinyinAnswer(game.input.value, word.p);
+  window.HSKStudy?.record({kind:"Pinyin từ",level:word.level || game.level,wordId:word.progressId,
+    prompt:word.h,expected:word.p,actual:game.input.value,answerType:"pinyin",correct:points===2,
+    explanation:points===1 ? "Đúng âm tiết, cần sửa thanh điệu." : ""});
   game.submitted = true;
   game.score += points;
   if (points === 2) {
@@ -344,3 +347,4 @@ function speakPinyin(text) {
 }
 
 window.startPinyinGame = startPinyinGame;
+window.HSKGradePinyin = gradePinyinAnswer;
