@@ -22,7 +22,7 @@ function normalizePinyinInput(value) {
     .toLocaleLowerCase()
     .normalize("NFC")
     .replace(/\s+/g, "")
-    .replace(/u:/g, "ü")
+    .replace(/u[:：]/g, "ü")
     .replace(/v/g, "ü");
 }
 
@@ -73,7 +73,7 @@ function gradePinyinAnswer(typed, expected) {
   const typedTone = canonicalToneForm(typed);
   const expectedTone = canonicalToneForm(expected);
   if (typedTone && typedTone === expectedTone) return 2;
-  if (removePinyinTones(typedTone) === removePinyinTones(expectedTone)) return 1;
+  if (typedTone && expectedTone && removePinyinTones(typedTone) === removePinyinTones(expectedTone)) return 1;
   return 0;
 }
 

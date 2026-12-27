@@ -44,9 +44,8 @@ function stripPunctAndSpace(value) {
 }
 
 function normalizePinyinRaw(value) {
-  return stripPunctAndSpace(value)
-    .replace(/u:/g, "ü")
-    .replace(/v/g, "ü");
+  // Chuyển u: trước khi bỏ dấu câu, kể cả dấu hai chấm toàn chiều rộng.
+  return stripPunctAndSpace(String(value || "").toLowerCase().replace(/u[:：]/g, "ü").replace(/v/g, "ü"));
 }
 
 function markSyllable(syllable, tone) {
