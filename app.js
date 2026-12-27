@@ -1070,6 +1070,9 @@ function renderLessonReading(level, lessonNumber) {
     pinyinBlock.append(pinyinLabel, pinyinText);
 
     card.append(header, chineseBlock, pinyinBlock);
+    if (text.inlineQuiz) {
+      renderPracticeQuiz(text.inlineQuiz, `${level}-${lessonNumber}-p${activePart}-baidoc-${text.id}`, card, lessonNumber);
+    }
     content.appendChild(card);
   });
 }
@@ -1381,6 +1384,43 @@ function getHsk4PracticeLessons() {
   ].sort((a, b) => Number(a.bai) - Number(b.bai));
 }
 
+// Mỗi đoạn có một nhóm câu hỏi riêng. Lời thoại chỉ hiện khi người học mở.
+function renderPassageQuizzes(passages, listening, quizKey, panel, lessonNumber) {
+  passages.forEach((passage, index) => {
+    const card = document.createElement("article");
+    card.className = "reading-card";
+    const header = document.createElement("div");
+    header.className = "reading-card-header";
+    const title = document.createElement("h3");
+    title.className = "reading-card-title";
+    title.textContent = `Đoạn ${index + 1}/${passages.length} · ${passage.title}`;
+    const listen = document.createElement("button");
+    listen.type = "button";
+    listen.className = "reading-listen-btn";
+    listen.textContent = "Nghe cả đoạn";
+    listen.onclick = () => speak(passage.doan);
+    header.append(title, listen);
+    card.appendChild(header);
+
+    const addText = (label, value, hidden, chinese = false) => {
+      const block = document.createElement(hidden ? "details" : "section");
+      block.className = "reading-block";
+      const heading = document.createElement(hidden ? "summary" : "h4");
+      heading.textContent = label;
+      const body = document.createElement("div");
+      body.className = chinese ? "reading-chinese-text" : "reading-pinyin-text";
+      body.textContent = value;
+      block.append(heading, body);
+      card.appendChild(block);
+    };
+    addText("Chữ Hán", passage.doan, listening, true);
+    addText("Pinyin", passage.pinyin, true);
+    addText("Nghĩa tiếng Việt", passage.nghia, true);
+    renderPracticeQuiz(passage.cauhoi, `${quizKey}-${index + 1}`, card, lessonNumber);
+    panel.appendChild(card);
+  });
+}
+
 function renderLessonPractice(level, lessonNumber) {
   const content = $("lesson-practice-content");
   content.replaceChildren();
@@ -1494,6 +1534,13 @@ function renderLessonPractice(level, lessonNumber) {
   panel.setAttribute("role", "tabpanel");
   panel.setAttribute("aria-labelledby", `practice-tab-${state.practice.tab}`);
   content.appendChild(panel);
+
+  const skill = state.practice.tab;
+  const passages = lesson?.[skill]?.passages;
+  if (passages?.length) {
+    renderPassageQuizzes(passages, skill === "nghe", `${lessonKey}-${skill}`, panel, lessonNumber);
+    return;
+  }
 
   if (state.practice.tab === "nghe") {
     if (!lesson || !lesson.nghe || (Array.isArray(lesson.nghe) ? !lesson.nghe.length : !lesson.nghe.cauhoi?.length)) {
