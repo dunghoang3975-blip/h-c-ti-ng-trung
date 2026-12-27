@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ĐỀ XUẤT CHƯA TRIỂN KHAI: chỉ áp dụng sau khi đối chiếu Rules hiện hành.
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validProgress() {
+      return request.resource.data.known is map
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+    match /users/{uid} {
+      allow get: if owner(uid);
+      // Ứng dụng chỉ đọc trực tiếp users/{uid}, không cần liệt kê hay xóa tài khoản.
+      allow list, delete: if false;
+      allow create: if owner(uid)
+        && request.resource.data.keys().hasOnly(['known', 'updatedAt'])
+        && validProgress();
+      // Không xóa/thay đổi các trường tài khoản có sẵn ngoài tiến độ.
+      allow update: if owner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['known', 'updatedAt'])
+        && validProgress();
+    }
+    // Các collection khác mặc định không cấp quyền. Nếu dự án có collection khác,
+    // phải giữ lại quy tắc hợp lệ của chúng khi kết hợp với Rules thật.
+  }
+}
