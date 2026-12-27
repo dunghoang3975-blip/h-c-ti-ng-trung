@@ -16,12 +16,22 @@ const Utterance=class{constructor(s){this.text=s}};
 const ctx=vm.createContext({document,speechSynthesis,window:{speechSynthesis,SpeechSynthesisUtterance:Utterance},SpeechSynthesisUtterance:Utterance});
 const run=s=>vm.runInContext(s,ctx);
 const read=f=>fs.readFileSync(require('node:path').join(__dirname,f),'utf8');
-const files=fs.readdirSync(__dirname).filter(x=>/^(hsk4\.js|hsk4[ab]-phan12|hsk4-luyentap-bo-sung|luyentap-hsk4[ab]-|ngu-phap-hsk4[ab]|bai-doc-hsk4[ab])/.test(x));
+const files=[...read('index.html').matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]).filter(x=>/^(hsk4\.js|hsk4[ab]-phan12|hsk4-luyentap-bo-sung|luyentap-hsk4[ab]-|ngu-phap-hsk4[ab]|bai-doc-hsk4[ab])/.test(x));
 files.forEach(f=>run(read(f)));
 run(read('app.js').replace(/^import .*$/m,'').split('\ninitFontScale();')[0]);
 const p=els['lesson-practice-content']??(els['lesson-practice-content']=new E('div')),r=els['lesson-reading-content']??(els['lesson-reading-content']=new E('div'));
 const done=Object.keys(ctx.window.HSK4_PRACTICE_SUPPLEMENTS||{}).map(Number);done.push(11);
 for(const i of new Set(done)){
+ if(i===9||i===10){
+ const expected=i===9?40:41;
+ assert(run('getTopicsForLevel(4)').some(x=>x.id===String(i)&&x.volume==="4A"&&x.count===expected));
+ const ext=run('HSK4A_PHAN12')[i];
+ for (const part of [1,2]) assert(ext.baidoc['phan'+part].every(x=>x.zhBlock&&x.pyBlock)&&ext.baidoc['phan'+part].length===2);
+ const texts=run('HSK4A_READINGS')[i].texts;
+ assert(texts.length===4&&texts.every(x=>x.zhBlock&&x.pyBlock&&!x.zhBlock.includes("OCR")));
+ const points=run('HSK4A_GRAMMAR')[i].points;
+ assert(points.length===4&&points.every(x=>x.structure&&x.explanation&&x.examples.length));
+}
  const pcount=ctx.window.HSK4_PRACTICE_SUPPLEMENTS?.[i]||{};
  for(let part=1;part<=3;part++){
  const d=run(`getHsk4ExpandedPractice(${i},${part})`) || (i===11&&part===1?run('HSK4B_BAI11_PHAN1'):null);

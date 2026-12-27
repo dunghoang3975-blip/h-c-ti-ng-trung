@@ -1,6 +1,6 @@
-/* Từ vựng giáo trình Tân HSK 4: 655 từ theo 16 bài (4A: Bài 1–8; 4B: Bài 11–18).
+/* Từ vựng giáo trình Tân HSK 4: 695 mục theo 17 bài.
    Mỗi từ: [chữ Hán, pinyin, nghĩa tiếng Việt, từ loại, số bài, nguồn bài trong sách].
-   Các mục trùng chữ Hán được xếp vào bài xuất hiện đầu tiên; nghĩa và từ loại riêng vẫn được giữ nguyên. */
+   Dữ liệu gốc giữ nguyên thứ tự; từ mới Bài 9–10 được bổ sung theo bài để giữ ổn định UID đã lưu. */
 
 const HSK4 = [
   ["签证","qiānzhèng","thị thực, visa","n.",1,"Bài 1 (4A)"],
@@ -657,7 +657,47 @@ const HSK4 = [
   ["按","àn","theo; ấn","prep./v.",18,"Bài 18 (4B)"],
   ["提出","tíchū","đề xuất, đưa ra","v.",18,"Bài 18 (4B)"],
   ["大大","dàdà","rất nhiều, đáng kể","adv.",18,"Bài 18 (4B)"],
-  ["现有","xiànyǒu","hiện có","adj.",18,"Bài 18 (4B)"]
+  ["现有","xiànyǒu","hiện có","adj.",18,"Bài 18 (4B)"],
+  ["祝","zhù","chúc, chúc mừng","v.",9,"Bài 9 (4A)"],
+  ["巧克力","qiǎokèlì","sô-cô-la","n.",9,"Bài 9 (4A)"],
+  ["感动","gǎndòng","cảm động; làm cảm động","adj./v.",9,"Bài 9 (4A)"],
+  ["浪漫","làngmàn","lãng mạn","adj.",9,"Bài 9 (4A)"],
+  ["幽默","yōumò","hài hước","adj.",9,"Bài 9 (4A)"],
+  ["耐心","nàixīn","kiên nhẫn; sự kiên nhẫn","adj./n.",9,"Bài 9 (4A)"],
+  ["吸引","xīyǐn","thu hút","v.",9,"Bài 9 (4A)"],
+  ["当时","dāngshí","lúc đó, khi ấy","n.",9,"Bài 9 (4A)"],
+  ["错过","cuòguò","bỏ lỡ","v.",9,"Bài 9 (4A)"],
+  ["幸运","xìngyùn","may mắn; vận may","adj./n.",9,"Bài 9 (4A)"],
+  ["幸福","xìngfú","hạnh phúc","adj./n.",9,"Bài 9 (4A)"],
+  ["尽管","jǐnguǎn","mặc dù, dù cho","conj.",9,"Bài 9 (4A)"],
+  ["性格","xìnggé","tính cách","n.",9,"Bài 9 (4A)"],
+  ["共同","gòngtóng","chung, cùng nhau","adj.",9,"Bài 9 (4A)"],
+  ["责任","zérèn","trách nhiệm","n.",9,"Bài 9 (4A)"],
+  ["相互","xiānghù","lẫn nhau, qua lại","adv.",9,"Bài 9 (4A)"],
+  ["理解","lǐjiě","hiểu, thấu hiểu","v.",9,"Bài 9 (4A)"],
+  ["支持","zhīchí","ủng hộ, hỗ trợ","v.",9,"Bài 9 (4A)"],
+  ["印象","yìnxiàng","ấn tượng","n.",9,"Bài 9 (4A)"],
+  ["实在","shízai","thật thà, đáng tin; thực sự","adj./adv.",9,"Bài 9 (4A)"],
+  ["阳光","yángguāng","tươi sáng, tích cực; ánh nắng","adj./n.",9,"Bài 9 (4A)"],
+  ["负责","fùzé","có trách nhiệm; phụ trách","adj./v.",9,"Bài 9 (4A)"],
+  ["积极","jījí","tích cực","adj.",9,"Bài 9 (4A)"],
+  ["此","cǐ","này, việc này (văn viết)","pron.",9,"Bài 9 (4A)"],
+  ["从此","cóngcǐ","từ đó, từ nay trở đi","adv.",9,"Bài 9 (4A)"],
+  ["产生","chǎnshēng","nảy sinh, tạo ra","v.",9,"Bài 9 (4A)"],
+  ["爱情","àiqíng","tình yêu","n.",9,"Bài 9 (4A)"],
+  ["间","jiān","khoảng giữa; giữa","n.",9,"Bài 9 (4A)"],
+  ["友情","yǒuqíng","tình bạn","n.",9,"Bài 9 (4A)"],
+  ["美好","měihǎo","tốt đẹp","adj.",9,"Bài 9 (4A)"],
+  ["人生","rénshēng","cuộc đời","n.",9,"Bài 9 (4A)"],
+  ["精彩","jīngcǎi","đặc sắc, tuyệt vời","adj.",9,"Bài 9 (4A)"],
+  ["感情","gǎnqíng","tình cảm","n.",9,"Bài 9 (4A)"],
+  ["深","shēn","sâu, sâu đậm","adj.",9,"Bài 9 (4A)"],
+  ["经营","jīngyíng","kinh doanh; vun đắp, xây dựng","v.",9,"Bài 9 (4A)"],
+  ["对方","duìfāng","đối phương, người kia","n.",9,"Bài 9 (4A)"],
+  ["感受","gǎnshòu","cảm nhận; cảm nhận được","n./v.",9,"Bài 9 (4A)"],
+  ["尤其","yóuqí","đặc biệt là","adv.",9,"Bài 9 (4A)"],
+  ["日子","rìzi","ngày tháng; cuộc sống","n.",9,"Bài 9 (4A)"],
+  ["从来","cónglái","từ trước tới nay, xưa nay","adv.",9,"Bài 9 (4A)"]
 ].map(([h, p, m, t, bai, nguon]) => ({h, p, m, t, bai, nguon}));
 
 const HSK4_LESSONS = {
@@ -669,6 +709,7 @@ const HSK4_LESSONS = {
   6: {book: "4A", zh: "我陪你去看病", vi: "Anh đi khám bệnh cùng em"},
   7: {book: "4A", zh: "在工作中学习", vi: "Học hỏi ngay trong công việc"},
   8: {book: "4A", zh: "该放松时就放松", vi: "Lúc cần thư giãn thì cứ thư giãn"},
+  9: {book: "4A", zh: "遇见你，刚刚好", vi: "Gặp được em, thật vừa vặn"},
   11: {book: "4B", zh: "活到老学到老", vi: "Học đến già"},
   12: {book: "4B", zh: "幸福的家庭", vi: "Gia đình hạnh phúc"},
   13: {book: "4B", zh: "美好的日子", vi: "Những ngày tươi đẹp"},
