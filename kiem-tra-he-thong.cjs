@@ -39,3 +39,18 @@ assert.equal(sentence.gradeSentenceAnswer(example.py,example,'han-py'),2);
 console.log('PASS: Việt → Trung yêu cầu chữ Hán, hỗ trợ biến thể thời gian và danh sách đáp án, không đảo từ tùy ý');
 assert.equal(sentence.gradeSentenceAnswer('我们今天去学校', {zh:'今天我们去学校。'},'vi-zh'),2);
 assert.equal(sentence.gradeSentenceAnswer('我今天们去学校', {zh:'今天我们去学校。'},'vi-zh'),0);
+assert.equal(sentence.gradeSentenceAnswer('我今天朋友来', {zh:'今天我朋友来。'},'vi-zh'),0);
+const plain = value => JSON.parse(JSON.stringify(value));
+assert.deepEqual(plain(sentence.extractFromPassage('你好。再见。','Nǐ hǎo. Zàijiàn.','Xin chào. Tạm biệt.')), [
+  {zh:'你好。',py:'Nǐ hǎo.',vi:'Xin chào.'}, {zh:'再见。',py:'Zàijiàn.',vi:'Tạm biệt.'}
+]);
+assert.deepEqual(plain(sentence.extractFromPassage('你好。再见。','Nǐ hǎo.','Xin chào. Tạm biệt.')), []);
+assert.deepEqual(plain(sentence.extractFromPassage('你好。再见。','Nǐ hǎo. Zàijiàn.','Hai lời chào.')), [
+  {zh:'你好。',py:'Nǐ hǎo.',vi:''}, {zh:'再见。',py:'Zàijiàn.',vi:''}
+]);
+assert.deepEqual(plain(sentence.extractFromPassage('你好。','', 'Xin chào.')),[]);
+assert.deepEqual(plain(sentence.extractFromPassage('','', '', [
+  {zh:'我今天去学校。',py:'Wǒ jīntiān qù xuéxiào.',vi:'Hôm nay tôi đến trường.',zhAlternatives:['今天我去学校。']}, {zh:'缺少'}
+])), [{zh:'我今天去学校。',py:'Wǒ jīntiān qù xuéxiào.',vi:'Hôm nay tôi đến trường.',zhAlternatives:['今天我去学校。']}]);
+assert.deepEqual(plain(sentence.splitLatinSentences('3.5 yuán. Hǎo!')),['3.5 yuán.','Hǎo!']);
+console.log('PASS: câu Hán/Pinyin/Việt được căn chỉnh, không lặp câu cuối, hỗ trợ dữ liệu từng câu');

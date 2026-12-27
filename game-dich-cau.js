@@ -107,7 +107,7 @@ function acceptedHanziAnswers(item) {
     // Chỉ áp dụng đối với mệnh đề đơn, tránh tự đảo trong câu hỏi, câu ghép.
     if (/[，,；;：:？！?!]/.test(source) || /(?:因为|所以|如果|虽然|但是|要是|否则|难道|吗|呢|吧|的)/.test(text)) continue;
     const match = text.match(before) || text.match(after);
-    if (match) accepted.add(match[2] + match[1] + match[3]);
+    if (match && /^(?:不|没|要|想|会|能|可以|应该|必须|打算|准备|在|去|来|到|回|看|读|写|学|上|下|吃|喝|买|做|工作|休息|学习|起床|睡觉|坐|乘|见|参加|说|听|跑|走|等|找|有|很|已经|正在|还|也|都|就|才|刚)/.test(match[3])) accepted.add(match[2] + match[1] + match[3]);
   }
   return accepted;
 }
@@ -144,45 +144,42 @@ function splitChineseSentences(text) {
 
 // Tách câu Pinyin / Tiếng Việt theo dấu . ? ! (không cắt dấu chấm viết tắt hoặc số thập phân)
 function splitLatinSentences(text) {
+  // Cùng chấp nhận dấu câu Latin và dấu câu Trung; không tách số thập phân.
   const src = String(text || "").trim();
   if (!src) return [];
-  const matches = src.match(/[^.?!]+[.?!]+(?:["”’')\]])?|[^.?!]+$/g) || [];
-  return matches.map(s => s.trim()).filter(Boolean);
+  const protectedText = src.replace(/(\d)\.(?=\d)/g, "$1\uE000");
+  const matches = protectedText.match(/[^.?!。？！]+[.?!。？！]+(?:["”’')\]])?|[^.?!。？！]+$/g) || [];
+  return matches.map(s => s.replace(/\uE000/g, ".").trim()).filter(Boolean);
 }
 
-function extractFromPassage(zhText, pyText, viText) {
-  const zhList = splitChineseSentences(zhText);
+function normalizeSentenceRow(row) {
+  if (!row || typeof row.zh !== "string" || typeof row.py !== "string") return null;
+  const zh = row.zh.trim(), py = row.py.trim();
+  if (!zh || !py) return null;
+  return {
+    zh, py, vi: typeof row.vi === "string" ? row.vi.trim() : "",
+    ...(Array.isArray(row.zhAlternatives) ? {zhAlternatives: row.zhAlternatives.filter(x => typeof x === "string" && x.trim())} : {})
+  };
+}
+
+function extractFromPassage(zhText, pyText, viText, explicitSentences) {
+  // Dữ liệu đã căn chỉnh theo từng câu được ưu tiên tuyệt đối.
+  if (Array.isArray(explicitSentences)) return explicitSentences.map(normalizeSentenceRow).filter(Boolean);
+  const zh = String(zhText || "").trim(), py = String(pyText || "").trim();
+  if (!zh || !py) return [];
+  const zhList = splitChineseSentences(zh);
+  const pyList = splitLatinSentences(py);
+  const viList = splitLatinSentences(viText);
   if (!zhList.length) return [];
-  const pyList = splitLatinSentences(pyText);
-  const viList = viText ? splitLatinSentences(viText) : [];
 
-  const pyAligned = pyList.length === zhList.length;
-  const viAligned = !viText || viList.length === zhList.length;
+  // Không ghép tỉ lệ, không lấy lại câu cuối, cũng không dùng cả đoạn
+  // để chấm khi chưa xác nhận Pinyin đủ. Giữ nguyên dữ liệu bài học gốc.
+  if (pyList.length !== zhList.length) return [];
 
-  if (pyAligned && viAligned) {
-    return zhList.map((zh, i) => ({
-      zh,
-      py: pyList[i] || "",
-      vi: viText ? (viList[i] || "") : ""
-    }));
-  }
-
-  // Nếu số dấu câu không khớp 1-1 giữa Hán/Pinyin/Việt, giữ nguyên đoạn đã tách theo câu ngắn nhất hoặc ghép nguyên câu
-  if (zhList.length === 1) {
-    return [{ zh: zhList[0], py: String(pyText || "").trim(), vi: String(viText || "").trim() }];
-  }
-
-  // Cố gắng ghép tỉ lệ tương ứng để không bịa câu mới
-  return zhList.map((zh, i) => ({
-    zh,
-    py: pyAligned
-      ? pyList[i]
-      : (pyList[Math.min(i, pyList.length - 1)] || String(pyText || "").trim()),
-    vi: !viText
-      ? ""
-      : viAligned
-        ? viList[i]
-        : (viList[Math.min(i, viList.length - 1)] || String(viText || "").trim())
+  // Bản dịch không cùng số câu có thể là tóm tắt, không dùng để chấm dịch.
+  const viAligned = viList.length === zhList.length;
+  return zhList.map((text, i) => ({
+    zh: text, py: pyList[i], vi: viAligned ? viList[i] : ""
   }));
 }
 
@@ -227,10 +224,10 @@ function collectSentencesForSelection(level, lessonNumber) {
       entry.texts.forEach(text => {
         if (Array.isArray(text.lines) && text.lines.length) {
           text.lines.forEach(line => {
-            sentences.push(...extractFromPassage(line.zh, line.py, ""));
+            sentences.push(...extractFromPassage(line.zh, line.py, line.vi || "", line.sentences));
           });
         } else if (text.zhBlock) {
-          sentences.push(...extractFromPassage(text.zhBlock, text.pyBlock || "", ""));
+          sentences.push(...extractFromPassage(text.zhBlock, text.pyBlock || "", text.viBlock || "", text.sentences));
         }
       });
     });
@@ -245,12 +242,12 @@ function collectSentencesForSelection(level, lessonNumber) {
     lessons.forEach(lesson => {
       if (Array.isArray(lesson.nghe)) {
         lesson.nghe.forEach(item => {
-          if (item && item.text) {
-            sentences.push(...extractFromPassage(item.text, item.pinyin || "", item.nghia || ""));
+          if (item && (item.text || Array.isArray(item.sentences))) {
+            sentences.push(...extractFromPassage(item.text, item.pinyin || "", item.nghia || "", item.sentences));
           }
         });
-      } else if (lesson.nghe && lesson.nghe.doan) {
-        sentences.push(...extractFromPassage(lesson.nghe.doan, lesson.nghe.pinyin || "", lesson.nghe.nghia || ""));
+      } else if (lesson.nghe && (lesson.nghe.doan || Array.isArray(lesson.nghe.sentences))) {
+        sentences.push(...extractFromPassage(lesson.nghe.doan, lesson.nghe.pinyin || "", lesson.nghe.nghia || "", lesson.nghe.sentences));
       }
     });
     return sentences;
@@ -262,8 +259,8 @@ function collectSentencesForSelection(level, lessonNumber) {
       ? pool.filter(item => Number(item.bai) === Number(lessonNumber))
       : pool;
     lessons.forEach(lesson => {
-      if (lesson.nghe && lesson.nghe.doan) {
-        sentences.push(...extractFromPassage(lesson.nghe.doan, lesson.nghe.pinyin || "", lesson.nghe.nghia || ""));
+      if (lesson.nghe && (lesson.nghe.doan || Array.isArray(lesson.nghe.sentences))) {
+        sentences.push(...extractFromPassage(lesson.nghe.doan, lesson.nghe.pinyin || "", lesson.nghe.nghia || "", lesson.nghe.sentences));
       }
     });
     return sentences;
@@ -279,6 +276,7 @@ function startSentenceGame(config) {
 
   sentenceGame = {
     ...config,
+    allSentences: sentences,
     sentences,
     hasVietnamese,
     mode: "han-py", // "han-py" | "vi-zh"
@@ -339,7 +337,7 @@ function renderSentenceQuestion() {
   const btnViZh = sentBtn("Việt → Trung", game.mode === "vi-zh" ? "primary" : "");
   btnViZh.disabled = !game.hasVietnamese;
   if (!game.hasVietnamese) {
-    btnViZh.title = "HSK 1–2 lấy từ Bài đọc chưa có nghĩa tiếng Việt";
+    btnViZh.title = "Bài này chưa có câu dịch Việt–Trung căn chỉnh được";
   }
   btnViZh.onclick = () => {
     if (!game.hasVietnamese || game.mode === "vi-zh") return;
@@ -349,7 +347,7 @@ function renderSentenceQuestion() {
   modeBar.append(btnHanPy, btnViZh);
   if (!game.hasVietnamese) {
     modeBar.appendChild(
-      sentEl("span", "sentence-mode-note", "HSK 1–2 lấy từ Bài đọc (chưa có nghĩa tiếng Việt) nên chỉ mở chế độ Hán → Pinyin.")
+      sentEl("span", "sentence-mode-note", "Bài này chưa có câu dịch Việt–Trung căn chỉnh được; có thể luyện Hán → Pinyin.")
     );
   }
 
@@ -413,6 +411,7 @@ function renderSentenceQuestion() {
 
 function restartCurrentSentenceMode() {
   const game = sentenceGame;
+  game.sentences = game.mode === "vi-zh" ? game.allSentences.filter(item => item.vi) : game.allSentences;
   game.index = 0;
   game.correctCount = 0;
   game.toneWarnCount = 0;
