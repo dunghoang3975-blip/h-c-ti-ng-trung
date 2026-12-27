@@ -575,6 +575,10 @@ function navigate(page) {
   state.activePage = page;
 
   if (page !== "game") {
+    if (state.ent.view === "skills") {
+      window.HSKSkills?.stop();
+      state.ent.view = "setup";
+    }
     pauseEntMatch();
     window.setMeaningGameActive?.(false);
     window.setSortGameActive?.(false);
@@ -2091,6 +2095,7 @@ function closeVocabModal() {
 
 // ---------- 3. Giải trí: Chọn chế độ và bài ----------
 function showEntView(view) {
+  if (view !== "skills" && state.ent.view === "skills") window.HSKSkills?.stop();
   if (view !== "match") pauseEntMatch();
   window.setMeaningGameActive?.(view === "meaning" && state.activePage === "game");
   window.setSortGameActive?.(view === "sort" && state.activePage === "game");
@@ -2104,6 +2109,7 @@ function showEntView(view) {
   $("ent-sort-view").hidden = view !== "sort";
   $("ent-grammar-view").hidden = view !== "grammar";
   $("ent-sentence-view").hidden = view !== "sentence";
+  $("ent-skills-view").hidden = view !== "skills";
 
   if (view === "setup") {
     $("ent-setup-mode-label").textContent = {
@@ -2113,7 +2119,10 @@ function showEntView(view) {
       survival: "Sinh tồn 3 mạng",
       pinyin: "Gõ Pinyin",
       sort: "Xếp từ vào nhóm",
-      sentence: "Dịch từng câu"
+      sentence: "Dịch từng câu",
+      writing: "Luyện viết chữ Hán",
+      listening: "Luyện nghe",
+      speaking: "Luyện nói"
     }[state.ent.mode] || "Giải trí";
     renderEntTopics();
   } else if (view === "flash") {
@@ -2619,6 +2628,10 @@ function markStudyActivity() {
 }
 // ---------- Auth & Boot ----------
 async function handleSignedIn(user) {
+  if (state.user && state.user.uid !== user.uid) {
+    window.HSKSkills?.stop();
+    if (state.ent.view === "skills") state.ent.view = "setup";
+  }
   state.user = user;
   window.HSKStudy?.useAccount(user.uid);
   studyLastActive = 0; studyLastTick = Date.now();
@@ -2642,6 +2655,7 @@ function handleSignedOut() {
   tickStudyTime();
   studyLastTick = 0; studyLastActive = 0;
   window.HSKDashboard?.reset();
+  window.HSKSkills?.stop();
   stopProgressSync();
   window.HSKStudy?.useAccount(null);
   pauseEntMatch();
@@ -2717,8 +2731,9 @@ function bindEvents() {
   }
   document.addEventListener("visibilitychange",()=>{
     studyLastTick = Date.now(); studyLastActive = 0;
+    if (document.visibilityState !== "visible") window.HSKSkills?.suspend();
   });
-  window.addEventListener("pagehide",()=>tickStudyTime());
+  window.addEventListener("pagehide",()=>{tickStudyTime();window.HSKSkills?.suspend();});
   window.setInterval(()=>tickStudyTime(),15000);
   $("google-login-btn").onclick = async () => {
     if (authInitError) {
@@ -2926,6 +2941,17 @@ function bindEvents() {
     });
     showEntView("setup");
   };
+  for (const mode of ["writing","listening","speaking"]) {
+    $("ent-choose-"+mode).onclick = () => {
+      state.ent.mode = mode;
+      state.ent.level = 1;
+      state.ent.topicId = "all";
+      document.querySelectorAll(".ent-level-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.level === "1");
+      });
+      showEntView("setup");
+    };
+  }
   $("ent-setup-back").onclick = () => showEntView("mode");
   $("ent-flash-back").onclick = () => showEntView("setup");
   document.querySelectorAll(".ent-level-btn").forEach(btn => {
@@ -2939,7 +2965,22 @@ function bindEvents() {
     };
   });
   $("ent-start-btn").onclick = () => {
-    if (state.ent.mode === "flash") {
+    if (["writing","listening","speaking"].includes(state.ent.mode)) {
+      showEntView("skills");
+      if (!window.HSKSkills) {
+        $("ent-skills-view").textContent = "Không tải được game kỹ năng. Hãy tải lại trang.";
+        return;
+      }
+      const level=state.ent.level, topicId=state.ent.topicId;
+      const lessonNumber=topicId==="all" ? null : level===4 ? Number(topicId)
+        : getTopicsForLevel(level).findIndex(item=>item.id===topicId)+1;
+      const sentences=state.ent.mode==="speaking" ? (window.HSKCollectPracticeSentences?.(level,lessonNumber)||[]) : [];
+      window.HSKSkills.start({
+        mode:state.ent.mode, words:getSelectedEntWords(), allWords:WORDS_BY_LEVEL[level], sentences,
+        summary:$("ent-selected-summary").textContent, host:$("ent-skills-view"),
+        onBack:()=>showEntView("setup"), store:window.HSKStudy
+      });
+    } else if (state.ent.mode === "flash") {
       prepareEntFlashWords();
       showEntView("flash");
     } else if (state.ent.mode === "match") {

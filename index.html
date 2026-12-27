@@ -6,6 +6,7 @@
   <title>Học tiếng Trung · HSK 1, 2, 3 &amp; 4</title>
   <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="learning-dashboard.css?v=2">
+  <link rel="stylesheet" href="game-ky-nang.css?v=1">
 </head>
 <body>
   <!-- Màn hình đăng nhập bắt buộc -->
@@ -246,6 +247,24 @@
                 <span class="ent-mode-desc">Tách từng câu từ đoạn văn bài học, luyện Hán → Pinyin và Việt → Trung.</span>
                 <span class="ent-mode-cta">Chọn chế độ →</span>
               </button>
+              <button id="ent-choose-writing" class="ent-mode-card" type="button">
+                <span class="ent-seal">写</span>
+                <span class="ent-mode-title">Luyện viết chữ Hán</span>
+                <span class="ent-mode-desc">Xem thứ tự nét và tập viết từng chữ bằng chuột hoặc màn hình cảm ứng.</span>
+                <span class="ent-mode-cta">Chọn bài →</span>
+              </button>
+              <button id="ent-choose-listening" class="ent-mode-card" type="button">
+                <span class="ent-seal">听</span>
+                <span class="ent-mode-title">Luyện nghe</span>
+                <span class="ent-mode-desc">Nghe từ vựng rồi nhập chữ Hán hoặc chọn nghĩa, điều chỉnh tốc độ đọc.</span>
+                <span class="ent-mode-cta">Chọn bài →</span>
+              </button>
+              <button id="ent-choose-speaking" class="ent-mode-card" type="button">
+                <span class="ent-seal">说</span>
+                <span class="ent-mode-title">Luyện nói</span>
+                <span class="ent-mode-desc">Nghe mẫu, nhận dạng lời nói và thu âm để tự đối chiếu.</span>
+                <span class="ent-mode-cta">Chọn bài →</span>
+              </button>
             </div>
           </div>
 
@@ -346,6 +365,7 @@
           <div id="ent-sort-view" hidden></div>
           <div id="ent-grammar-view" hidden></div>
           <div id="ent-sentence-view" hidden></div>
+          <div id="ent-skills-view" hidden></div>
 
         </div>
       </section>
@@ -406,13 +426,14 @@
   <script src="hsk4a-phan12.js"></script>
   <script src="hsk4b-phan12.js"></script>
   <script src="chuyen-de.js"></script>
-  <script src="learning-progress.js?v=2"></script>
-  <script src="learning-dashboard.js?v=2"></script>
+  <script src="learning-progress.js?v=3"></script>
+  <script src="learning-dashboard.js?v=3"></script>
+  <script src="game-ky-nang.js?v=1"></script>
   <script type="module" src="game-nghia.js?v=2"></script>
   <script type="module" src="game-pinyin.js?v=2"></script>
   <script type="module" src="game-xep.js?v=2"></script>
   <script type="module" src="game-nguphap.js?v=2"></script>
-  <script type="module" src="game-dich-cau.js?v=2"></script>
+  <script type="module" src="game-dich-cau.js?v=3"></script>
   <script>
     (function () {
       if (window.location.protocol === "file:") {
@@ -453,6 +474,6 @@
   <script src="hsk4-luyentap-bo-sung-bai18.js"></script>
   <script src="hsk4-luyentap-bo-sung-bai19.js"></script>
   <script src="hsk4-luyentap-bo-sung-bai20.js"></script>
-  <script type="module" src="app.js?v=16"></script>
+  <script type="module" src="app.js?v=17"></script>
 </body>
 </html>

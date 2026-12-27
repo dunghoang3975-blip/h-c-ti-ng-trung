@@ -145,6 +145,24 @@
         return mutate(d => { const at = now(); if (value) seed(d,id,at+DAY); else flag(d,id,at); });
       },
       record, rateWord,
+      // Đếm kỹ năng riêng, không đánh đồng tự đối chiếu/ASR với đáp án đúng-sai.
+      recordSkill(kind, result = {}) {
+        if (!["writing","speaking"].includes(kind)) return false;
+        return mutate(d => {
+          const stats = daily(d);
+          const add = (key, n = 1) => { stats[key] = (Number(stats[key]) || 0) + n; };
+          if (kind === "writing") {
+            add("writingChars");
+            if (result.checked === true) {
+              add("writingChecked");
+              add("writingMistakes", Math.max(0, Math.floor(Number(result.mistakes) || 0)));
+            }
+          } else {
+            add("speakingAttempts");
+            if (result.matched === true) add("speakingMatches");
+          }
+        });
+      },
       recordTime(ms) {
         if (!Number.isFinite(ms) || ms <= 0) return false;
         return mutate(d => { daily(d).timeMs += Math.min(ms, 60000); });

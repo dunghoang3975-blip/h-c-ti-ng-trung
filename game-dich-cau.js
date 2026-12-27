@@ -595,4 +595,5 @@ function speakSentence(text) {
 }
 
 window.startSentenceGame = startSentenceGame;
+window.HSKCollectPracticeSentences = collectSentencesForSelection;
 window.HSKGradeSentence = gradeSentenceAnswer;

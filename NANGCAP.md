@@ -60,3 +60,23 @@ node kiem-tra-dashboard.cjs
 ```
 
 Các kiểm thử trên dùng dữ liệu/DOM mô phỏng, không truy cập tài khoản Google thật hoặc ghi vào Firestore. Kiểm thử hồi quy ID so với baseline xác nhận giữ nguyên 2.588 mục từ và nội dung HSK; 60/60 phần HSK4 vẫn đủ câu, chấm đáp án và hỗ trợ điều khiển âm thanh. Chưa thực hiện được smoke test trình duyệt thật trong môi trường này vì Chromium thiếu binary chạy được.
+
+## Giai đoạn 3 — luyện viết, nghe, nói (hoàn thành)
+
+Trong **Giải trí**, chọn một trong ba chế độ mới và cấp/bài HSK như các trò hiện có. Mỗi lượt tối đa 10 mục phù hợp; có thể bỏ qua, chọn bài khác, luyện lượt mới. Không thêm/chỉnh nội dung sách HSK, ID từ, dữ liệu đã thuộc hay Firebase.
+
+- **Luyện viết:** xem thứ tự nét, luyện từng chữ trong từ, kiểm tra nét và gợi ý sau các lần viết sai bằng Hanzi Writer 3.7.3. Thư viện chỉ tải từ jsDelivr khi mở luyện viết, dữ liệu ký tự tải theo nhu cầu. Nếu CDN/dữ liệu không tải được thì có ô tập viết bằng chuột/cảm ứng, hoàn tác, xóa và tự đối chiếu; không tự nhận là đã chấm nét trong chế độ dự phòng.
+- **Luyện nghe:** chọn giọng tiếng Trung mà trình duyệt cung cấp, tốc độ 0,75×/1×/1,15×, phát/tạm dừng/tiếp tục/dừng. Cảnh báo nếu chưa có giọng phù hợp. Nghe rồi nhập chữ Hán (có nghĩa gợi ý để hạn chế đồng âm) hoặc nghe chọn nghĩa (loại trừ phương án trùng nghĩa hoặc có Pinyin không thanh tương đương). Chấm bằng chữ Hán chuẩn hóa khoảng trắng/dấu câu, không nhận Pinyin thay chữ Hán. Lượt trả lời sai vào sổ lỗi và lịch ôn từ theo quy trình hiện có.
+- **Luyện nói:** luyện từ vựng hoặc câu mẫu giáo trình nếu có cặp Hán–Pinyin đã căn chỉnh. Nghe mẫu và dùng SpeechRecognition của trình duyệt để đối chiếu chữ được nhận dạng. Đây không phải công cụ chấm thanh điệu hay đánh giá phát âm; khác chữ có thể do nhận dạng nhầm. Có nút thu âm nghe lại riêng bằng MediaRecorder nếu được hỗ trợ. Chỉ yêu cầu micrô khi bấm, giới hạn một lượt tối đa 30 giây; hủy/dừng khi đổi bài, rời trang/ẩn tab hoặc đăng xuất. Bản thu chỉ tồn tại tạm trong bộ nhớ trình duyệt, không ghi vào Firebase/localStorage. Nhận dạng của trình duyệt có thể gửi âm thanh tới dịch vụ của nhà cung cấp, đã thông báo trước khi bật.
+- **Tổng hợp:** đếm riêng lượt viết, chữ được kiểm tra nét và lượt nhận dạng nói/khớp chữ mẫu, không cộng kết quả tự đánh giá hay ASR vào tỷ lệ trả lời đúng. Lưu các bộ đếm theo UID trên trình duyệt, giữ nguyên cấu trúc/khóa cũ. Giao diện mới co giãn trên màn hình nhỏ và không tải Hanzi Writer khi dùng các chức năng khác. Không thay đổi hệ thống âm thanh của bài HSK hiện có.
+
+Kiểm thử bổ sung:
+```sh
+node kiem-tra-ky-nang.cjs
+```
+Mô phỏng DOM, Hanzi Writer, SpeechSynthesis, SpeechRecognition và MediaRecorder; kiểm tra chấm nghe, sổ lỗi, lựa chọn không trùng, nhiều chữ, fallback, nói từ/câu mẫu, hủy yêu cầu quyền đang chờ, dừng/giải phóng mic, tách UID và không thay đổi known. Chưa kiểm chứng thư viện CDN, micrô, giọng đọc hay bố cục trên trình duyệt thật trong môi trường hiện tại (không có Chromium executable). Trình duyệt/thiết bị không hỗ trợ nhận dạng hoặc giọng đọc sẽ có thông báo và phương án luyện phù hợp.
+
+Tài liệu API:
+- https://hanziwriter.org/docs.html
+- https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition
+- https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices

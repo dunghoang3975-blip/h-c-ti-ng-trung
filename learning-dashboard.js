@@ -34,6 +34,7 @@
     const typed = String(value ?? "").trim();
     if (!typed) return false;
     switch (item.answerType) {
+      case "listening-hanzi": return typeof root.HSKSkills?.gradeHanzi === "function" ? root.HSKSkills.gradeHanzi(typed,item.expected) : null;
       case "pinyin": return typeof root.HSKGradePinyin === "function" ? root.HSKGradePinyin(typed,item.expected) === 2 : null;
       case "sentence-pinyin": return typeof root.HSKGradeSentence === "function" ? root.HSKGradeSentence(typed,{zh:item.prompt,py:item.expected},"han-py") === 2 : null;
       case "sentence-hanzi": return typeof root.HSKGradeSentence === "function" ? root.HSKGradeSentence(typed,{zh:item.expected,py:item.pinyin,zhAlternatives:item.accepted},"vi-zh") === 2 : null;
@@ -113,7 +114,9 @@
       metric("Đến hạn ôn",fmt(due),"Theo lịch ôn cá nhân"),
       metric("Tỷ lệ đúng (7 ngày)",attempts?Math.round(correct/attempts*100)+"%":"—",fmt(correct)+"/"+fmt(attempts)+" lượt trả lời"),
       metric("Thời gian học (7 ngày)",duration(sum("timeMs")),"Ước tính thời gian hoạt động"),
-      metric("Câu cần ôn lại",fmt(open),"Sổ lỗi chưa hoàn thành"));
+      metric("Câu cần ôn lại",fmt(open),"Sổ lỗi chưa hoàn thành"),
+      metric("Chữ đã luyện (7 ngày)",fmt(sum("writingChars")),fmt(sum("writingChecked"))+" chữ được kiểm tra nét"),
+      metric("Lượt nhận dạng nói (7 ngày)",fmt(sum("speakingAttempts")),fmt(sum("speakingMatches"))+" lượt khớp chữ mẫu"));
     const actions = el("div","study-actions");
     actions.append(btn("Ôn từ ngay",()=>setTab("review"),"main"),btn("Luyện lại câu sai",()=>setTab("mistakes")));
     const grid=el("div","study-overview-grid");
@@ -128,17 +131,18 @@
       row.append(heading,bar); progress.append(row);
     }
     const activity=el("section","study-card");
-    activity.append(el("h3","","Hoạt động 7 ngày"),el("p","study-muted","Lượt trả lời bài luyện và lượt ôn từ"));
+    activity.append(el("h3","","Hoạt động 7 ngày"),el("p","study-muted","Lượt trả lời, ôn từ, luyện viết và nhận dạng nói"));
     const chart=el("div","study-chart");
-    const high=Math.max(1,...days.map(d=>(d.attempts||0)+(d.reviews||0)));
+    const totalFor=d=>(d.attempts||0)+(d.reviews||0)+(d.writingChars||0)+(d.speakingAttempts||0);
+    const high=Math.max(1,...days.map(totalFor));
     for (const day of days) {
       const column=el("div","study-chart-column");
-      const total=(day.attempts||0)+(day.reviews||0);
+      const total=totalFor(day);
       const bars=el("div","study-chart-bars");
       const bar=el("div","study-chart-bar");
       bar.style.height=(total/high*100)+"%";
       bars.append(bar);
-      column.title=day.date+": "+fmt(day.attempts)+" lượt trả lời, "+fmt(day.reviews)+" lượt ôn";
+      column.title=day.date+": "+fmt(day.attempts)+" lượt trả lời, "+fmt(day.reviews)+" lượt ôn, "+fmt(day.writingChars)+" chữ viết, "+fmt(day.speakingAttempts)+" lượt nhận dạng";
       column.append(el("span","study-chart-count",fmt(total)),bars,el("span","study-muted",day.label));
       chart.append(column);
     }
@@ -234,12 +238,14 @@
     const session=ui.retry, m=data.mistakes[session.ids[session.index]];
     if (!m) { ui.retry=null;draw();return; }
     const card=el("section","study-card study-retry-card");
+    let audioRequested=false;
+    const needsAudio=Boolean(m.context && m.kind.startsWith("Nghe"));
     const exit=btn("← Về sổ lỗi",()=>{ui.stopAudio?.();ui.retry=null;draw();});
     card.append(exit,el("p","study-muted","Câu "+(session.index+1)+"/"+session.ids.length+" · "+m.kind+(m.level?" · HSK "+m.level:"")));
     if (m.context) {
-      if (m.kind==="Nghe hiểu") {
+      if (m.kind.startsWith("Nghe")) {
         const audio=el("div","study-actions");
-        audio.append(btn("Nghe đoạn văn",()=>ui.speak?.(m.context)),btn("Tạm dừng / Tiếp tục",()=>ui.pauseAudio?.()),btn("Dừng âm thanh",()=>ui.stopAudio?.()));
+        audio.append(btn(m.kind==="Nghe hiểu"?"Nghe đoạn văn":"Nghe từ",()=>{ui.speak?.(m.context);audioRequested=true;}),btn("Tạm dừng / Tiếp tục",()=>ui.pauseAudio?.()),btn("Dừng âm thanh",()=>ui.stopAudio?.()));
         card.append(audio);
       } else card.append(el("p","study-context",m.context));
     }
@@ -256,6 +262,7 @@
       if (submitted) return;
       const typed=String(value??"").trim();
       if (!typed) {result.textContent="Nhập câu trả lời trước khi chấm.";result.hidden=false;return;}
+      if (needsAudio&&!audioRequested) {result.textContent="Bấm nghe trước khi trả lời.";result.hidden=false;return;}
       const correct=gradeRetry(typed,m);
       if (correct===null) {result.textContent="Chưa tải được bộ chấm. Hãy tải lại trang.";result.hidden=false;return;}
       submitted=true;
