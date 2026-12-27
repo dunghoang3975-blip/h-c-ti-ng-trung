@@ -953,6 +953,7 @@ function renderLessonGrammar(level, lessonNumber) {
 }
 
 function renderLessonReading(level, lessonNumber) {
+  stopHsk4PracticeAudio();
   const content = $("lesson-reading-content");
   content.replaceChildren();
   $("reading-pinyin-toggle").checked = state.readingPinyinVisible;
@@ -1001,6 +1002,19 @@ function renderLessonReading(level, lessonNumber) {
     texts = readingData?.texts;
   }
 
+  const expanded = level === 4 ? getHsk4ExpandedPractice(lessonNumber, activePart) : null;
+  if (expanded) {
+    texts = [...(texts || []), ...expanded.dochieu.passages.map((p, index) => ({
+      id: `quiz-${index + 1}`,
+      title: `Đọc hiểu ${index + 1} · ${p.title}`,
+      type: "narrative",
+      zhBlock: p.doan,
+      pyBlock: p.pinyin || "",
+      lines: [{ zh: p.doan, py: p.pinyin || "" }],
+      inlineQuiz: p.cauhoi
+    }))];
+  }
+
   if (!Array.isArray(texts) || texts.length === 0) {
     const empty = document.createElement("div");
     empty.className = "lesson-coming";
@@ -1031,6 +1045,10 @@ function renderLessonReading(level, lessonNumber) {
       (text.lines || []).forEach(line => speak(line.zh, true));
     };
     header.append(title, listen);
+    if (level === 4 && (expanded || text.inlineQuiz)) {
+      listen.remove();
+      header.appendChild(createHsk4AudioControls(text.zhBlock, "Nghe cả bài"));
+    }
 
     const chineseBlock = document.createElement("section");
     chineseBlock.className = "reading-block reading-chinese-block";
@@ -1384,6 +1402,109 @@ function getHsk4PracticeLessons() {
   ].sort((a, b) => Number(a.bai) - Number(b.bai));
 }
 
+// Chỉ mở rộng các phần có dữ liệu bổ sung; giữ nguyên các bài và câu cũ.
+function getHsk4ExpandedPractice(lessonNumber, part) {
+  const supplement = window.HSK4_PRACTICE_SUPPLEMENTS?.[lessonNumber]?.[part];
+  if (!supplement) return null;
+  const original = part < 3
+    ? getHsk4ExtraData(lessonNumber)?.luyentap?.[`phan${part}`]
+    : getHsk4PracticeLessons().find(item => Number(item.bai) === lessonNumber);
+  const collect = (skill, title) => {
+    const data = original?.[skill];
+    const previous = data?.passages || (data?.cauhoi?.length ? [{ ...data, title }] : []);
+    return { passages: [...previous, ...supplement[skill]] };
+  };
+  return {
+    sach: lessonNumber <= 10 ? "HSK4A" : "HSK4B",
+    bai: lessonNumber,
+    tieude: `${HSK4_LESSONS[lessonNumber]?.vi || original?.tieude || "Luyện tập"} · Phần ${part}`,
+    nghe: collect("nghe", "Bài nghe có sẵn"),
+    nguphap: [...(original?.nguphap || []).map((q, index) => ({ ...q, ...supplement.grammarFixes?.[index] })), ...supplement.nguphap],
+    dochieu: collect("dochieu", "Bài đọc có sẵn")
+  };
+}
+
+// Điều khiển âm thanh chỉ dành cho các bài HSK4 được bổ sung.
+let hsk4PracticeAudio = null;
+function stopHsk4PracticeAudio() {
+  if (!hsk4PracticeAudio) return;
+  const active = hsk4PracticeAudio;
+  hsk4PracticeAudio = null;
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    if (speechSynthesis.paused) speechSynthesis.resume();
+  }
+  active.reset();
+}
+
+function createHsk4AudioControls(text, playLabel) {
+  const controls = document.createElement("div");
+  controls.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;align-items:center";
+  const make = label => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "reading-listen-btn";
+    button.textContent = label;
+    controls.appendChild(button);
+    return button;
+  };
+  const play = make(playLabel);
+  const pause = make("Tạm dừng");
+  const stop = make("Dừng");
+  const status = document.createElement("span");
+  status.className = "sub";
+  status.setAttribute("role", "status");
+  controls.appendChild(status);
+  function reset(message = "") {
+    pause.disabled = stop.disabled = true;
+    pause.textContent = "Tạm dừng";
+    status.textContent = message;
+  }
+  reset();
+  play.onclick = () => {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      reset("Thiết bị chưa hỗ trợ giọng đọc.");
+      return;
+    }
+    stopHsk4PracticeAudio();
+    speechSynthesis.cancel();
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "zh-CN";
+    const voice = speechSynthesis.getVoices().find(v => /^zh[-_]CN/i.test(v.lang));
+    if (voice) utterance.voice = voice;
+    const active = { reset, utterance };
+    hsk4PracticeAudio = active;
+    pause.disabled = stop.disabled = false;
+    status.textContent = "Đang phát";
+    const finish = message => {
+      if (hsk4PracticeAudio !== active) return;
+      hsk4PracticeAudio = null;
+      reset(message);
+    };
+    utterance.onend = () => finish();
+    utterance.onerror = () => finish("Không phát được. Kiểm tra giọng đọc tiếng Trung.");
+    try { speechSynthesis.speak(utterance); }
+    catch (_) { finish("Không phát được âm thanh."); }
+  };
+  pause.onclick = () => {
+    if (hsk4PracticeAudio?.reset !== reset) return;
+    if (speechSynthesis.paused) {
+      speechSynthesis.resume();
+      pause.textContent = "Tạm dừng";
+      status.textContent = "Đang phát";
+    } else {
+      speechSynthesis.pause();
+      pause.textContent = "Tiếp tục";
+      status.textContent = "Đã tạm dừng";
+    }
+  };
+  stop.onclick = () => {
+    if (hsk4PracticeAudio?.reset === reset) stopHsk4PracticeAudio();
+  };
+  return controls;
+}
+
 // Mỗi đoạn có một nhóm câu hỏi riêng. Lời thoại chỉ hiện khi người học mở.
 function renderPassageQuizzes(passages, listening, quizKey, panel, lessonNumber) {
   passages.forEach((passage, index) => {
@@ -1394,12 +1515,7 @@ function renderPassageQuizzes(passages, listening, quizKey, panel, lessonNumber)
     const title = document.createElement("h3");
     title.className = "reading-card-title";
     title.textContent = `Đoạn ${index + 1}/${passages.length} · ${passage.title}`;
-    const listen = document.createElement("button");
-    listen.type = "button";
-    listen.className = "reading-listen-btn";
-    listen.textContent = "Nghe cả đoạn";
-    listen.onclick = () => speak(passage.doan);
-    header.append(title, listen);
+    header.append(title, createHsk4AudioControls(passage.doan, "Nghe cả đoạn"));
     card.appendChild(header);
 
     const addText = (label, value, hidden, chinese = false) => {
@@ -1415,13 +1531,14 @@ function renderPassageQuizzes(passages, listening, quizKey, panel, lessonNumber)
     };
     addText("Chữ Hán", passage.doan, listening, true);
     addText("Pinyin", passage.pinyin, true);
-    addText("Nghĩa tiếng Việt", passage.nghia, true);
+    if (passage.nghia) addText("Nghĩa tiếng Việt", passage.nghia, true);
     renderPracticeQuiz(passage.cauhoi, `${quizKey}-${index + 1}`, card, lessonNumber);
     panel.appendChild(card);
   });
 }
 
 function renderLessonPractice(level, lessonNumber) {
+  stopHsk4PracticeAudio();
   const content = $("lesson-practice-content");
   content.replaceChildren();
 
@@ -1461,6 +1578,9 @@ function renderLessonPractice(level, lessonNumber) {
         : null;
   }
 
+  const expanded = level === 4 ? getHsk4ExpandedPractice(lessonNumber, activePart) : null;
+  if (expanded) lesson = expanded;
+
   if (!isSplit && !lesson) {
     const empty = document.createElement("div");
     empty.className = "lesson-coming";
@@ -1469,7 +1589,7 @@ function renderLessonPractice(level, lessonNumber) {
     return;
   }
 
-  if (lesson && (!isSplit || activePart === 3)) {
+  if (lesson && !expanded && (!isSplit || activePart === 3)) {
     const listeningValid = Array.isArray(lesson.nghe)
       ? lesson.nghe.length === 15
       : lesson.nghe
@@ -1559,7 +1679,7 @@ function renderLessonPractice(level, lessonNumber) {
       panel.appendChild(empty);
       return;
     }
-    const quizPrefix = isSplit && activePart !== 3 ? `${level}-${lessonNumber}-p${activePart}-nguphap` : `${level}-${lessonNumber}-nguphap`;
+    const quizPrefix = isSplit && (expanded || activePart !== 3) ? `${level}-${lessonNumber}-p${activePart}-nguphap` : `${level}-${lessonNumber}-nguphap`;
     renderPracticeQuiz(lesson.nguphap, quizPrefix, panel, lessonNumber);
   } else {
     if (!lesson || !lesson.dochieu || !Array.isArray(lesson.dochieu.cauhoi) || !lesson.dochieu.cauhoi.length) {
@@ -1574,6 +1694,7 @@ function renderLessonPractice(level, lessonNumber) {
 }
 
 function setLessonTab(tab) {
+  stopHsk4PracticeAudio();
   state.activeLessonTab = tab;
   document.querySelectorAll("#home-topic-detail > .lesson-tabs > .lesson-tab").forEach(button => {
     const selected = button.dataset.lessonTab === tab;

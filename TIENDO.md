@@ -1,0 +1,39 @@
+# Tiến độ bổ sung luyện tập HSK4 (4A và 4B)
+
+Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ pháp, 20 câu đọc hiểu. Tổng 20 bài/60 phần/4.200 câu. Giữ bài đã đủ, bổ sung các phần thiếu. Giữ câu cũ nếu đúng; chỉnh phương án/mô tả khi cần để đáp án duy nhất. Bài đọc và Luyện tập dùng cùng nội dung đọc hiểu. Dữ liệu Firebase và cấu hình Firebase không thuộc phạm vi.
+
+- Mỗi bài mới lưu trong tệp `hsk4-luyentap-bo-sung-baiNN.js` và nạp bằng `index.html`. Tệp chứa các đoạn/câu bổ sung, ghép với bài tập cũ qua `getHsk4ExpandedPractice` trong `app.js`. Riêng Bài 11 Phần 1 đã đầy đủ trong `hsk4b-phan12.js`.
+- Dấu ✅ chỉ phần đạt đủ 30/20/20, đã kiểm tra cấu trúc câu và phản hồi đáp án. Số liệu các phần chưa đạt phản ánh dữ liệu ban đầu (nghe/ngữ pháp/đọc hiểu).
+- Khi hoàn tất một bài, kiểm tra thực thi JS, số câu, đáp án, cách hiển thị và cập nhật bảng này trước khi commit/push riêng bài đó.
+- Đã thêm điều khiển nghe, tạm dừng/tiếp tục và dừng cho các phần bổ sung và Bài 11 Phần 1. Kiểm thử gọi API giọng đọc bằng mô phỏng; âm thanh thực tế phụ thuộc thiết bị.
+- Lưu ý Bài 9, 10, 19, 20 chưa có mục trong HSK4_LESSONS; cần bổ sung thông tin điều hướng tối thiểu khi triển khai để truy cập các bài đó. Không tự thay đổi danh sách từ vựng.
+
+| Quyển | Bài | Phần 1 | Phần 2 | Phần 3 |
+|---|---:|---|---|---|
+| 4A | 1 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
+| 4A | 2 | 10/10/10 | 10/10/10 | 10/10/7 |
+| 4A | 3 | 10/10/10 | 10/10/10 | 10/10/7 |
+| 4A | 4 | 10/10/10 | 10/10/10 | 15/10/7 |
+| 4A | 5 | 10/10/10 | 10/10/10 | 15/10/7 |
+| 4A | 6 | 10/10/10 | 10/10/10 | 15/10/7 |
+| 4A | 7 | 10/10/10 | 10/10/10 | 15/10/7 |
+| 4A | 8 | 10/10/10 | 10/10/10 | 15/10/7 |
+| 4A | 9 | — | — | 15/10/7 |
+| 4A | 10 | — | — | 15/10/7 |
+| 4B | 11 | ✅ 30/20/20 | — | 15/10/7 |
+| 4B | 12 | — | — | 15/10/7 |
+| 4B | 13 | — | — | 15/10/7 |
+| 4B | 14 | — | — | 15/10/7 |
+| 4B | 15 | — | — | 15/10/7 |
+| 4B | 16 | — | — | 15/10/7 |
+| 4B | 17 | — | — | 15/10/7 |
+| 4B | 18 | — | — | 15/10/7 |
+| 4B | 19 | — | — | 15/10/7 |
+| 4B | 20 | — | — | 15/10/7 |
+
+
+## Tổng kết
+- Hoàn thành 4/60 phần (280 câu đạt mục tiêu; gồm Bài 1 và Bài 11 Phần 1).
+- Bài tiếp theo: Bài 2 (cả 3 phần).
+- Bài 1 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh một vài câu ngữ pháp cũ có khả năng nhiều đáp án.
+- Các phần chưa đủ vẫn giữ nguyên dữ liệu cũ.
