@@ -6,7 +6,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 - Dấu ✅ chỉ phần đạt đủ 30/20/20, đã kiểm tra cấu trúc câu và phản hồi đáp án. Số liệu các phần chưa đạt phản ánh dữ liệu ban đầu (nghe/ngữ pháp/đọc hiểu).
 - Khi hoàn tất một bài, kiểm tra thực thi JS, số câu, đáp án, cách hiển thị và cập nhật bảng này trước khi commit/push riêng bài đó.
 - Đã thêm điều khiển nghe, tạm dừng/tiếp tục và dừng cho các phần bổ sung và Bài 11 Phần 1. Kiểm thử gọi API giọng đọc bằng mô phỏng; âm thanh thực tế phụ thuộc thiết bị.
-- Lưu ý Bài 19, 20 chưa có mục trong HSK4_LESSONS; cần bổ sung thông tin điều hướng tối thiểu khi triển khai để truy cập các bài đó. Bài 9 và 10 được người dùng chấp thuận bổ sung từ vựng, bài đọc và luyện tập từ giáo trình New HSK Course 4A. Giữ nguyên UID của các từ đã có (thêm cuối danh sách).
+- Bài 19 đã có mục trong HSK4_LESSONS, thêm 47 từ (40 từ mới + 7 danh từ riêng) theo các trang 100, 103, 104, 106, 107. Bài 20 còn thiếu điều hướng. Bài 9 và 10 được người dùng chấp thuận bổ sung từ vựng, bài đọc và luyện tập từ giáo trình New HSK Course 4A. Giữ nguyên UID của các từ đã có (thêm cuối danh sách).
 
 | Quyển | Bài | Phần 1 | Phần 2 | Phần 3 |
 |---|---:|---|---|---|
@@ -28,12 +28,12 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 | 4B | 16 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 17 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 18 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
-| 4B | 19 | — | — | 15/10/7 |
+| 4B | 19 | ✅ 30/20/20 | ✅ 30/20/20 | ✅ 30/20/20 |
 | 4B | 20 | — | — | 15/10/7 |
 
 
 ## Tổng kết
-- Hoàn thành 54/60 phần (3.780 câu đạt mục tiêu; 4A và 4B đến Bài 18).
+- Hoàn thành 57/60 phần (3.990 câu đạt mục tiêu; 4A và 4B đến Bài 19).
 - HSK4A: hoàn thành 30/30 phần, 2.100 câu. Giữ nguyên; đang bổ sung HSK4B theo yêu cầu mới.
 - Bài 1 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh một vài câu ngữ pháp cũ có khả năng nhiều đáp án.
 - Bài 2 bổ sung 123 câu; sử dụng lại 87 câu, chỉnh các câu ngữ pháp dễ có hơn một đáp án.
@@ -86,3 +86,7 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 
 - Bài 18: bổ sung 178 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
 - Bài 18: pinyin được chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.
+
+
+- Bài 19: bổ sung 178 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
+- Bài 19: thêm 47 mục từ ở cuối danh sách và kiểm thử điều hướng; pinyin đoạn luyện chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.
