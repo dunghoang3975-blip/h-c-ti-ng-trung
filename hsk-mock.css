@@ -66,3 +66,7 @@
   #mock-root .mock-prompt { font-size:22px; }
 }
 @media(max-width:859px){.mobile-nav { grid-template-columns:repeat(5,minmax(0,1fr)); }}
+/* HSK4 paper picker and adapted visual writing prompts. */
+#mock-root .mock-filters { margin:14px 0 18px; }
+#mock-root .mock-theme { color:var(--ink); font-weight:600; }
+#mock-root .mock-illustration { display:flex; align-items:center; justify-content:center; min-height:120px; margin:14px 0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; font-size:clamp(44px,10vw,76px); line-height:1.4; letter-spacing:.02em; }
