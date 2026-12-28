@@ -652,7 +652,7 @@ function navigate(page) {
 async function openMockPage() {
   const uid=state.user?.uid, host=$("mock-root");
   if (!uid) return;
-  if (window.HSKMock && window.HSKMockData) { window.HSKMock.open(host,uid); return; }
+  if (window.HSKMock && window.HSKMockData && window.HSK4MockBank) { window.HSKMock.open(host,uid); return; }
   host.textContent="Đang tải đề thi thử…";
   const valid=()=>state.user?.uid===uid&&state.activePage==="mock";
   try {
