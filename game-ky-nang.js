@@ -32,13 +32,13 @@
       if(seen.has(w.h))return false;seen.add(w.h);return true;
     }).slice(0,limit);
   }
-  function sentencePractice(sentences,limit=10,random=Math.random){
+  function sentencePractice(sentences,limit=10,random=Math.random,level=0){
     const seen=new Set();
     return shuffled(sentences||[],random).filter(s=>{
       const zh=normalizeHanzi(s.zh);
       if(!zh||!/^\p{Script=Han}+$/u.test(zh)||zh.length>70||!s.py||seen.has(zh))return false;
       seen.add(zh);return true;
-    }).slice(0,limit).map(s=>({h:s.zh,p:s.py,m:s.vi||"",isSentence:true}));
+    }).slice(0,limit).map(s=>({h:s.zh,p:s.py,m:s.vi||"",isSentence:true,level:Number(level)||0}));
   }
   let current=null, libraryPromise=null;
   function loadWriter(){
@@ -152,13 +152,15 @@
   function wordDetails(w){
     const box=el("div","skills-word");box.append(el("div","skills-han",w.h),el("p","skills-pinyin",w.p||""),el("p","",w.m));return box;
   }
-  function start({mode,words,allWords,sentences=[],speakingSource="words",summary,host,onBack,store}){
+  function start({mode,words,allWords,sentences=[],level=0,speakingSource="words",listeningSource="words",summary,host,onBack,store}){
     stop();
     if(!TITLES[mode]||!host)return;
-    const sentenceList=mode==="speaking"?sentencePractice(sentences):[];
-    const useSentences=mode==="speaking"&&speakingSource==="sentences"&&sentenceList.length>0;
+    const sentenceList=["speaking","listening"].includes(mode)?sentencePractice(sentences,10,Math.random,level):[];
+    const useSentences=((mode==="speaking"&&speakingSource==="sentences")||(mode==="listening"&&listeningSource==="sentences"))&&sentenceList.length>0;
     const g={mode,words:useSentences?sentenceList:getPracticeWords(words),pool:(allWords||words||[]).filter(validWord),source:words,
-      sentences,hasSentences:sentenceList.length>0,speakingSource:useSentences?"sentences":"words",
+      level:Number(level)||Number(words?.[0]?.level)||0,sentences,hasSentences:sentenceList.length>0,
+      speakingSource:mode==="speaking"&&useSentences?"sentences":"words",
+      listeningSource:mode==="listening"&&useSentences?"sentences":"words",
       summary,host,onBack,store,index:0,done:0,correct:0,writingChars:0,strokeMistakes:0,recognized:0,matched:0,speed:1,voice:"",micSerial:0,listeningMode:"hanzi"};
     current=g;draw(g);
   }
@@ -173,16 +175,22 @@
     if(!alive(g))return;
     cleanupRound(g);
     const card=shell(g);
-    const itemLabel=g.speakingSource==="sentences"?"câu":"từ";
-    const replay=(source=g.speakingSource)=>start({mode:g.mode,words:g.source,allWords:g.pool,sentences:g.sentences,
-      speakingSource:source,summary:g.summary,host:g.host,onBack:g.onBack,store:g.store});
+    const source=g.mode==="listening"?g.listeningSource:g.speakingSource;
+    const itemLabel=source==="sentences"?"câu":"từ";
+    const replay=(chosen=source)=>start({mode:g.mode,words:g.source,allWords:g.pool,sentences:g.sentences,level:g.level,
+      speakingSource:g.mode==="speaking"?chosen:g.speakingSource,listeningSource:g.mode==="listening"?chosen:g.listeningSource,
+      summary:g.summary,host:g.host,onBack:g.onBack,store:g.store});
     if(g.mode==="speaking"&&g.hasSentences){
       card.append(select("Nội dung",[["words","Từ vựng"],["sentences","Câu mẫu giáo trình"]],g.speakingSource,v=>replay(v)).wrap);
     }else if(g.mode==="speaking")card.append(el("p","skills-muted","Bài đã chọn chưa có câu mẫu được căn chỉnh chữ Hán và Pinyin; luyện bằng từ vựng."));
+    if(g.mode==="listening"){
+      if(g.hasSentences)card.append(select("Nội dung nghe",[["words","Từ vựng"],["sentences","Chép chính tả theo câu"]],g.listeningSource,v=>replay(v)).wrap);
+      else card.append(el("p","skills-muted","Chưa có câu mẫu phù hợp trong bài đã chọn; luyện chính tả theo từ hoặc chọn toàn cấp."));
+    }
     if(!g.words.length){card.append(el("h3","","Không có từ phù hợp trong bài này."));return;}
     if(g.index>=g.words.length){
       card.append(el("h2","","Hoàn thành lượt luyện"),el("p","","Đã đi qua "+g.words.length+" "+itemLabel+"."));
-      if(g.mode==="listening")card.append(el("p","","Đã trả lời "+g.done+" từ · Khớp đáp án "+g.correct+"/"+g.done));
+      if(g.mode==="listening")card.append(el("p","","Đã trả lời "+g.done+" "+itemLabel+" · Khớp đáp án "+g.correct+"/"+g.done));
       if(g.mode==="writing")card.append(el("p","","Đã luyện "+g.writingChars+" chữ · "+g.strokeMistakes+" lượt sai nét được phát hiện."));
       if(g.mode==="speaking")card.append(el("p","","Có "+g.recognized+" lượt nhận dạng; "+g.matched+" lượt khớp chữ mẫu. Không phải điểm phát âm."));
       card.append(button("Luyện lượt mới",()=>replay(),"seal-btn primary"));
@@ -199,15 +207,20 @@
   function advance(g,round){if(alive(g,round)){g.index++;draw(g);}}
   function listening(g,round,card){
     const w=round.word;
-    const choices=makeChoices(w,g.pool);
+    const choices=w.isSentence?[]:makeChoices(w,g.pool);
     if(choices.length<2)g.listeningMode="hanzi";
     const selector=select("Bài nghe",[["hanzi","Nghe và nhập chữ Hán"],["meaning","Nghe và chọn nghĩa"]],g.listeningMode,v=>{
       if(!round.answered){g.listeningMode=v;draw(g);}
     });
     if(choices.length<2)selector.field.disabled=true;
     const isHanzi=g.listeningMode==="hanzi";
-    const prompt=isHanzi?"Nghe và nhập chữ Hán · Nghĩa gợi ý: "+w.m:"Nghe và chọn nghĩa của từ";
-    card.append(selector.wrap,el("h3","",prompt),voicePanel(g,round,w.h,()=>{round.played=true;}));
+    const prompt=w.isSentence?"Nghe và chép lại câu bằng chữ Hán":isHanzi?"Nghe và nhập chữ Hán · Nghĩa gợi ý: "+w.m:"Nghe và chọn nghĩa của từ";
+    if(!w.isSentence)card.append(selector.wrap);
+    card.append(el("h3","",prompt),voicePanel(g,round,w.h,()=>{round.played=true;}));
+    if(w.isSentence&&w.m){
+      const hint=el("p","skills-muted",w.m);hint.hidden=true;
+      card.append(button("Hiện gợi ý nghĩa",()=>{hint.hidden=!hint.hidden;}),hint);
+    }
     const controls=el("div","skills-inputs"),feedback=status();
     function check(value){
       if(!alive(g,round)||round.answered)return;
@@ -216,7 +229,7 @@
       round.answered=true;selector.field.disabled=true;
       const correct=isHanzi?gradeHanzi(value,w.h):value===w.m;
       g.done++;if(correct)g.correct++;
-      const saved=g.store?.record({kind:isHanzi?"Nghe nhập chữ Hán":"Nghe chọn nghĩa",level:w.level,wordId:w.progressId,
+      const saved=g.store?.record({kind:w.isSentence?"Nghe chép chính tả":isHanzi?"Nghe nhập chữ Hán":"Nghe chọn nghĩa",level:w.level||g.level,wordId:w.progressId,
         prompt,context:w.h,expected:isHanzi?w.h:w.m,actual:value,answerType:isHanzi?"listening-hanzi":"choice",
         options:isHanzi?[]:choices,correct,pinyin:w.p,explanation:w.h+" · "+w.p+" · "+w.m});
       for(const c of controls.querySelectorAll("button,input"))c.disabled=true;
@@ -229,7 +242,7 @@
       input.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();check(input.value);}};
       controls.append(input,button("Chấm đáp án",()=>check(input.value),"seal-btn primary"));
     }else for(const option of choices)controls.append(button(option,()=>check(option)));
-    const next=button("Từ tiếp theo",()=>advance(g,round),"seal-btn primary");next.hidden=true;
+    const next=button(w.isSentence?"Câu tiếp theo":"Từ tiếp theo",()=>advance(g,round),"seal-btn primary");next.hidden=true;
     card.append(controls,feedback,next);
   }
   // Canvas dự phòng chỉ để tự đối chiếu, không giả lập kiểm tra thứ tự nét.
@@ -272,7 +285,7 @@
       },"seal-btn primary");next.hidden=true;
       function finish(mistakes,checked){
         if(!guard())return;complete=true;g.writingChars++;g.strokeMistakes+=mistakes;
-        const saved=g.store?.recordSkill?.("writing",{checked,mistakes});
+        const saved=g.store?.recordSkill?.("writing",{checked,mistakes,level:w.level||g.level});
         notice.textContent=(checked?"Đã hoàn thành · "+mistakes+" lần sai nét.":"Đã tự đối chiếu, không tự chấm.")+(saved===false?" Chưa lưu được thống kê.":"");
         next.hidden=false;
       }
@@ -345,8 +358,8 @@
           const row=e.results[e.resultIndex??0];if(!row||row.isFinal===false)return;
           const transcript=String(row[0]?.transcript||"").trim();if(!transcript)return;reported=true;
           const matches=gradeHanzi(transcript,w.h);g.recognized++;if(matches)g.matched++;
-          const saved=g.store?.recordSkill?.("speaking",{matched:matches});
-          result.textContent="Nhận dạng: "+transcript+" · "+(matches?"Khớp chữ mẫu.":"Khác chữ mẫu; nghe lại và thử tiếp.")+(saved===false?" Chưa lưu được thống kê.":"");
+          const saved=g.store?.recordSkill?.("speaking",{matched:matches,level:w.level||g.level});
+          result.textContent="Nhận dạng: "+transcript+" · "+(matches?"Khớp chữ mẫu. Hãy tự đối chiếu thanh điệu với mẫu.":"Chữ mẫu: "+w.h+" · Chưa khớp. Nghe chậm, đọc từng âm tiết rồi thử lại.")+(saved===false?" Chưa lưu được thống kê.":"");
         };
         r.onerror=e=>{if(guard())result.textContent="Không nhận dạng được ("+e.error+"). Kiểm tra micrô, quyền và mạng.";};
         r.onend=()=>{if(guard()){g.recognition=null;setBusy(false);if(!reported&&result.textContent.startsWith("Đang"))result.textContent="Chưa nhận dạng được lời nói. Thử lại.";}};
