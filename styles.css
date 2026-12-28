@@ -2729,7 +2729,7 @@ body.lesson-vocab-mode .app-shell::before {
   z-index: 0;
   pointer-events: none;
   background-color: #F7F0E8;
-  background-image: url("nen-tu-vung.png");
+  background-image: none;
   background-position: right center;
   background-size: auto 100vh;
   background-repeat: no-repeat;
@@ -2957,7 +2957,7 @@ body.lesson-vocab-mode #home-topic-detail > .lesson-tabs > .lesson-tab.active {
 
 @media (max-width: 860px) {
   body.lesson-vocab-mode .app-shell::before {
-    background-image: url("nen-tu-vung.png");
+    background-image: none;
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;

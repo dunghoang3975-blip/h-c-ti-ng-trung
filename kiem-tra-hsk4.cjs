@@ -16,8 +16,14 @@ const Utterance=class{constructor(s){this.text=s}};
 const ctx=vm.createContext({document,speechSynthesis,window:{speechSynthesis,SpeechSynthesisUtterance:Utterance},SpeechSynthesisUtterance:Utterance});
 const run=s=>vm.runInContext(s,ctx);
 const read=f=>fs.readFileSync(require('node:path').join(__dirname,f),'utf8');
-const files=[...read('index.html').matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]).filter(x=>/^(hsk4\.js|hsk4[ab]-phan12|hsk4-luyentap-bo-sung|luyentap-hsk4[ab]-|ngu-phap-hsk4[ab]|bai-doc-hsk4[ab])/.test(x));
+// Nạp đúng manifest sản xuất, không phụ thuộc việc các script còn được tải lúc mở trang.
+run(read('content-loader.js'));
+const files=new Set(['hsk4.js']);
+for(let lesson=1;lesson<=20;lesson++){
+  for(const tab of ['reading','practice','grammar'])ctx.window.HSKContent.filesFor(4,lesson,tab).forEach(f=>files.add(f));
+}
 files.forEach(f=>run(read(f)));
+assert.equal(Object.keys(ctx.window.HSK4_PRACTICE_SUPPLEMENTS||{}).length,20);
 run(read('app.js').replace(/^import .*$/m,'').split('\ninitFontScale();')[0]);
 const p=els['lesson-practice-content']??(els['lesson-practice-content']=new E('div')),r=els['lesson-reading-content']??(els['lesson-reading-content']=new E('div'));
 const done=Object.keys(ctx.window.HSK4_PRACTICE_SUPPLEMENTS||{}).map(Number);done.push(11);

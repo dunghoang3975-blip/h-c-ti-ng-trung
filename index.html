@@ -2,11 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Học tiếng Trung · HSK 1, 2, 3 &amp; 4</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="learning-dashboard.css?v=2">
   <link rel="stylesheet" href="game-ky-nang.css?v=1">
+  <link rel="stylesheet" href="mobile-performance.css?v=1">
 </head>
 <body>
   <!-- Màn hình đăng nhập bắt buộc -->
@@ -31,7 +32,7 @@
   <!-- Giao diện chính (chỉ hiện sau khi đã đăng nhập Google) -->
   <div id="app-shell" class="app-shell" hidden>
     <header class="mobile-bar">
-      <button id="menu-toggle" type="button" aria-label="Mở menu">☰ Menu</button>
+      <button id="menu-toggle" type="button" aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
       <div id="mobile-title" class="mobile-title">Trang chủ</div>
       <div class="font-size-controls mobile-font-controls" role="group" aria-label="Điều chỉnh cỡ chữ">
         <button class="font-size-btn" data-font-step="-1" type="button" aria-label="Giảm cỡ chữ">A-</button>
@@ -184,8 +185,13 @@
           <select id="vocab-lesson" aria-label="Lọc theo bài"></select>
         </div>
 
-        <div id="vocab-count" class="vocab-count"></div>
+        <div id="vocab-count" class="vocab-count" aria-live="polite"></div>
         <div id="vocab-list" class="vocab-grid"></div>
+        <nav id="vocab-pagination" class="vocab-pagination" aria-label="Trang kết quả từ vựng" hidden>
+          <button id="vocab-page-prev" type="button">← Trước</button>
+          <label class="vocab-page-field">Trang <select id="vocab-page-select" aria-label="Chọn trang kết quả"></select></label>
+          <button id="vocab-page-next" type="button">Sau →</button>
+        </nav>
       </section>
 
       <!-- 3. Giải trí -->
@@ -286,6 +292,7 @@
 
             <div class="ent-start-bar">
               <div id="ent-selected-summary" class="ink-sub"></div>
+              <p id="ent-content-status" class="ink-sub" role="status" hidden></p>
               <button id="ent-start-btn" class="seal-btn primary" type="button">Bắt đầu</button>
             </div>
           </div>
@@ -380,6 +387,12 @@
         <div class="coming-box">Sắp ra mắt</div>
       </section>
     </main>
+    <nav class="mobile-nav" aria-label="Điều hướng nhanh">
+      <button class="mobile-nav-btn active" type="button" data-page="home" aria-current="page">Trang chủ</button>
+      <button class="mobile-nav-btn" type="button" data-page="vocab">Từ vựng</button>
+      <button class="mobile-nav-btn" type="button" data-page="game">Giải trí</button>
+      <button class="mobile-nav-btn" type="button" data-page="summary">Tổng hợp</button>
+    </nav>
   </div>
 
   <!-- Modal chi tiết từ vựng -->
@@ -397,38 +410,23 @@
     </div>
   </div>
 
-  <script src="hsk1.js"></script>
-  <script src="hsk2.js"></script>
-  <script src="hsk3.js"></script>
-  <script src="hsk4.js"></script>
-  <script src="ngu-phap.js"></script>
-  <script src="ngu-phap-hsk3.js"></script>
-  <script src="ngu-phap-hsk4a.js"></script>
-  <script src="ngu-phap-hsk4b.js"></script>
-  <script src="bai-doc%20.js"></script>
-  <script src="bai-doc-hsk3.js"></script>
-  <script src="bai-doc-hsk4a.js"></script>
-  <script src="bai-doc-hsk4b.js"></script>
-  <script src="luyentap-hsk3-bai1-3-v2.js"></script>
-  <script src="luyentap-hsk3-bai4-6.js"></script>
-  <script src="luyentap-hsk3-bai7-9.js"></script>
-  <script src="luyentap-hsk3-bai10-12.js"></script>
-  <script src="luyentap-hsk3-bai13-15.js"></script>
-  <script src="luyentap-hsk3-bai16-18.js"></script>
-  <script src="luyentap-hsk4a-bai1-3.js"></script>
-  <script src="luyentap-hsk4a-bai4-6.js"></script>
-  <script src="luyentap-hsk4a-bai7-9.js"></script>
-  <script src="luyentap-hsk4a-bai10.js"></script>
-  <script src="luyentap-hsk4b-bai1-3.js"></script>
-  <script src="luyentap-hsk4b-bai4-6.js"></script>
-  <script src="luyentap-hsk4b-bai7-9.js"></script>
-  <script src="luyentap-hsk4b-bai10.js"></script>
-  <script src="hsk4a-phan12.js"></script>
-  <script src="hsk4b-phan12.js"></script>
-  <script src="chuyen-de.js"></script>
-  <script src="learning-progress.js?v=3"></script>
-  <script src="learning-dashboard.js?v=3"></script>
-  <script src="game-ky-nang.js?v=1"></script>
+  <script defer src="hsk1.js"></script>
+  <script defer src="hsk2.js"></script>
+  <script defer src="hsk3.js"></script>
+  <script defer src="hsk4.js"></script>
+  <!-- Hai file này còn bổ sung từ vựng bài 19–20; phải chạy trước khi app tạo ALL_WORDS. -->
+  <script defer src="hsk4-luyentap-bo-sung-bai19.js"></script>
+  <script defer src="hsk4-luyentap-bo-sung-bai20.js"></script>
+  <script defer src="luyentap-hsk3-bai1-3-v2.js"></script>
+  <script defer src="luyentap-hsk3-bai4-6.js"></script>
+  <script defer src="luyentap-hsk3-bai10-12.js"></script>
+  <script defer src="luyentap-hsk3-bai13-15.js"></script>
+  <script defer src="luyentap-hsk3-bai16-18.js"></script>
+  <script defer src="chuyen-de.js"></script>
+  <script defer src="content-loader.js?v=1"></script>
+  <script defer src="learning-progress.js?v=3"></script>
+  <script defer src="learning-dashboard.js?v=3"></script>
+  <script defer src="game-ky-nang.js?v=1"></script>
   <script type="module" src="game-nghia.js?v=2"></script>
   <script type="module" src="game-pinyin.js?v=2"></script>
   <script type="module" src="game-xep.js?v=2"></script>
@@ -453,27 +451,7 @@
       }
     })();
   </script>
-  <script src="petals.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai01.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai02.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai03.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai04.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai05.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai06.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai07.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai08.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai09.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai10.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai11.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai12.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai13.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai14.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai15.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai16.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai17.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai18.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai19.js"></script>
-  <script src="hsk4-luyentap-bo-sung-bai20.js"></script>
-  <script type="module" src="app.js?v=17"></script>
+  <script src="petals.js?v=2" defer></script>
+  <script type="module" src="app.js?v=18"></script>
 </body>
 </html>

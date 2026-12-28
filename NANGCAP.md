@@ -80,3 +80,19 @@ Tài liệu API:
 - https://hanziwriter.org/docs.html
 - https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition
 - https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices
+
+## Giai đoạn 4 — mobile và hiệu suất (hoàn thành)
+
+- **Mobile:** thanh điều hướng nhanh 4 mục ở đáy, vẫn có menu đầy đủ; drawer có aria-expanded, inert khi đóng, Escape và quản lý focus. Hỗ trợ safe area, màn hình hẹp, nút thao tác tối thiểu khoảng 44 px, input từ 16 px, popup cuộn được. Bảng từ mới trên màn hình ≤ 600 px hiển thị thành thẻ chữ Hán/Pinyin/nghĩa + hai nút lớn; ví dụ ngữ pháp xếp dọc. Sửa giới hạn chiều rộng của trang Từ mới trên điện thoại. Desktop vẫn giữ bảng và nền PNG ban đầu.
+- **Tải lười:** các tab ngữ pháp/bài đọc/luyện HSK4 chỉ tải file cần thiết theo cấp, quyển và bài; chỉ dựng tab đang mở, giữ tab đã dựng và đáp án trong bài. Các bài có tài liệu gộp theo quyển vẫn tải đúng file nguồn. Đặc biệt, hai file bổ sung bài 19–20 **phải tải ngay** vì chứa cả 97 từ vựng và metadata bài; loader nhận biết chúng đã được tải nên không thực thi lần hai. Các file luyện HSK3 hiện có vẫn tải ngay để giữ tiêu đề lộ trình. Trò dịch câu/luyện nói tải dữ liệu câu mẫu đúng phạm vi đã chọn. Hủy việc dựng nội dung khi người dùng đổi bài/trang/tài khoản; retry khi file tải lỗi. Không khởi tạo đồng bộ nếu thiếu dữ liệu từ vựng bắt buộc.
+- **Tra cứu:** phân trang 48 mục, điều hướng và chọn trang, tìm kiếm trên toàn bộ 2.588 mục (không chỉ trang đang xem). Cache văn bản chuẩn hóa, tránh dựng toàn bộ thẻ sau mỗi lần nhập, debounce 150 ms và hỗ trợ IME; bộ lọc và trạng thái đã thuộc giữ nguyên. Tối ưu đếm từ theo bài, tái sử dụng các thẻ lộ trình; SDK Firebase tải song song, vẫn chờ đủ trước khi khởi tạo xác thực/tiến độ.
+- **Hiệu ứng:** mobile dùng hai SVG nền nhẹ có sẵn trong repo, không tải hai PNG lớn ở chế độ này, bỏ background fixed và nhiều lớp blur. Tắt canvas nền trên mobile, chế độ giảm chuyển động/dữ liệu hoặc khi ẩn tab; desktop giới hạn DPR 1,5 và redraw khoảng 30 FPS. Trình duyệt hỗ trợ content-visibility có thể bỏ qua bố cục/vẽ card câu hỏi chưa ở màn hình.
+- **Số liệu đo tĩnh (byte nguồn chưa nén, bỏ qua asset đã cache và SDK bên ngoài):** JavaScript được tham chiếu lúc khởi động từ 4.181.074 byte xuống khoảng 914 KB (~78%); kết quả tra cứu tối đa 48 thay vì 2.588 thẻ một lượt (~98% ít thẻ hơn). Hai ảnh nền cho mobile giảm từ tổng 12.262.856 byte PNG xuống 22.082 byte SVG (~99,8%). Đây là dung lượng/phạm vi dựng DOM, **không phải** số đo thời gian tải thực tế, FPS trên điện thoại hoặc Lighthouse.
+- Phát hiện sẵn có ở commit giai đoạn 3: URL `luyentap-hsk3-bai7-9.js` trả 404, không có file cùng tên trong repo; bỏ request hỏng, không tự tạo hoặc sửa nội dung HSK3. Các URL bìa sách PNG và `nen-tu-vung.png` cũng không tồn tại tại commit này, dùng trạng thái bìa trống/giao diện nền hiện có để tránh request hỏng. Không xóa file tài liệu, không đổi khóa localStorage/known, không sửa `firebase-config.js` hoặc Rules.
+
+Kiểm thử bổ sung:
+```sh
+node kiem-tra-hieu-suat.cjs
+node kiem-tra-hsk4.cjs
+```
+Manifest sản xuất được dùng trong kiểm thử HSK4. Kiểm tra đủ 20 bài, 60/60 phần 30/20/20 và âm thanh, 2.588 ID, tất cả từ truy cập được trên 54 trang, lọc/đếm giống trước, không mất known, script chỉ tải một lần, xử lý retry/thay tab/chuyển bài, drawer và canvas mô phỏng. Các bộ kiểm tra giai đoạn 1–3 vẫn đạt. Đã đối chiếu Git blob SHA của toàn bộ file dữ liệu HSK có sẵn được nạp trong kiểm thử và các file tiến độ/Firebase với commit trước; nội dung HSK và dữ liệu tiến độ không bị chỉnh. Chưa kiểm thử bố cục thực tế trên Chromium/điện thoại hay tài khoản Google thật: môi trường có Playwright nhưng thiếu binary Chromium chạy được. Các quy tắc responsive được kiểm tra cấu trúc/mô phỏng, cần dùng thử trên thiết bị thật.

@@ -2,6 +2,10 @@
   const motionQuery = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : null;
+  const mobileQuery = window.matchMedia?.("(max-width: 859px)");
+  const reducedDataQuery = window.matchMedia?.("(prefers-reduced-data: reduce)");
+  const connection = window.navigator?.connection;
+  const canAnimate = () => !document.hidden && !motionQuery?.matches && !mobileQuery?.matches && !reducedDataQuery?.matches && !connection?.saveData;
   const canvas = document.createElement("canvas");
   canvas.id = "petals-canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -42,14 +46,15 @@
   }
 
   function resizeCanvas() {
+    if(!canAnimate())return;
     width = window.innerWidth;
     height = window.innerHeight;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    const targetCount = width <= 700 ? 10 : 18;
+    const targetCount = 12;
     while (petals.length > targetCount) petals.pop();
     while (petals.length < targetCount) petals.push(createPetal(true));
   }
@@ -77,10 +82,12 @@
 
   function animate(timestamp) {
     frameId = 0;
-    if (document.hidden || (motionQuery && motionQuery.matches)) return;
-
+    if (!canAnimate()) return;
+    if(previousFrame && timestamp-previousFrame < 1000/30-2){
+      frameId=window.requestAnimationFrame(animate);return;
+    }
     const delta = previousFrame
-      ? Math.min((timestamp - previousFrame) / 1000, 0.05)
+      ? Math.min((timestamp - previousFrame) / 1000, 0.1)
       : 0;
     previousFrame = timestamp;
     elapsed += delta;
@@ -109,36 +116,26 @@
   }
 
   function startAnimation() {
-    if (frameId || document.hidden || (motionQuery && motionQuery.matches)) return;
+    if (frameId || !canAnimate()) return;
+    resizeCanvas();
     previousFrame = 0;
     frameId = window.requestAnimationFrame(animate);
   }
 
-  function handleVisibilityChange() {
-    if (document.hidden) {
+  function updateAnimation() {
+    canvas.hidden=!canAnimate();
+    if (!canAnimate()) {
       stopAnimation();
-    } else {
-      startAnimation();
-    }
+      canvas.width=canvas.height=1;
+      petals.length=0;
+    } else startAnimation();
   }
-
-  function handleMotionChange() {
-    if (motionQuery && motionQuery.matches) {
-      stopAnimation();
-    } else {
-      startAnimation();
-    }
+  window.addEventListener("resize",resizeCanvas,{passive:true});
+  document.addEventListener("visibilitychange",updateAnimation);
+  for(const query of [motionQuery,mobileQuery,reducedDataQuery]){
+    if(query?.addEventListener)query.addEventListener("change",updateAnimation);
+    else query?.addListener?.(updateAnimation);
   }
-
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
-  document.addEventListener("visibilitychange", handleVisibilityChange);
-  if (motionQuery) {
-    if (motionQuery.addEventListener) {
-      motionQuery.addEventListener("change", handleMotionChange);
-    } else if (motionQuery.addListener) {
-      motionQuery.addListener(handleMotionChange);
-    }
-  }
-  startAnimation();
+  connection?.addEventListener?.("change",updateAnimation);
+  updateAnimation();
 })();

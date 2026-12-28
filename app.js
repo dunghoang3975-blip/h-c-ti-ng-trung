@@ -65,21 +65,18 @@ const HSK_GROUPS = [
         level: 1,
         title: "HSK 1",
         desc: `Chào hỏi, giới thiệu bản thân và những câu giao tiếp đầu tiên. (${WORDS_BY_LEVEL[1].length.toLocaleString("vi-VN")} từ)`,
-        img: "images/sach-hsk1.png",
         available: true
       },
       {
         level: 2,
         title: "HSK 2",
         desc: `Mua sắm, hỏi đường và kể về thói quen hằng ngày. (${WORDS_BY_LEVEL[2].length.toLocaleString("vi-VN")} từ)`,
-        img: "images/sach-hsk2.png",
         available: true
       },
       {
         level: 3,
         title: "HSK 3 · Giáo trình",
         desc: `Từ vựng theo 18 bài của giáo trình New HSK Course 3. (${WORDS_BY_LEVEL[3].length.toLocaleString("vi-VN")} từ)`,
-        img: "images/sach-hsk3.png",
         available: true
       }
     ]
@@ -92,9 +89,9 @@ const HSK_GROUPS = [
     desc: "Phát triển khả năng đọc hiểu, thảo luận công việc và chủ đề xã hội.",
     soon: false,
     cards: [
-      { level: 4, title: "HSK 4 · Giáo trình", desc: `Từ vựng theo từng bài trong hai quyển 4A và 4B. (${WORDS_BY_LEVEL[4].length.toLocaleString("vi-VN")} từ)`, img: "images/sach-hsk4.png", available: true },
-      { level: 5, title: "HSK 5", desc: "Sắp ra mắt", img: "images/sach-hsk5.png", available: false },
-      { level: 6, title: "HSK 6", desc: "Sắp ra mắt", img: "images/sach-hsk6.png", available: false }
+      { level: 4, title: "HSK 4 · Giáo trình", desc: `Từ vựng theo từng bài trong hai quyển 4A và 4B. (${WORDS_BY_LEVEL[4].length.toLocaleString("vi-VN")} từ)`, available: true },
+      { level: 5, title: "HSK 5", desc: "Sắp ra mắt", available: false },
+      { level: 6, title: "HSK 6", desc: "Sắp ra mắt", available: false }
     ]
   },
   {
@@ -105,9 +102,9 @@ const HSK_GROUPS = [
     desc: "Tiếng Trung học thuật, chuyên ngành và diễn đạt thành thạo.",
     soon: true,
     cards: [
-      { level: 7, title: "HSK 7", desc: "Sắp ra mắt", img: "images/sach-hsk7.png", available: false },
-      { level: 8, title: "HSK 8", desc: "Sắp ra mắt", img: "images/sach-hsk8.png", available: false },
-      { level: 9, title: "HSK 9", desc: "Sắp ra mắt", img: "images/sach-hsk9.png", available: false }
+      { level: 7, title: "HSK 7", desc: "Sắp ra mắt", available: false },
+      { level: 8, title: "HSK 8", desc: "Sắp ra mắt", available: false },
+      { level: 9, title: "HSK 9", desc: "Sắp ra mắt", available: false }
     ]
   }
 ];
@@ -336,6 +333,9 @@ function populateLessonSelect(selectEl, levelVal, includeCount) {
   const pool =
     levelVal === "all" ? ALL_WORDS : WORDS_BY_LEVEL[Number(levelVal)] || [];
 
+  const lessonCounts=new Map();
+  if(includeCount)for(const w of pool){const key=lessonKey(w);lessonCounts.set(key,(lessonCounts.get(key)||0)+1);}
+  const countLesson=key=>lessonCounts.get(key)||0;
   const allOpt = document.createElement("option");
   allOpt.value = "all";
   allOpt.textContent = includeCount ? `Tất cả (${pool.length} từ)` : "Tất cả bài";
@@ -345,36 +345,36 @@ function populateLessonSelect(selectEl, levelVal, includeCount) {
     ? Object.keys(HSK3_LESSONS).map(bai => ({
         value: `3-${bai}`,
         label: `Bài ${bai}`,
-        count: pool.filter(w => w.level === 3 && String(w.bai) === bai).length
+        count: countLesson(`3-${bai}`)
       }))
     : levelVal === "4"
       ? Object.keys(HSK4_LESSONS).map(bai => ({
           value: `4-${bai}`,
           label: `${HSK4_LESSONS[bai].book} · Bài ${String(bai).padStart(2, "0")} · ${HSK4_LESSONS[bai].vi}`,
-          count: pool.filter(w => w.level === 4 && String(w.bai) === bai).length
+          count: countLesson(`4-${bai}`)
         }))
       : levelVal === "all"
         ? [
             ...LESSONS.map(bai => ({
               value: bai,
               label: bai,
-              count: pool.filter(w => w.level < 3 && w.bai === bai).length
+              count: countLesson(bai)
             })),
             ...Object.keys(HSK3_LESSONS).map(bai => ({
               value: `3-${bai}`,
               label: `HSK 3 · Bài ${bai}`,
-              count: pool.filter(w => w.level === 3 && String(w.bai) === bai).length
+              count: countLesson(`3-${bai}`)
             })),
             ...Object.keys(HSK4_LESSONS).map(bai => ({
               value: `4-${bai}`,
               label: `HSK 4 · ${HSK4_LESSONS[bai].book} · Bài ${String(bai).padStart(2, "0")} · ${HSK4_LESSONS[bai].vi}`,
-              count: pool.filter(w => w.level === 4 && String(w.bai) === bai).length
+              count: countLesson(`4-${bai}`)
             }))
           ]
         : LESSONS.map(bai => ({
             value: bai,
             label: bai,
-            count: pool.filter(w => w.bai === bai).length
+            count: countLesson(bai)
           }));
 
   lessonOptions.forEach(({ value, label, count }) => {
@@ -562,19 +562,36 @@ function setWordKnown(w, value) {
 }
 
 // ---------- Navigation & Mobile Sidebar ----------
-function setSidebarOpen(open) {
-  $("sidebar").classList.toggle("open", open);
+const mobileScreen = () => Boolean(window.matchMedia?.("(max-width: 859px)").matches);
+function setSidebarOpen(open, focus = false) {
+  const mobile = mobileScreen();
+  open = Boolean(open && mobile);
+  const sidebar = $("sidebar"), toggle = $("menu-toggle");
+  const wasOpen = sidebar.classList.contains("open");
+  // Chuyển focus ra ngoài trước khi khóa drawer để không giữ focus trong vùng ẩn.
+  if (mobile && wasOpen && !open && sidebar.contains(document.activeElement)) toggle.focus?.();
+  sidebar.classList.toggle("open", open);
   $("sidebar-backdrop").classList.toggle("open", open);
+  document.body.classList.toggle("mobile-menu-open", open);
+  sidebar.inert = mobile && !open;
+  if (mobile && !open) sidebar.setAttribute("aria-hidden","true");
+  else sidebar.removeAttribute("aria-hidden");
+  toggle.setAttribute("aria-expanded", String(open));
+  if (open && focus) $("menu-close").focus?.();
+  if (wasOpen && !open && focus && mobile) toggle.focus?.();
 }
 
 function navigate(page) {
   if (!state.user) return; // Chưa đăng nhập thì không vào được trang nào
+  const changedPage=state.activePage!==page;
+  if (changedPage) {window.scrollTo?.(0,0);if(page!=="home"){lessonLoadSerial++;stopHsk4PracticeAudio();}}
   if (state.activePage === "summary" && page !== "summary") {
     window.HSKDashboard?.reset();
   }
   state.activePage = page;
 
   if (page !== "game") {
+    cancelEntContentLoad();
     if (state.ent.view === "skills") {
       window.HSKSkills?.stop();
       state.ent.view = "setup";
@@ -588,8 +605,11 @@ function navigate(page) {
     window.setSortGameActive?.(true);
   }
 
-  document.querySelectorAll(".nav-item").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.page === page);
+  document.querySelectorAll(".nav-item, .mobile-nav-btn").forEach(btn => {
+    const active=btn.dataset.page === page;
+    btn.classList.toggle("active", active);
+    if(active)btn.setAttribute("aria-current","page");
+    else btn.removeAttribute("aria-current");
   });
   $("mobile-title").textContent = PAGE_TITLES[page] || "Học Tiếng Trung";
 
@@ -635,6 +655,12 @@ function syncLessonVocabTheme() {
 
 // ---------- 1. Trang chủ: Luồng Màn hình A -> B -> C ----------
 function showHomeView(view) {
+  if(state.homeView!==view) {
+    window.scrollTo?.(0,0);
+    lessonLoadSerial++;
+    stopHsk4PracticeAudio();
+    if(view==="topic")lessonRenderKey="";
+  }
   state.homeView = view;
   $("home-overview").hidden = view !== "overview";
   $("home-roadmap").hidden = view !== "roadmap";
@@ -648,6 +674,8 @@ function showHomeView(view) {
 
 function renderHomeOverview() {
   const wrap = $("hsk-groups");
+  // Các thẻ lộ trình không phụ thuộc tài khoản; tái sử dụng thay vì dựng lại mỗi lần.
+  if(wrap.childElementCount)return;
   wrap.replaceChildren();
 
   HSK_GROUPS.forEach(group => {
@@ -696,15 +724,8 @@ function renderHomeOverview() {
       card.className = "hsk-card " + (c.available ? "is-active" : "is-soon");
 
       const cover = document.createElement("div");
-      cover.className = "book-cover";
-      const img = document.createElement("img");
-      img.src = c.img;
-      img.alt = `Bìa sách ${c.title}`;
-      img.onerror = () => {
-        img.remove();
-        cover.classList.add("is-empty");
-      };
-      cover.appendChild(img);
+      cover.className = "book-cover is-empty";
+      cover.setAttribute("aria-hidden","true");
 
       const body = document.createElement("div");
       body.className = "hsk-card-body";
@@ -870,6 +891,10 @@ function getHsk4ExtraData(lessonNumber) {
   return null;
 }
 
+let lessonRenderKey="", lessonLoadSerial=0, lessonRenderContext=null;
+const lessonRenderedTabs=new Set();
+const lessonContentIds={vocab:"topic-word-list",grammar:"lesson-grammar-content",reading:"lesson-reading-content",practice:"lesson-practice-content"};
+
 function renderTopicDetail() {
   const level = state.roadmapLevel;
   const topicId = state.activeTopicId;
@@ -895,13 +920,13 @@ function renderTopicDetail() {
       ? `${levelDisplayName(level)} · Quyển ${topic?.volume} · ${words.length} từ vựng`
       : `HSK ${level} · ${words.length} từ vựng`;
 
-  const listEl = $("topic-word-list");
-  listEl.replaceChildren();
-  renderTopicVocabTable(words, listEl, level, lessonNumber);
-
-  renderLessonGrammar(level, lessonNumber);
-  renderLessonReading(level, lessonNumber);
-  renderLessonPractice(level, lessonNumber);
+  if(lessonRenderKey!==currentLessonKey) {
+    lessonLoadSerial++;
+    lessonRenderKey=currentLessonKey;
+    lessonRenderedTabs.clear();
+    Object.values(lessonContentIds).forEach(id=>$(id).replaceChildren());
+  }
+  lessonRenderContext={level,lessonNumber,topicId,words,uid:state.user?.uid};
   setLessonTab(state.activeLessonTab);
 }
 
@@ -957,9 +982,12 @@ function renderTopicVocabTable(words, container = $("topic-word-list"), level = 
 
   const table = document.createElement("table");
   table.className = "lv-table";
+  table.setAttribute("role","table");
 
   const thead = document.createElement("thead");
+  thead.setAttribute("role","rowgroup");
   const headRow = document.createElement("tr");
+  headRow.setAttribute("role","row");
   [
     ["STT", "lv-col-stt"],
     ["Chữ Hán", "lv-col-han"],
@@ -971,6 +999,7 @@ function renderTopicVocabTable(words, container = $("topic-word-list"), level = 
     const th = document.createElement("th");
     th.scope = "col";
     th.className = cls;
+    th.setAttribute("scope","col");th.setAttribute("role","columnheader");
     th.textContent = label;
     headRow.appendChild(th);
   });
@@ -978,11 +1007,13 @@ function renderTopicVocabTable(words, container = $("topic-word-list"), level = 
   table.appendChild(thead);
 
   const tbody = document.createElement("tbody");
+  tbody.setAttribute("role","rowgroup");
   const frag = document.createDocumentFragment();
 
   displayWords.forEach((w, idx) => {
     const known = isKnown(w);
     const tr = document.createElement("tr");
+    tr.setAttribute("role","row");
     if (known) tr.className = "lv-row-known";
 
     const tdStt = document.createElement("td");
@@ -1032,6 +1063,7 @@ function renderTopicVocabTable(words, container = $("topic-word-list"), level = 
     };
     tdKnow.appendChild(btnKnow);
 
+    [tdStt,tdHan,tdPin,tdMean,tdListen,tdKnow].forEach(td=>td.setAttribute("role","cell"));
     tr.append(tdStt, tdHan, tdPin, tdMean, tdListen, tdKnow);
     frag.appendChild(tr);
   });
@@ -1096,20 +1128,21 @@ function renderLessonGrammar(level, lessonNumber) {
     tableWrap.className = "grammar-examples-wrap";
     const table = document.createElement("table");
     table.className = "grammar-examples";
-    const head = document.createElement("thead");
-    const headerRow = document.createElement("tr");
+    table.setAttribute("role","table");
+    const head = document.createElement("thead");head.setAttribute("role","rowgroup");
+    const headerRow = document.createElement("tr");headerRow.setAttribute("role","row");
     ["Chữ Hán", "Pinyin", "Nghĩa tiếng Việt"].forEach(label => {
       const th = document.createElement("th");
-      th.textContent = label;
+      th.textContent = label;th.setAttribute("scope","col");th.setAttribute("role","columnheader");
       headerRow.appendChild(th);
     });
     head.appendChild(headerRow);
-    const body = document.createElement("tbody");
+    const body = document.createElement("tbody");body.setAttribute("role","rowgroup");
     (point.examples || []).forEach(example => {
-      const row = document.createElement("tr");
+      const row = document.createElement("tr");row.setAttribute("role","row");
       [example.zh, example.py, example.vi].forEach(value => {
         const cell = document.createElement("td");
-        cell.textContent = value || "";
+        cell.textContent = value || "";cell.setAttribute("role","cell");
         row.appendChild(cell);
       });
       body.appendChild(row);
@@ -1884,6 +1917,42 @@ function setLessonTab(tab) {
     panel.hidden = panel.id !== `lesson-panel-${tab}`;
   });
   syncLessonVocabTheme();
+  renderActiveLessonTab(tab);
+}
+
+function renderActiveLessonTab(tab) {
+  const ctx=lessonRenderContext;
+  if(!ctx||!lessonContentIds[tab])return;
+  const id=++lessonLoadSerial;
+  if(tab==="vocab") {
+    renderTopicVocabTable(ctx.words,$(lessonContentIds.vocab),ctx.level,ctx.lessonNumber);
+    lessonRenderedTabs.add(tab);
+    return;
+  }
+  if(lessonRenderedTabs.has(tab))return;
+  const target=$(lessonContentIds[tab]);
+  const valid=()=>id===lessonLoadSerial&&ctx===lessonRenderContext&&state.activePage==="home"&&state.homeView==="topic"&&state.activeLessonTab===tab&&state.user?.uid===ctx.uid;
+  const draw=()=>{
+    if(!valid())return;
+    try{
+      ({grammar:renderLessonGrammar,reading:renderLessonReading,practice:renderLessonPractice})[tab](ctx.level,ctx.lessonNumber);
+      lessonRenderedTabs.add(tab);
+    }catch(err){failed(err);}
+  };
+  function failed(err){
+    if(!valid())return;
+    const box=document.createElement("div");box.className="content-status";
+    const note=document.createElement("p");note.textContent="Không tải được nội dung bài. Kiểm tra kết nối rồi thử lại.";
+    const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=()=>renderActiveLessonTab(tab);
+    box.append(note,retry);target.replaceChildren(box);
+    console.warn("Không tải/render được nội dung HSK",err);
+  }
+  const loader=window.HSKContent;
+  if(!loader){failed(new Error("Thiếu content-loader.js"));return;}
+  if(loader.ready(ctx.level,ctx.lessonNumber,tab)){draw();return;}
+  const pending=document.createElement("p");pending.className="content-status";pending.setAttribute("role","status");pending.textContent="Đang tải nội dung bài…";
+  target.replaceChildren(pending);
+  loader.ensure(ctx.level,ctx.lessonNumber,tab).then(draw,failed);
 }
 
 // ---------- 2. Từ vựng: Flashcard + Tra cứu ----------
@@ -1975,32 +2044,67 @@ function resetFlashProgress(flashState = state) {
   if (flashState === state && state.activePage === "vocab") renderVocabList();
 }
 
+const VOCAB_PAGE_SIZE=48;
+const vocabSearchCache=new WeakMap();
+let vocabPage=0,vocabFilterSignature="",vocabSearchTimer=null,vocabFiltered=[];
+function getVocabMatches(basePool,qRaw,lessonVal) {
+  const qNorm=normalizeText(qRaw);
+  return basePool.filter(w=>{
+    if(lessonVal!=="all"&&lessonKey(w)!==lessonVal)return false;
+    if(!qRaw)return true;
+    if(w.h.includes(qRaw))return true;
+    let entry=vocabSearchCache.get(w);
+    if(!entry){entry=[normalizeText(w.p),normalizeText(w.m)];vocabSearchCache.set(w,entry);}
+    return entry.some(value=>value.includes(qNorm));
+  });
+}
+function scheduleVocabSearch() {
+  clearTimeout(vocabSearchTimer);
+  vocabSearchTimer=setTimeout(()=>{if(state.activePage==="vocab")renderVocabList();},150);
+}
+function changeVocabPage(page) {
+  vocabPage=Math.max(0,Number(page)||0);
+  renderVocabList();
+  $("vocab-count").scrollIntoView?.({block:"start",behavior:"auto"});
+}
 function renderVocabList() {
+  clearTimeout(vocabSearchTimer);
   const qRaw = $("vocab-search").value.trim();
-  const qNorm = normalizeText(qRaw);
   const levelVal = $("vocab-level").value;
   const lessonVal = $("vocab-lesson").value;
 
   const basePool =
     levelVal === "all" ? ALL_WORDS : WORDS_BY_LEVEL[Number(levelVal)] || [];
 
-  const filtered = basePool.filter(w => {
-    if (lessonVal !== "all" && lessonKey(w) !== lessonVal) return false;
-    if (!qRaw) return true;
-    return (
-      w.h.includes(qRaw) ||
-      normalizeText(w.p).includes(qNorm) ||
-      normalizeText(w.m).includes(qNorm)
-    );
-  });
-
-  $("vocab-count").textContent = `Hiển thị ${filtered.length} / ${basePool.length} từ`;
+  const signature=JSON.stringify([qRaw,levelVal,lessonVal]);
+  if(signature!==vocabFilterSignature){
+    vocabFilterSignature=signature;vocabPage=0;vocabFiltered=getVocabMatches(basePool,qRaw,lessonVal);
+  }
+  const filtered=vocabFiltered;
+  const pages=Math.max(1,Math.ceil(filtered.length/VOCAB_PAGE_SIZE));
+  vocabPage=Math.min(vocabPage,pages-1);
+  const offset=vocabPage*VOCAB_PAGE_SIZE;
+  const visible=filtered.slice(offset,offset+VOCAB_PAGE_SIZE);
+  $("vocab-count").textContent=filtered.length
+    ? `Hiển thị ${offset+1}–${offset+visible.length} / ${filtered.length} kết quả · ${basePool.length} từ trong cấp đã chọn`
+    : "Không tìm thấy từ phù hợp.";
+  const pagination=$("vocab-pagination"), pageSelect=$("vocab-page-select");
+  pagination.hidden=pages<2;
+  if(pageSelect.options.length!==pages){
+    pageSelect.replaceChildren();
+    for(let i=0;i<pages;i++){
+      const opt=document.createElement("option");opt.value=String(i);opt.textContent=`${i+1}/${pages}`;pageSelect.appendChild(opt);
+    }
+  }
+  pageSelect.value=String(vocabPage);
+  $("vocab-page-prev").disabled=vocabPage===0;
+  $("vocab-page-next").disabled=vocabPage===pages-1;
 
   const container = $("vocab-list");
   container.replaceChildren();
   const frag = document.createDocumentFragment();
 
-  filtered.forEach(w => {
+  visible.forEach(w => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "vocab-item" + (isKnown(w) ? " known" : "");
@@ -2049,7 +2153,9 @@ function renderVocabList() {
   container.appendChild(frag);
 }
 
+let modalReturnFocus=null;
 function openVocabModal(w) {
+  modalReturnFocus=document.activeElement;
   state.modalWord = w;
   $("modal-han").textContent = w.h;
   $("modal-pin").textContent = w.p;
@@ -2079,6 +2185,8 @@ function openVocabModal(w) {
 
   updateModalKnowBtn();
   $("vocab-modal").hidden = false;
+  document.body.classList.add("vocab-modal-open");
+  $("modal-close").focus?.();
 }
 
 function updateModalKnowBtn() {
@@ -2089,12 +2197,24 @@ function updateModalKnowBtn() {
 }
 
 function closeVocabModal() {
-  $("vocab-modal").hidden = true;
+  const modal=$("vocab-modal");
+  const wasOpen=!modal.hidden;
+  modal.hidden = true;
+  document.body.classList.remove("vocab-modal-open");
   state.modalWord = null;
+  if(wasOpen&&modalReturnFocus?.isConnected)modalReturnFocus.focus?.();
+  modalReturnFocus=null;
 }
 
 // ---------- 3. Giải trí: Chọn chế độ và bài ----------
+let entLoadSerial=0;
+function cancelEntContentLoad() {
+  entLoadSerial++;
+  $("ent-start-btn").disabled=false;
+  $("ent-content-status").hidden=true;
+}
 function showEntView(view) {
+  cancelEntContentLoad();
   if (view !== "skills" && state.ent.view === "skills") window.HSKSkills?.stop();
   if (view !== "match") pauseEntMatch();
   window.setMeaningGameActive?.(view === "meaning" && state.activePage === "game");
@@ -2112,6 +2232,7 @@ function showEntView(view) {
   $("ent-skills-view").hidden = view !== "skills";
 
   if (view === "setup") {
+    $("ent-content-status").hidden=true;
     $("ent-setup-mode-label").textContent = {
       flash: "Flashcard",
       match: "Ghép cặp",
@@ -2548,6 +2669,7 @@ function renderEntMatchResult() {
 }
 
 function renderEntTopics() {
+  cancelEntContentLoad();
   const level = state.ent.level;
   const topics = getTopicsForLevel(level);
   const allWords = WORDS_BY_LEVEL[level] || [];
@@ -2629,6 +2751,8 @@ function markStudyActivity() {
 // ---------- Auth & Boot ----------
 async function handleSignedIn(user) {
   if (state.user && state.user.uid !== user.uid) {
+    lessonLoadSerial++;lessonRenderKey="";
+    cancelEntContentLoad();
     window.HSKSkills?.stop();
     if (state.ent.view === "skills") state.ent.view = "setup";
   }
@@ -2643,7 +2767,7 @@ async function handleSignedIn(user) {
   renderAvatar($("user-avatar"), user);
   renderAvatar($("mobile-avatar"), user);
 
-  showHomeView("overview");
+  state.homeView="overview";
   $("auth-screen").hidden = true;
   $("app-shell").hidden = false;
 
@@ -2652,6 +2776,11 @@ async function handleSignedIn(user) {
 }
 
 function handleSignedOut() {
+  lessonLoadSerial++;lessonRenderKey="";lessonRenderContext=null;lessonRenderedTabs.clear();
+  Object.values(lessonContentIds).forEach(id=>$(id).replaceChildren());
+  cancelEntContentLoad();
+  clearTimeout(vocabSearchTimer);
+  setSidebarOpen(false);
   tickStudyTime();
   studyLastTick = 0; studyLastActive = 0;
   window.HSKDashboard?.reset();
@@ -2694,9 +2823,13 @@ async function initFirebase() {
   }
 
   try {
-    const appMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
-    authApi = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
-    fsApi = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    // Tải SDK độc lập song song; vẫn chờ cả ba module trước khi đọc/ghi tiến độ.
+    const [appMod, authModule, firestoreModule] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    authApi=authModule;fsApi=firestoreModule;
 
     const app = appMod.initializeApp(firebaseConfig);
     auth = authApi.getAuth(app);
@@ -2783,11 +2916,29 @@ function bindEvents() {
     }
   };
 
-  $("menu-toggle").onclick = () => setSidebarOpen(true);
-  $("menu-close").onclick = () => setSidebarOpen(false);
-  $("sidebar-backdrop").onclick = () => setSidebarOpen(false);
+  $("menu-toggle").onclick = () => setSidebarOpen(true,true);
+  $("menu-close").onclick = () => setSidebarOpen(false,true);
+  $("sidebar-backdrop").onclick = () => setSidebarOpen(false,true);
+  const mobileMedia=window.matchMedia?.("(max-width: 859px)");
+  if(mobileMedia?.addEventListener)mobileMedia.addEventListener("change",()=>setSidebarOpen(false));
+  else mobileMedia?.addListener?.(()=>setSidebarOpen(false));
+  setSidebarOpen(false);
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){
+      if(!$("vocab-modal").hidden)closeVocabModal();
+      else if($("sidebar").classList.contains("open"))setSidebarOpen(false,true);
+    }
+    if(e.key==="Tab"&&mobileScreen()&&$("sidebar").classList.contains("open")){
+      const focusables=[...$("sidebar").querySelectorAll("button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled)")];
+      if(focusables.length){
+        const first=focusables[0],last=focusables.at(-1);
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    }
+  });
 
-  document.querySelectorAll(".nav-item").forEach(btn => {
+  document.querySelectorAll(".nav-item, .mobile-nav-btn").forEach(btn => {
     btn.onclick = () => {
       if (btn.dataset.page === "home") {
         state.homeView = "overview";
@@ -2844,7 +2995,11 @@ function bindEvents() {
   $("reset").onclick = () => resetFlashProgress();
 
   // Vocabulary search & modal
-  $("vocab-search").oninput = renderVocabList;
+  $("vocab-search").oninput = e => {if(!e.isComposing)scheduleVocabSearch();};
+  $("vocab-search").addEventListener("compositionend",scheduleVocabSearch);
+  $("vocab-page-prev").onclick=()=>changeVocabPage(vocabPage-1);
+  $("vocab-page-next").onclick=()=>changeVocabPage(vocabPage+1);
+  $("vocab-page-select").onchange=e=>changeVocabPage(e.target.value);
   $("vocab-level").onchange = e => {
     populateLessonSelect($("vocab-lesson"), e.target.value, false);
     renderVocabList();
@@ -2964,7 +3119,25 @@ function bindEvents() {
       renderEntTopics();
     };
   });
-  $("ent-start-btn").onclick = () => {
+  $("ent-start-btn").onclick = async () => {
+    if(!state.user)return;
+    const loadId=++entLoadSerial;
+    const mode=state.ent.mode, levelAtStart=state.ent.level, topicAtStart=state.ent.topicId, uidAtStart=state.user?.uid;
+    const lessonAtStart=topicAtStart==="all"?null:levelAtStart===4?Number(topicAtStart):getTopicsForLevel(levelAtStart).findIndex(item=>item.id===topicAtStart)+1;
+    let sentenceLoadFailed=false;
+    if(["sentence","speaking"].includes(mode)){
+      const host=$("ent-content-status"), startButton=$("ent-start-btn"), loader=window.HSKContent;
+      const sameSelection=()=>loadId===entLoadSerial&&state.activePage==="game"&&state.ent.view==="setup"&&state.user?.uid===uidAtStart&&state.ent.mode===mode&&state.ent.level===levelAtStart&&state.ent.topicId===topicAtStart;
+      host.hidden=true;
+      if(!loader||!loader.ready(levelAtStart,lessonAtStart,"sentences")){
+        startButton.disabled=true;host.hidden=false;host.textContent="Đang tải câu mẫu…";
+        try{if(!loader)throw new Error("Thiếu content-loader.js");await loader.ensure(levelAtStart,lessonAtStart,"sentences");}
+        catch(err){sentenceLoadFailed=true;console.warn("Không tải được câu mẫu",err);}
+        finally{if(loadId===entLoadSerial){startButton.disabled=false;host.hidden=true;}}
+        if(!sameSelection())return;
+        if(sentenceLoadFailed&&mode==="sentence"){host.hidden=false;host.textContent="Không tải được câu mẫu. Kiểm tra mạng rồi bấm Bắt đầu lại.";return;}
+      }
+    }
     if (["writing","listening","speaking"].includes(state.ent.mode)) {
       showEntView("skills");
       if (!window.HSKSkills) {
@@ -2974,7 +3147,7 @@ function bindEvents() {
       const level=state.ent.level, topicId=state.ent.topicId;
       const lessonNumber=topicId==="all" ? null : level===4 ? Number(topicId)
         : getTopicsForLevel(level).findIndex(item=>item.id===topicId)+1;
-      const sentences=state.ent.mode==="speaking" ? (window.HSKCollectPracticeSentences?.(level,lessonNumber)||[]) : [];
+      const sentences=state.ent.mode==="speaking"&&!sentenceLoadFailed ? (window.HSKCollectPracticeSentences?.(level,lessonNumber)||[]) : [];
       window.HSKSkills.start({
         mode:state.ent.mode, words:getSelectedEntWords(), allWords:WORDS_BY_LEVEL[level], sentences,
         summary:$("ent-selected-summary").textContent, host:$("ent-skills-view"),
@@ -3168,7 +3341,18 @@ function initFontScale() {
   });
 }
 
+// Không khởi tạo đồng bộ trên bộ từ bị thiếu do lỗi tải file bắt buộc.
+function vocabularyReadyForBoot() {
+  return [1,2,3,4].every(level=>WORDS_BY_LEVEL[level].length>0)
+    && [19,20].every(lesson=>WORDS_BY_LEVEL[4].some(w=>Number(w.bai)===lesson));
+}
+
 initFontScale();
-initSelectors();
-bindEvents();
-initFirebase();
+if(vocabularyReadyForBoot()){
+  initSelectors();
+  bindEvents();
+  initFirebase();
+}else{
+  $("google-login-btn").disabled=true;
+  showAuthStatus("Chưa tải đủ dữ liệu từ vựng. Tải lại trang khi có kết nối ổn định để giữ nguyên tiến độ cũ.",true);
+}
