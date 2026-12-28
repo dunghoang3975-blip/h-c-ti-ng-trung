@@ -19,6 +19,58 @@
       reviews:isObject(raw.reviews) ? raw.reviews : {},
       daily:isObject(raw.daily) ? raw.daily : {}};
   };
+  // Thống kê chi tiết bổ sung bên trong daily v1; không đổi key lưu trữ,
+  // không suy đoán tỷ lệ đúng của dữ liệu cũ chỉ từ sổ lỗi.
+  const SKILLS = [
+    ["vocab","Từ vựng"], ["pinyin","Pinyin"], ["grammar","Ngữ pháp"],
+    ["reading","Đọc hiểu"], ["listening","Nghe hiểu / chính tả"], ["translation","Dịch"],
+    ["writing","Viết chữ Hán"], ["speaking","Nhận dạng nói"]
+  ];
+  function skillFor(kind) {
+    if (/^Nghe/.test(kind)) return "listening";
+    if (/^Dịch/.test(kind)) return "translation";
+    if (/^Pinyin/.test(kind)) return "pinyin";
+    if (/^(Ngữ pháp|Tìm lỗi sai|Sắp xếp câu)/.test(kind)) return "grammar";
+    if (/^Đọc hiểu/.test(kind)) return "reading";
+    if (/^(Ghép từ|Chọn nghĩa|Phân loại từ)/.test(kind)) return "vocab";
+    return null;
+  }
+  function addSkill(day, skill, level, correct) {
+    if (!SKILLS.some(([id])=>id===skill)) return;
+    if (!isObject(day.skills)) day.skills={};
+    if (!isObject(day.skills[skill])) day.skills[skill]={};
+    const key=[1,2,3,4].includes(Number(level)) ? String(level) : "0";
+    const entry=day.skills[skill][key] ||= {attempts:0,correct:0};
+    entry.attempts=(Number(entry.attempts)||0)+1;
+    entry.correct=(Number(entry.correct)||0)+(correct===true?1:0);
+  }
+  function skillSummary(data, keys, level="all") {
+    return SKILLS.map(([id,label])=>{
+      let attempts=0, correct=0;
+      const byLevel=[1,2,3,4].map(n=>({level:n,attempts:0,correct:0}));
+      for(const key of keys){
+        const bucket=data?.daily?.[key]?.skills?.[id];
+        if (!isObject(bucket)) continue;
+        for(const [n,value] of Object.entries(bucket)){
+          if(!isObject(value))continue;
+          const a=Math.max(0,Number(value.attempts)||0);
+          const c=Math.max(0,Math.min(a,Number(value.correct)||0));
+          if(level==="all"||String(level)===n){attempts+=a;correct+=c;}
+          const row=byLevel.find(x=>String(x.level)===n);
+          if(row){row.attempts+=a;row.correct+=c;}
+        }
+      }
+      return {id,label,attempts,correct,rate:attempts?correct/attempts:null,byLevel};
+    });
+  }
+  function reviewSchedule(review,rating) {
+    const step=Number.isInteger(review?.step)?review.step:-1;
+    let nextStep, intervalDays;
+    if(rating==="again"){nextStep=-1;intervalDays=10*MINUTE/DAY;}
+    else if(rating==="hard"){nextStep=Math.max(-1,step-1);intervalDays=Math.max(1,(Number(review?.intervalDays)||1)/2);}
+    else {nextStep=Math.min(intervals.length-1,Math.max(0,step+(rating==="easy"?2:1)));intervalDays=intervals[nextStep];}
+    return {step:nextStep,intervalDays};
+  }
   function createStudyStore(storage, now = () => Date.now()) {
     let key = "", data = empty(), dirty = false, error = "";
     function load() {
@@ -84,6 +136,7 @@
       return mutate(d => {
         const stats = daily(d,at); stats.attempts++;
         if (input.correct === true) stats.correct++;
+        addSkill(stats,skillFor(record.kind),record.level,input.correct);
         const prior = d.mistakes[id];
         if (input.correct === true) {
           if (prior) {
@@ -103,18 +156,11 @@
       return mutate(d => {
         seed(d,id,at);
         const r = d.reviews[id];
-        const step = Number.isInteger(r.step) ? r.step : -1;
-        let interval;
-        if (rating === "again") {
-          r.step = -1; interval = 10 * MINUTE / DAY; r.lapses = (r.lapses||0)+1;
-        } else if (rating === "hard") {
-          r.step = Math.max(-1,step-1); interval = Math.max(1, (r.intervalDays||1)/2);
-        } else {
-          r.step = Math.min(intervals.length-1, Math.max(0,step+(rating === "easy" ? 2 : 1)));
-          interval = intervals[r.step];
-        }
-        r.intervalDays = interval;
-        r.dueAt = at + interval * DAY;
+        const next=reviewSchedule(r,rating);
+        r.step=next.step;
+        r.intervalDays=next.intervalDays;
+        if(rating==="again")r.lapses=(r.lapses||0)+1;
+        r.dueAt=at+next.intervalDays*DAY;
         r.lastReviewAt = at;
         daily(d,at).reviews++;
       });
@@ -145,6 +191,10 @@
         return mutate(d => { const at = now(); if (value) seed(d,id,at+DAY); else flag(d,id,at); });
       },
       record, rateWord,
+      previewRating(id,rating) {
+        if(!id||!["again","hard","good","easy"].includes(rating))return null;
+        return reviewSchedule(load().reviews[id],rating).intervalDays;
+      },
       // Đếm kỹ năng riêng, không đánh đồng tự đối chiếu/ASR với đáp án đúng-sai.
       recordSkill(kind, result = {}) {
         if (!["writing","speaking"].includes(kind)) return false;
@@ -156,10 +206,12 @@
             if (result.checked === true) {
               add("writingChecked");
               add("writingMistakes", Math.max(0, Math.floor(Number(result.mistakes) || 0)));
+              addSkill(stats,"writing",result.level,Number(result.mistakes)===0);
             }
           } else {
             add("speakingAttempts");
             if (result.matched === true) add("speakingMatches");
+            addSkill(stats,"speaking",result.level,result.matched===true);
           }
         });
       },
@@ -179,4 +231,5 @@
   try { storage = root.localStorage; } catch (_) {}
   root.HSKStudy = createStudyStore(storage);
   root.HSKStudyCreate = createStudyStore;
+  root.HSKStudyAnalytics={skillFor,skillSummary,reviewSchedule};
 })(window);
