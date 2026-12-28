@@ -273,13 +273,16 @@ function startSentenceGame(config) {
   const sentences = collectSentencesForSelection(config.level, config.lessonNumber)
     .filter(item => item.zh && item.py);
   const hasVietnamese = sentences.some(item => item.vi && item.vi.trim());
+  const extraSentences = (window.HSKExtraTranslations?.[config.level] || []).filter(item=>item.zh&&item.py&&item.vi);
+  const useExtra = Boolean(extraSentences.length && (config.extraOnly || !sentences.length));
 
   sentenceGame = {
     ...config,
     allSentences: sentences,
-    sentences,
-    hasVietnamese,
-    mode: "han-py", // "han-py" | "vi-zh"
+    sentences: useExtra?extraSentences:sentences,
+    extraSentences, hasVietnamese,
+    source:useExtra?"extra":"lesson",
+    mode: useExtra?"vi-zh":"han-py", // "han-py" | "vi-zh"
     index: 0,
     correctCount: 0,
     toneWarnCount: 0,
@@ -289,7 +292,7 @@ function startSentenceGame(config) {
     finished: false
   };
 
-  if (!sentences.length) {
+  if (!sentenceGame.sentences.length) {
     renderSentenceEmpty();
     return;
   }
@@ -326,30 +329,27 @@ function renderSentenceQuestion() {
   };
   topbar.append(back, sentEl("div", "ink-badge", game.summary));
 
-  // Bộ chọn 2 chế độ: Hán → Pinyin / Việt → Trung
+  // Giữ hai chế độ giáo trình cũ, thêm bộ câu tự soạn theo cấp độc lập.
   const modeBar = sentEl("div", "sentence-mode-bar");
-  const btnHanPy = sentBtn("Hán → Pinyin", game.mode === "han-py" ? "primary" : "");
-  btnHanPy.onclick = () => {
-    if (game.mode === "han-py") return;
-    game.mode = "han-py";
-    restartCurrentSentenceMode();
-  };
-  const btnViZh = sentBtn("Việt → Trung", game.mode === "vi-zh" ? "primary" : "");
-  btnViZh.disabled = !game.hasVietnamese;
-  if (!game.hasVietnamese) {
-    btnViZh.title = "Bài này chưa có câu dịch Việt–Trung căn chỉnh được";
+  function modeButton(label,mode,source,available) {
+    const active=game.mode===mode&&game.source===source;
+    const b=sentBtn(label,active?"primary":"");
+    b.disabled=!available;
+    b.setAttribute("aria-pressed",String(active));
+    b.onclick=()=>{
+      if(active||!available)return;
+      game.mode=mode;game.source=source;restartCurrentSentenceMode();
+    };
+    return b;
   }
-  btnViZh.onclick = () => {
-    if (!game.hasVietnamese || game.mode === "vi-zh") return;
-    game.mode = "vi-zh";
-    restartCurrentSentenceMode();
-  };
-  modeBar.append(btnHanPy, btnViZh);
-  if (!game.hasVietnamese) {
-    modeBar.appendChild(
-      sentEl("span", "sentence-mode-note", "Bài này chưa có câu dịch Việt–Trung căn chỉnh được; có thể luyện Hán → Pinyin.")
-    );
-  }
+  modeBar.append(
+    modeButton("Hán → Pinyin","han-py","lesson",Boolean(game.allSentences.length)),
+    modeButton("Việt → Trung · giáo trình","vi-zh","lesson",game.hasVietnamese),
+    modeButton("Việt → Trung · bổ sung","vi-zh","extra",Boolean(game.extraSentences.length))
+  );
+  if(game.source==="extra")modeBar.appendChild(sentEl("p","sentence-mode-note","12 câu tự soạn theo độ khó tăng dần của cấp đã chọn, độc lập với bài giáo trình."));
+  else if(!game.hasVietnamese)modeBar.appendChild(sentEl("p","sentence-mode-note","Bài này chưa có bản dịch căn chỉnh; hãy chọn bộ câu bổ sung để luyện Việt → Trung."));
+  if(game.mode==="vi-zh")modeBar.appendChild(sentEl("p","sentence-mode-note","Chấm theo đáp án mẫu và các biến thể đã biết. Câu khác đúng ngữ nghĩa có thể chưa được nhận diện."));
 
   const hud = sentEl("div", "meaning-hud");
   hud.append(
@@ -411,24 +411,28 @@ function renderSentenceQuestion() {
 
 function restartCurrentSentenceMode() {
   const game = sentenceGame;
-  game.sentences = game.mode === "vi-zh" ? game.allSentences.filter(item => item.vi) : game.allSentences;
+  game.sentences = game.source==="extra"?game.extraSentences:game.mode === "vi-zh" ? game.allSentences.filter(item => item.vi) : game.allSentences;
   game.index = 0;
   game.correctCount = 0;
   game.toneWarnCount = 0;
   game.wrongItems = [];
-  renderSentenceQuestion();
+  if(game.sentences.length)renderSentenceQuestion();else renderSentenceEmpty();
 }
 
 function checkSentenceAnswer() {
   const game = sentenceGame;
   if (!game || game.submitted) return;
   const item = game.sentences[game.index];
+  if(!game.input.value.trim()){
+    game.feedback.textContent="Hãy nhập đáp án trước khi kiểm tra.";
+    return;
+  }
   const grade = gradeSentenceAnswer(game.input.value, item, game.mode);
   const hanPy = game.mode === "han-py";
   window.HSKStudy?.record({kind:hanPy ? "Pinyin câu" : "Dịch Việt → Trung",level:game.level,
     prompt:hanPy ? item.zh : item.vi,expected:hanPy ? item.py : item.zh,actual:game.input.value,
     pinyin:item.py,accepted:item.zhAlternatives,answerType:hanPy ? "sentence-pinyin" : "sentence-hanzi",correct:grade===2,
-    explanation:grade===1 ? "Đúng âm tiết, cần sửa thanh điệu." : ""});
+    explanation:grade===1 ? "Đúng âm tiết, cần sửa thanh điệu." : (item.explanation||"")});
 
   game.submitted = true;
   game.input.disabled = true;
@@ -465,6 +469,8 @@ function checkSentenceAnswer() {
   if (item.vi) {
     detail.appendChild(sentEl("div", "sentence-fb-vi", `Nghĩa: ${item.vi}`));
   }
+  if(item.explanation)detail.appendChild(sentEl("div","sentence-fb-vi","Ngữ pháp: "+item.explanation));
+  if(item.zhAlternatives?.length)detail.appendChild(sentEl("div","sentence-fb-vi","Biến thể chấp nhận: "+item.zhAlternatives.join(" / ")));
   game.feedback.appendChild(detail);
 
   if (game.nextButton) {
@@ -553,7 +559,7 @@ function renderSentenceResult() {
   [
     ["Số câu đúng", `${game.correctCount}/${game.sentences.length}`],
     ["Cần chú ý thanh điệu", String(game.toneWarnCount)],
-    ["Chế độ", game.mode === "han-py" ? "Hán → Pinyin" : "Việt → Trung"]
+    ["Chế độ", game.mode === "han-py" ? "Hán → Pinyin" : game.source==="extra"?"Việt → Trung · bổ sung":"Việt → Trung"]
   ].forEach(([label, value]) => {
     const box = sentEl("div", "meaning-result-box");
     box.append(
