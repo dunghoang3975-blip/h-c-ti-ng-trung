@@ -115,3 +115,12 @@ Manifest sản xuất được dùng trong kiểm thử HSK4. Kiểm tra đủ 2
 - Không sửa nội dung HSK cũ, cấu hình Firebase, mã đồng bộ known hoặc nền giao diện. Tiến độ chi tiết vẫn lưu cục bộ như trước.
 
 Kiểm thử mới: `node kiem-tra-hoc-thong-minh.cjs` kiểm tra dữ liệu v1, thống kê/gợi ý, SRS, 48 câu dịch, nghe chính tả, sổ lỗi và phân tách UID. Chạy lại các test cũ về đồng bộ, ID, toàn bộ HSK3/HSK4, dashboard, kỹ năng, lỗi và hiệu suất. DOM, TTS, ASR và Hanzi Writer được mô phỏng; chưa thử micrô thật hoặc tài khoản thật.
+
+## Giai đoạn 7 — Thi thử HSK 3.0
+
+- Thêm mục Thi thử HSK trên sidebar và menu nhanh mobile; không sửa dữ liệu giáo trình, ID từ, chức năng học cũ hoặc quy tắc Firebase.
+- Ưu tiên nguồn CTI chính thức: cổng trải nghiệm quốc tế và liên kết gói Sample Questions trên trang https://www.chinesetest.cn/hsk?lang=en. Không sao chép đề/âm thanh gốc vào repo; chưa xác minh được quyền tái phân phối hoặc từng đề thi đã sử dụng trong kỳ thi thật. Liên kết ngoài có thể yêu cầu điều kiện truy cập do CTI quy định. Kết quả CTI chỉ ghi tự nhập, không xác minh hay đồng bộ tự động.
+- Đề mô phỏng 01 HSK 1/2/3/4: 40/60/70/70 = 240 câu nguyên gốc, cấu trúc số lượng nhóm và thời gian 35/55/78/80 phút tham chiếu https://www.chinesetest.cn/HSK/1, /HSK/2, /HSK/3, /HSK/4 (đối chiếu 29/12/2026). Dạng bài tự soạn có chuyển thể văn bản, không có hình ảnh đề thật; nghe bằng Speech Synthesis zh-CN, yêu cầu giọng Trung trên thiết bị và cho phép nghe lại. Không khẳng định tương đương độ khó, toàn bộ dạng câu, quy trình thi thật hoặc kết quả CTI.
+- Một bài đang làm mỗi tài khoản; deadline theo thời gian thực kể cả khi rời trang/tải lại, hết giờ nộp khi đang thi hoặc khi mở lại. Đánh dấu câu đã làm, chuyển câu, xóa đáp án, nộp, xem lại lời nghe/đáp án; dữ liệu chỉ lưu trong localStorage key độc lập `hsk.mock.v1:<uid>` (UID được URL-encode). Tối đa 20 kết quả mỗi tài khoản trên thiết bị. Không ghi known, SRS hoặc Firestore.
+- Chỉ báo số câu khớp đáp án tự động theo phần và gợi ý kỹ năng; câu viết có thể có đáp án đúng ngoài mẫu, đề viết mở tự đối chiếu bài tham khảo, không quy đổi điểm CTI. Không dùng AI/API trả phí.
+- Chạy `node kiem-tra-thi-thu.cjs` sau khi chỉnh đề hoặc logic thi thử. Các kiểm thử hồi quy cũ vẫn áp dụng.
