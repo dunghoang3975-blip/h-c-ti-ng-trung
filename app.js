@@ -7,7 +7,8 @@ const PAGE_TITLES = {
   game: "Giải trí",
   decks: "Bộ từ vựng",
   summary: "Tổng hợp",
-  shop: "Cửa hàng"
+  shop: "Cửa hàng",
+  mock: "Thi thử HSK"
 };
 
 const TOPICS_MAP = typeof TOPIC_NAMES !== "undefined" ? TOPIC_NAMES : {};
@@ -588,6 +589,7 @@ function navigate(page) {
   if (state.activePage === "summary" && page !== "summary") {
     window.HSKDashboard?.reset();
   }
+  if (state.activePage === "mock" && page !== "mock") window.HSKMock?.leave();
   state.activePage = page;
 
   if (page !== "game") {
@@ -617,6 +619,7 @@ function navigate(page) {
   $("page-vocab").hidden = page !== "vocab";
   $("page-game").hidden = page !== "game";
   $("page-summary").hidden = page !== "summary";
+  $("page-mock").hidden = page !== "mock";
   $("page-coming").hidden = !["decks", "shop"].includes(page);
 
   setSidebarOpen(false);
@@ -641,7 +644,26 @@ function navigate(page) {
       }
     });
   }
+  if (page === "mock") openMockPage();
   syncLessonVocabTheme();
+}
+
+// Tải đề thi riêng khi mở lần đầu, không tăng ngân sách JS khởi động.
+async function openMockPage() {
+  const uid=state.user?.uid, host=$("mock-root");
+  if (!uid) return;
+  if (window.HSKMock && window.HSKMockData) { window.HSKMock.open(host,uid); return; }
+  host.textContent="Đang tải đề thi thử…";
+  const valid=()=>state.user?.uid===uid&&state.activePage==="mock";
+  try {
+    await window.HSKContent.ensure(0,null,"mock");
+    if(valid()) window.HSKMock.open(host,uid);
+  } catch {
+    if(valid()){
+      host.textContent="Không tải được đề thi. ";
+      const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openMockPage;host.append(retry);
+    }
+  }
 }
 
 // Mở đúng khu luyện tập từ đề xuất/thống kê, giữ luồng chọn bài cũ.
@@ -2773,6 +2795,7 @@ function markStudyActivity() {
 // ---------- Auth & Boot ----------
 async function handleSignedIn(user) {
   if (state.user && state.user.uid !== user.uid) {
+    window.HSKMock?.reset();
     lessonLoadSerial++;lessonRenderKey="";
     cancelEntContentLoad();
     window.HSKSkills?.stop();
@@ -2798,6 +2821,7 @@ async function handleSignedIn(user) {
 }
 
 function handleSignedOut() {
+  window.HSKMock?.reset();
   lessonLoadSerial++;lessonRenderKey="";lessonRenderContext=null;lessonRenderedTabs.clear();
   Object.values(lessonContentIds).forEach(id=>$(id).replaceChildren());
   cancelEntContentLoad();
