@@ -3535,3 +3535,242 @@ body.lesson-vocab-mode .app-shell > .main-content {
     width: auto;
   }
 }
+
+/* ---------- Làm mới giao diện: giữ nguyên ảnh nền và bố cục học ---------- */
+/* Chỉ đổi giao diện tối; tab Từ mới nền kem giữ nguyên bảng màu riêng. */
+body:not(.lesson-vocab-mode) {
+  --card: rgba(35, 43, 55, .94);
+  --surface: rgba(255, 244, 228, .095);
+  --ink: #fff6e9;
+  --muted: #d8dce4;
+  --title-red: #ffcfbd;
+  --label-gold: #f4d797;
+  --accent: #ff9c88;
+  --accent-soft: rgba(255, 156, 136, .15);
+  --ok: #9de2bc;
+  --ok-soft: rgba(157, 226, 188, .16);
+  --line: rgba(241, 229, 209, .22);
+  --line-dashed: rgba(241, 229, 209, .27);
+  --shadow: 0 8px 22px rgba(9, 13, 20, .24);
+  --radius-card: 18px;
+  --ui-panel: linear-gradient(145deg, rgba(60, 57, 63, .96), rgba(33, 41, 53, .94));
+  --ui-header: linear-gradient(110deg, rgba(53, 43, 49, .94), rgba(30, 39, 51, .90));
+}
+
+/* Cùng tệp ảnh, chỉ giảm lớp phủ tối. Không thay cơ chế chọn ảnh trên mobile. */
+body .auth-screen {
+  background-image: linear-gradient(rgba(7,10,15,.14), rgba(7,10,15,.20)), url("images/bg-login.png");
+}
+body:not(.lesson-vocab-mode) .app-shell {
+  background-image: linear-gradient(rgba(15,13,11,.13), rgba(15,13,11,.20)), url("images/bg-dashboard.png");
+}
+body:not(.lesson-vocab-mode) .auth-card {
+  background: var(--ui-header);
+  border-color: rgba(244, 215, 151, .40);
+  border-radius: 24px;
+  box-shadow: 0 16px 44px rgba(12, 16, 24, .35), inset 0 1px 0 rgba(255,255,255,.09);
+}
+body:not(.lesson-vocab-mode) .google-btn {
+  background: #fff5e7;
+  color: #28252a;
+  border-color: #f4d797;
+}
+body:not(.lesson-vocab-mode) .google-btn:hover {
+  background: #ffe7c8;
+  color: #28252a;
+}
+
+/* Thanh điều hướng sáng hơn nhưng vẫn là nền tối. */
+body:not(.lesson-vocab-mode) .sidebar {
+  background: linear-gradient(166deg, rgba(38, 43, 53, .97), rgba(26, 32, 42, .96));
+  border-right-color: rgba(244, 215, 151, .24);
+}
+body:not(.lesson-vocab-mode) .brand-mark {
+  background: linear-gradient(135deg, #f7c18a, #f58c80);
+  color: #422725;
+  box-shadow: 0 3px 12px rgba(246, 153, 125, .20);
+}
+body:not(.lesson-vocab-mode) .brand { color: #fff1dd; }
+body:not(.lesson-vocab-mode) .user-box {
+  background: rgba(255, 244, 228, .065);
+  border-color: rgba(244, 215, 151, .22);
+}
+body:not(.lesson-vocab-mode) .avatar { color: #2a1c20; }
+body:not(.lesson-vocab-mode) .nav-item {
+  color: var(--ink);
+  border-radius: 12px;
+}
+body:not(.lesson-vocab-mode) .nav-item.active {
+  background: linear-gradient(105deg, rgba(255, 156, 136, .24), rgba(255, 156, 136, .07));
+  border-color: rgba(255, 156, 136, .52);
+  color: #ffe1ca;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+body:not(.lesson-vocab-mode) .nav-item:hover:not(.active) {
+  background-color: rgba(255, 244, 228, .085);
+}
+
+/* Tiêu đề dễ đọc trên ảnh nền, không che toàn bộ ảnh. */
+body:not(.lesson-vocab-mode) .page-header {
+  padding: 18px 20px;
+  background: var(--ui-header);
+  border: 1px solid rgba(244, 215, 151, .24);
+  border-left: 3px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+body:not(.lesson-vocab-mode) .page-header h1 { color: #fff1dc; }
+
+body:not(.lesson-vocab-mode) .hsk-groups { gap: 24px; }
+body:not(.lesson-vocab-mode) .hsk-group-head {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(244, 215, 151, .22);
+  border-radius: 14px;
+  background: var(--ui-header);
+}
+body:not(.lesson-vocab-mode) .group-icon {
+  color: #ffe2c1;
+  background: rgba(255, 156, 136, .17);
+  border-color: rgba(255, 156, 136, .34);
+}
+body:not(.lesson-vocab-mode) .group-title { color: #fff1dc; }
+body:not(.lesson-vocab-mode) .group-range {
+  background: rgba(244, 215, 151, .12);
+  color: var(--label-gold);
+}
+body:not(.lesson-vocab-mode) .hsk-group {
+  --level-accent: #f5b18e;
+}
+body:not(.lesson-vocab-mode) .hsk-group:nth-child(2) { --level-accent: #f4d797; }
+body:not(.lesson-vocab-mode) .hsk-group:nth-child(3) { --level-accent: #a8ddd1; }
+body:not(.lesson-vocab-mode) .hsk-group .group-icon {
+  color: var(--level-accent);
+  border-color: var(--level-accent);
+}
+body:not(.lesson-vocab-mode) .hsk-card {
+  background: var(--ui-panel);
+  border-color: rgba(244, 215, 151, .23);
+  border-radius: 18px;
+}
+body:not(.lesson-vocab-mode) .hsk-card.is-active {
+  border-top: 3px solid var(--level-accent, var(--accent));
+}
+body:not(.lesson-vocab-mode) .hsk-card.is-active:hover {
+  border-color: var(--level-accent, var(--accent));
+  box-shadow: 0 10px 24px rgba(12, 16, 24, .32);
+}
+body:not(.lesson-vocab-mode) .hsk-card.is-soon {
+  background: rgba(35, 43, 55, .88);
+  border-color: var(--line-dashed);
+  opacity: 1;
+}
+body:not(.lesson-vocab-mode) .hsk-card-title { color: #fff1dc; }
+body:not(.lesson-vocab-mode) .hsk-tier-label,
+body:not(.lesson-vocab-mode) .hsk-card-link { color: var(--level-accent, var(--label-gold)); }
+body:not(.lesson-vocab-mode) .hsk-card-desc {
+  display: block;
+  overflow: visible;
+}
+body:not(.lesson-vocab-mode) .book-cover.is-empty { display: none; }
+
+/* Nội dung học và trạng thái đúng/sai vẫn dùng ngữ nghĩa màu hiện có. */
+body:not(.lesson-vocab-mode) .roadmap-item,
+body:not(.lesson-vocab-mode) .topic-word-card,
+body:not(.lesson-vocab-mode) .vocab-item,
+body:not(.lesson-vocab-mode) .card:not(.ink-flashcard),
+body:not(.lesson-vocab-mode) .study-card,
+body:not(.lesson-vocab-mode) .modal-card {
+  background: var(--ui-panel);
+}
+body:not(.lesson-vocab-mode) .card:not(.ink-flashcard) .han { color: #fff1dc; }
+body:not(.lesson-vocab-mode) .roadmap-code,
+body:not(.lesson-vocab-mode) .roadmap-count { color: var(--label-gold); }
+body:not(.lesson-vocab-mode) .reading-card,
+body:not(.lesson-vocab-mode) .grammar-point-card {
+  background: var(--card);
+  border-color: rgba(244, 215, 151, .29);
+  border-radius: 16px;
+}
+body:not(.lesson-vocab-mode) .reading-block {
+  background: rgba(255, 244, 228, .065);
+  border: 1px solid rgba(255, 244, 228, .075);
+}
+body:not(.lesson-vocab-mode) .reading-pinyin-text { color: #e9d9bb; }
+body:not(.lesson-vocab-mode) .lesson-tab {
+  border-color: rgba(244, 215, 151, .40);
+  background: rgba(35, 43, 55, .94);
+  border-radius: 11px;
+}
+body:not(.lesson-vocab-mode) .lesson-tab.active,
+body:not(.lesson-vocab-mode) .hsk4-part-btn.active {
+  background: #f5b599;
+  border-color: #f5b599;
+  color: #392428;
+}
+body:not(.lesson-vocab-mode) button.main {
+  background: #f5b599;
+  border-color: #f5b599;
+  color: #392428;
+}
+body:not(.lesson-vocab-mode) button.main:hover:not(:disabled) {
+  background: #ffd0af;
+  border-color: #ffd0af;
+}
+body:not(.lesson-vocab-mode) .study-metric {
+  border-top: 2px solid rgba(244, 215, 151, .60);
+}
+body:not(.lesson-vocab-mode) .study-value { color: var(--label-gold); font-weight: 700; }
+
+/* Vẫn là thủy mặc, dùng màu mực sáng hơn và đỏ son/vàng đồng. */
+body:not(.lesson-vocab-mode) .ink-arena {
+  --ink-bg: #26303b;
+  --ink-bg-2: #313746;
+  --ink-card: rgba(255, 248, 232, .085);
+  --ink-card-hover: rgba(255, 248, 232, .13);
+  --ink-border: rgba(244, 215, 151, .36);
+  --ink-cream: #fff2df;
+  --ink-muted: #ddd2c1;
+  --ink-gold: #f4d797;
+  --ink-jade: #a8ddd1;
+  border-radius: 18px;
+}
+body:not(.lesson-vocab-mode) .ent-mode-card {
+  background: linear-gradient(145deg, rgba(255, 230, 199, .11), rgba(255, 248, 232, .055));
+  border-radius: 14px;
+}
+body:not(.lesson-vocab-mode) .ent-mode-card:hover { border-color: var(--ink-gold); }
+body:not(.lesson-vocab-mode) .ent-seal { border-radius: 10px; }
+body:not(.lesson-vocab-mode) .seal-btn.primary { background: #a92e29; color: #fff8ee; }
+body:not(.lesson-vocab-mode) .seal-btn.primary:hover:not(:disabled) { background: #bb3932; }
+
+/* Không thay kích thước vùng chạm, mobile nav hoặc tối ưu tải hiện có. */
+@media (max-width: 859px) {
+  body .auth-screen {
+    background-image: linear-gradient(rgba(7,10,15,.14), rgba(7,10,15,.20)), url("nen-dang-nhap.svg");
+  }
+  body:not(.lesson-vocab-mode) .app-shell {
+    background-image: linear-gradient(rgba(15,13,11,.13), rgba(15,13,11,.20)), url("nen-sau-dang-nhap.svg");
+  }
+  body:not(.lesson-vocab-mode) .mobile-bar,
+  body:not(.lesson-vocab-mode) .mobile-nav {
+    background: #29313e;
+    border-color: rgba(244, 215, 151, .24);
+  }
+  body:not(.lesson-vocab-mode) .mobile-nav-btn.active {
+    background: rgba(255, 156, 136, .20);
+    color: #ffe1ca;
+    border-color: rgba(255, 156, 136, .52);
+  }
+  body:not(.lesson-vocab-mode) .page-header { padding: 14px; }
+  body:not(.lesson-vocab-mode) .hsk-group-head { padding: 10px; }
+}
+@media (prefers-reduced-data: reduce) {
+  body .auth-screen { background-image: url("nen-dang-nhap.svg"); }
+  body:not(.lesson-vocab-mode) .app-shell { background-image: url("nen-sau-dang-nhap.svg"); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.lesson-vocab-mode) .hsk-card,
+  body:not(.lesson-vocab-mode) .nav-item { transition: none; }
+  body:not(.lesson-vocab-mode) .hsk-card.is-active:hover { transform: none; }
+}
