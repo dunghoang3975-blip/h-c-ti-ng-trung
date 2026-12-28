@@ -96,3 +96,10 @@ node kiem-tra-hieu-suat.cjs
 node kiem-tra-hsk4.cjs
 ```
 Manifest sản xuất được dùng trong kiểm thử HSK4. Kiểm tra đủ 20 bài, 60/60 phần 30/20/20 và âm thanh, 2.588 ID, tất cả từ truy cập được trên 54 trang, lọc/đếm giống trước, không mất known, script chỉ tải một lần, xử lý retry/thay tab/chuyển bài, drawer và canvas mô phỏng. Các bộ kiểm tra giai đoạn 1–3 vẫn đạt. Đã đối chiếu Git blob SHA của toàn bộ file dữ liệu HSK có sẵn được nạp trong kiểm thử và các file tiến độ/Firebase với commit trước; nội dung HSK và dữ liệu tiến độ không bị chỉnh. Chưa kiểm thử bố cục thực tế trên Chromium/điện thoại hay tài khoản Google thật: môi trường có Playwright nhưng thiếu binary Chromium chạy được. Các quy tắc responsive được kiểm tra cấu trúc/mô phỏng, cần dùng thử trên thiết bị thật.
+
+## Bổ sung luyện tập HSK3 bài 7–9
+
+- File bài 7–9 không có trong lịch sử nhánh main theo truy vấn lịch sử đường dẫn; biên soạn nội dung luyện mới dựa trên chủ đề, từ vựng và điểm ngữ pháp của ba bài có sẵn, không sửa tài liệu cũ.
+- Theo đúng cấu trúc bài 10–12: mỗi bài 10 câu nghe có đoạn nghe/Pinyin/nghĩa, 10 câu ngữ pháp và 7 câu đọc hiểu có đoạn đọc/Pinyin. Tổng 81 câu, mỗi câu 4 lựa chọn, giải thích tiếng Việt, chấm ngay dưới câu hỏi. Nút nghe sử dụng cơ chế TTS HSK3 hiện có.
+- Nạp file mới trước app.js để lộ trình đủ 18 bài HSK3. Không thay đổi app.js, từ vựng, đọc/ngữ pháp/bài tập các bài khác hoặc cơ chế lưu tiến độ, Firebase. Tổng 2.588 từ; dung lượng JS tham chiếu lúc khởi động vẫn dưới 1 MB chưa nén.
+- Chạy `node kiem-tra-hsk3.cjs` và 9 bộ kiểm thử hồi quy cũ: đúng số câu, lựa chọn/đáp án, phản hồi, thống kê, ghi sổ lỗi lần đầu, TTS mô phỏng, giữ đáp án khi đổi tab, bảo toàn known và trạng thái bài khác. Cả 60 phần HSK4 tiếp tục đạt kiểm thử. Chưa nghe thử giọng đọc thật trên thiết bị của người dùng.

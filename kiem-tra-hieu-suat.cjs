@@ -37,7 +37,7 @@ const eager=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>decodeURI(m[
 const bytes=eager.reduce((n,f)=>n+fs.statSync(path.join(__dirname,f)).size,0);
 assert(bytes<1000000,'Budget JS ban đầu dưới 1 MB chưa nén');
 assert.deepEqual(eager.filter(f=>/^hsk4-luyentap-bo-sung/.test(f)),['hsk4-luyentap-bo-sung-bai19.js','hsk4-luyentap-bo-sung-bai20.js']);
-assert(!eager.includes('luyentap-hsk3-bai7-9.js'));
+assert.equal(eager.filter(f=>f==='luyentap-hsk3-bai7-9.js').length,1);
 assert(eager.indexOf('content-loader.js')<eager.indexOf('app.js'));
 // Only evaluate initial vocabulary, roadmap titles and the loader, as in browser startup.
 for(const f of eager.filter(f=>/^hsk[1-4]\.js$|^hsk4-luyentap-bo-sung-bai(?:19|20)\.js$|^luyentap-hsk3-|^chuyen-de\.js$|^content-loader\.js$/.test(f)))run(read(f));
