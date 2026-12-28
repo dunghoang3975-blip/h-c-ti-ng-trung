@@ -633,7 +633,7 @@ function navigate(page) {
   }
   if (page === "summary") {
     window.HSKDashboard?.render($("study-dashboard"), {
-      uid:state.user.uid, words:ALL_WORDS, isKnown, store:window.HSKStudy, speak,
+      uid:state.user.uid, words:ALL_WORDS, isKnown, store:window.HSKStudy, speak, onPractice:openStudyPractice,
       stopAudio:()=>window.speechSynthesis?.cancel(),
       pauseAudio:()=>{
         const speech=window.speechSynthesis;
@@ -642,6 +642,25 @@ function navigate(page) {
     });
   }
   syncLessonVocabTheme();
+}
+
+// Mở đúng khu luyện tập từ đề xuất/thống kê, giữ luồng chọn bài cũ.
+function openStudyPractice(skill, level) {
+  if(!state.user)return;
+  const lv=[1,2,3,4].includes(Number(level))?Number(level):1;
+  if(skill==="reading"){
+    state.roadmapLevel=lv;state.homeView="roadmap";navigate("home");return;
+  }
+  if(skill==="grammar"){
+    state.ent.mode="grammar";state.ent.view="grammar";navigate("game");
+    if(typeof window.startGrammarHub==="function")window.startGrammarHub({host:$("ent-grammar-view"),onBack:()=>showEntView("mode")});
+    return;
+  }
+  const mode={vocab:"meaning",pinyin:"pinyin",listening:"listening",translation:"translation",writing:"writing",speaking:"speaking"}[skill];
+  if(!mode)return;
+  state.ent.mode=mode;state.ent.level=lv;state.ent.topicId="all";state.ent.view="setup";
+  document.querySelectorAll(".ent-level-btn").forEach(btn=>btn.classList.toggle("active",Number(btn.dataset.level)===lv));
+  navigate("game");
 }
 
 function syncLessonVocabTheme() {
@@ -2241,9 +2260,10 @@ function showEntView(view) {
       pinyin: "Gõ Pinyin",
       sort: "Xếp từ vào nhóm",
       sentence: "Dịch từng câu",
+      translation: "Dịch Việt → Trung · bộ bổ sung",
       writing: "Luyện viết chữ Hán",
-      listening: "Luyện nghe",
-      speaking: "Luyện nói"
+      listening: "Luyện nghe và chép chính tả",
+      speaking: "Luyện phát âm"
     }[state.ent.mode] || "Giải trí";
     renderEntTopics();
   } else if (view === "flash") {
@@ -2673,10 +2693,10 @@ function renderEntTopics() {
   const level = state.ent.level;
   const topics = getTopicsForLevel(level);
   const allWords = WORDS_BY_LEVEL[level] || [];
-  const choices = [
-    { id: "all", title: "Tất cả", count: allWords.length },
-    ...topics
-  ];
+  const translationOnly=state.ent.mode==="translation";
+  const choices = translationOnly
+    ? [{id:"all",title:"Bộ câu bổ sung",count:window.HSKExtraTranslations?.[level]?.length||0}]
+    : [{ id: "all", title: "Tất cả", count: allWords.length }, ...topics];
   const grid = $("ent-topic-grid");
   grid.replaceChildren();
 
@@ -2700,12 +2720,12 @@ function renderEntTopics() {
     const title = document.createElement("div");
     title.className = "roadmap-title";
     title.textContent = topic.id === "all"
-      ? "Tất cả bài"
+      ? (translationOnly?"Câu luyện dịch tự soạn":"Tất cả bài")
       : level === 4 ? topic.title : `Bài ${index}: ${topic.title}`;
 
     const count = document.createElement("div");
     count.className = "roadmap-count";
-    count.textContent = `${topic.count} từ`;
+    count.textContent = translationOnly?`${topic.count} câu`:`${topic.count} từ`;
 
     left.append(code, title);
     if (topic.subtitle) {
@@ -2729,7 +2749,9 @@ function renderEntTopics() {
     : level === 4
       ? `Quyển ${selected.volume} · Bài ${String(selected.id).padStart(2, "0")}: ${selected.title}`
       : `Bài ${selectedIndex}: ${selected.title}`;
-  $("ent-selected-summary").textContent = `${levelDisplayName(level)} · ${selectedLabel} · ${selected.count} từ`;
+  $("ent-selected-summary").textContent = translationOnly
+    ? `${levelDisplayName(level)} · Bộ câu bổ sung · ${selected.count} câu`
+    : `${levelDisplayName(level)} · ${selectedLabel} · ${selected.count} từ`;
 }
 
 // Ước tính thời gian hoạt động: tab nhìn thấy, tối đa 90 giây từ lần tương tác cuối.
@@ -3096,6 +3118,11 @@ function bindEvents() {
     });
     showEntView("setup");
   };
+  $("ent-choose-translation").onclick=()=>{
+    state.ent.mode="translation";state.ent.level=1;state.ent.topicId="all";
+    document.querySelectorAll(".ent-level-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.level==="1"));
+    showEntView("setup");
+  };
   for (const mode of ["writing","listening","speaking"]) {
     $("ent-choose-"+mode).onclick = () => {
       state.ent.mode = mode;
@@ -3125,7 +3152,7 @@ function bindEvents() {
     const mode=state.ent.mode, levelAtStart=state.ent.level, topicAtStart=state.ent.topicId, uidAtStart=state.user?.uid;
     const lessonAtStart=topicAtStart==="all"?null:levelAtStart===4?Number(topicAtStart):getTopicsForLevel(levelAtStart).findIndex(item=>item.id===topicAtStart)+1;
     let sentenceLoadFailed=false;
-    if(["sentence","speaking"].includes(mode)){
+    if(["sentence","speaking","listening"].includes(mode)){
       const host=$("ent-content-status"), startButton=$("ent-start-btn"), loader=window.HSKContent;
       const sameSelection=()=>loadId===entLoadSerial&&state.activePage==="game"&&state.ent.view==="setup"&&state.user?.uid===uidAtStart&&state.ent.mode===mode&&state.ent.level===levelAtStart&&state.ent.topicId===topicAtStart;
       host.hidden=true;
@@ -3147,10 +3174,14 @@ function bindEvents() {
       const level=state.ent.level, topicId=state.ent.topicId;
       const lessonNumber=topicId==="all" ? null : level===4 ? Number(topicId)
         : getTopicsForLevel(level).findIndex(item=>item.id===topicId)+1;
-      const sentences=state.ent.mode==="speaking"&&!sentenceLoadFailed ? (window.HSKCollectPracticeSentences?.(level,lessonNumber)||[]) : [];
+      const useSentences=["speaking","listening"].includes(state.ent.mode);
+      let sentences=useSentences&&!sentenceLoadFailed ? (window.HSKCollectPracticeSentences?.(level,lessonNumber)||[]) : [];
+      const supplemental=useSentences&&!sentences.length&&topicId==="all";
+      if(supplemental)sentences=window.HSKExtraTranslations?.[level]||[];
       window.HSKSkills.start({
-        mode:state.ent.mode, words:getSelectedEntWords(), allWords:WORDS_BY_LEVEL[level], sentences,
-        summary:$("ent-selected-summary").textContent, host:$("ent-skills-view"),
+        mode:state.ent.mode, words:getSelectedEntWords(), allWords:WORDS_BY_LEVEL[level], sentences, level,
+        listeningSource:"sentences",
+        summary:$("ent-selected-summary").textContent+(supplemental&&sentences.length?" · Câu mẫu bổ sung tự soạn":""), host:$("ent-skills-view"),
         onBack:()=>showEntView("setup"), store:window.HSKStudy
       });
     } else if (state.ent.mode === "flash") {
@@ -3184,7 +3215,7 @@ function bindEvents() {
         host: $("ent-sort-view"),
         onChooseLesson: () => showEntView("setup")
       });
-    } else if (state.ent.mode === "sentence") {
+    } else if (["sentence","translation"].includes(state.ent.mode)) {
       showEntView("sentence");
       if (typeof window.startSentenceGame !== "function") {
         $("ent-sentence-view").textContent = "Không tải được game-dich-cau.js. Hãy tải lại trang.";
@@ -3200,6 +3231,7 @@ function bindEvents() {
       window.startSentenceGame({
         level,
         lessonNumber,
+        extraOnly:state.ent.mode==="translation",
         summary: $("ent-selected-summary").textContent,
         host: $("ent-sentence-view"),
         onChooseLesson: () => showEntView("setup")
