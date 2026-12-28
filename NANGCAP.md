@@ -103,3 +103,15 @@ Manifest sản xuất được dùng trong kiểm thử HSK4. Kiểm tra đủ 2
 - Theo đúng cấu trúc bài 10–12: mỗi bài 10 câu nghe có đoạn nghe/Pinyin/nghĩa, 10 câu ngữ pháp và 7 câu đọc hiểu có đoạn đọc/Pinyin. Tổng 81 câu, mỗi câu 4 lựa chọn, giải thích tiếng Việt, chấm ngay dưới câu hỏi. Nút nghe sử dụng cơ chế TTS HSK3 hiện có.
 - Nạp file mới trước app.js để lộ trình đủ 18 bài HSK3. Không thay đổi app.js, từ vựng, đọc/ngữ pháp/bài tập các bài khác hoặc cơ chế lưu tiến độ, Firebase. Tổng 2.588 từ; dung lượng JS tham chiếu lúc khởi động vẫn dưới 1 MB chưa nén.
 - Chạy `node kiem-tra-hsk3.cjs` và 9 bộ kiểm thử hồi quy cũ: đúng số câu, lựa chọn/đáp án, phản hồi, thống kê, ghi sổ lỗi lần đầu, TTS mô phỏng, giữ đáp án khi đổi tab, bảo toàn known và trạng thái bài khác. Cả 60 phần HSK4 tiếp tục đạt kiểm thử. Chưa nghe thử giọng đọc thật trên thiết bị của người dùng.
+
+## Giai đoạn 5 — học tập thông minh và nâng cấp kỹ năng
+
+- Giữ nguyên bảng `known`, ID từ vựng, lịch SRS và sổ lỗi v1. Thống kê theo từng kỹ năng được bổ sung vào `daily[ngày].skills` trong cùng khóa localStorage theo UID. Tổng lịch sử cũ giữ nguyên; thống kê chi tiết chỉ tính các lượt có dữ liệu mới, không suy đoán tỷ lệ đúng từ câu sai.
+- Trang Tổng hợp → Kỹ năng: lọc 7 ngày/30 ngày/toàn bộ và HSK 1–4, tỷ lệ đúng và cỡ mẫu. Điểm mạnh từ 80%, cần cải thiện dưới 65%, tối thiểu 5 lượt chấm. Viết chữ và nhận dạng nói có thước đo riêng, không được coi là điểm phát âm.
+- Đề xuất hôm nay ưu tiên từ đến hạn SRS, lỗi chưa luyện lại, kỹ năng yếu hoặc thiếu dữ liệu. Nút mở đúng khu luyện tập. SRS giữ thuật toán cũ, hiện khoảng cách ôn dự kiến trên mỗi mức nhớ và lịch sắp tới.
+- Dịch Việt → Trung: thêm 48 câu tự soạn (12 câu mỗi cấp HSK 1–4, độc lập với giáo trình), có chữ Hán, Pinyin, nghĩa, biến thể chấp nhận và giải thích. Giữ hai chế độ dịch từng câu trước đây. Không dùng AI; đáp án khác hợp lệ về ngữ nghĩa có thể chưa khớp tập mẫu.
+- Nghe chép chính tả: chọn câu/từ từ bài học; chọn toàn cấp có thể dùng câu tự soạn nếu không có câu mẫu phù hợp. Giữ giọng đọc, tốc độ, tạm dừng và dừng, chấm bỏ dấu câu/khoảng trắng, câu sai vào sổ lỗi. Mỗi lượt tối đa 10 câu/từ.
+- Luyện viết giữ Hanzi Writer và canvas tự đối chiếu; thêm thống kê theo cấp. Luyện phát âm vẫn dùng giọng mẫu/thu âm/ASR trình duyệt và phản hồi khớp chữ; không chấm thanh điệu giả. Một số trình duyệt không hỗ trợ ASR hoặc giọng tiếng Trung, và dữ liệu nét cần kết nối CDN.
+- Không sửa nội dung HSK cũ, cấu hình Firebase, mã đồng bộ known hoặc nền giao diện. Tiến độ chi tiết vẫn lưu cục bộ như trước.
+
+Kiểm thử mới: `node kiem-tra-hoc-thong-minh.cjs` kiểm tra dữ liệu v1, thống kê/gợi ý, SRS, 48 câu dịch, nghe chính tả, sổ lỗi và phân tách UID. Chạy lại các test cũ về đồng bộ, ID, toàn bộ HSK3/HSK4, dashboard, kỹ năng, lỗi và hiệu suất. DOM, TTS, ASR và Hanzi Writer được mô phỏng; chưa thử micrô thật hoặc tài khoản thật.
