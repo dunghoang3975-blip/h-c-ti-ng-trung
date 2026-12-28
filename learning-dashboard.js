@@ -62,7 +62,7 @@
     if (!ui || ui.uid !== config.uid || ui.host !== host) {
       reset();
       ui = {...config,host,tab:"overview",wordLevel:"all",wordMode:"due",
-        errorLevel:"all",errorStatus:"open",page:0,retry:null,message:""};
+        errorLevel:"all",errorStatus:"open",page:0,retry:null,message:"",skillLevel:"all",skillRange:"30"};
     } else {
       Object.assign(ui,config);
       if (ui.tab !== "overview") return;
@@ -79,7 +79,7 @@
     const top = el("header","study-header");
     top.append(el("h2","","Tổng hợp học tập"),el("p","study-muted","Tiến độ, lịch ôn từ và các câu cần luyện lại."));
     const tabs = el("nav","study-tabs"); tabs.setAttribute("aria-label","Mục tổng hợp");
-    for (const [id,label] of [["overview","Tiến độ"],["review","Ôn từ"],["mistakes","Sổ lỗi"]]) {
+    for (const [id,label] of [["overview","Tiến độ"],["review","Ôn từ"],["skills","Kỹ năng"],["mistakes","Sổ lỗi"]]) {
       const tab = btn(label,()=>setTab(id),ui.tab===id?"study-selected":"");
       tab.setAttribute("aria-pressed",String(ui.tab===id)); tabs.append(tab);
     }
@@ -89,6 +89,7 @@
     if (store.error()) host.append(el("p","study-warning",store.error()));
     if (ui.tab==="overview") overview(body,data);
     else if (ui.tab==="review") review(body,data);
+    else if (ui.tab==="skills") skills(body,data);
     else mistakes(body,data);
   }
   function metric(title,value,detail) {
@@ -147,7 +148,97 @@
       chart.append(column);
     }
     activity.append(chart); grid.append(progress,activity);
-    host.append(cards,actions,grid);
+    host.append(cards,recommendations(data),actions,grid);
+  }
+  const sampleMinimum=5;
+  function periodKeys(data,range) {
+    if(range==="all") return Object.keys(data.daily||{});
+    const today=new Date();
+    return Array.from({length:Number(range)},(_,i)=>{
+      const d=new Date(today); d.setDate(today.getDate()-i);
+      return ui.store.dayKey(d.getTime());
+    });
+  }
+  function skillRows(data,range="30",level="all") {
+    return root.HSKStudyAnalytics?.skillSummary(data,periodKeys(data,range),level)||[];
+  }
+  const comparable=row=>!["writing","speaking"].includes(row.id)&&row.attempts>=sampleMinimum;
+  function classify(row) {
+    if(row.attempts<sampleMinimum) return "Chưa đủ dữ liệu";
+    if(!comparable(row)) return "Chỉ số tham khảo";
+    return row.rate>=.8?"Điểm mạnh":row.rate<.65?"Cần cải thiện":"Mức trung bình";
+  }
+  function targetLevel(row,level="all") {
+    if(level!=="all")return Number(level);
+    const sampled=row?.byLevel?.filter(x=>x.attempts>=sampleMinimum).sort((a,b)=>a.correct/a.attempts-b.correct/b.attempts||b.attempts-a.attempts);
+    if(sampled?.length)return sampled[0].level;
+    const active=row?.byLevel?.filter(x=>x.attempts>0).sort((a,b)=>b.attempts-a.attempts);
+    if(active?.length)return active[0].level;
+    const stats=ui.words.filter(ui.isKnown).map(w=>w.level).filter(n=>[1,2,3,4].includes(n));
+    return Math.max(1,...stats);
+  }
+  function practiceButton(row,label="Luyện kỹ năng này") {
+    const b=btn(label,()=>ui.onPractice?.(row.id,targetLevel(row,ui.skillLevel)));
+    b.disabled=typeof ui.onPractice!=="function";
+    return b;
+  }
+  function recommendations(data) {
+    const section=el("section","study-card study-recommendations");
+    section.append(el("h3","","Đề xuất ôn hôm nay"));
+    const list=el("div","study-recommendation-list");
+    function task(title,desc,action,label) {
+      const row=el("article","study-recommendation");
+      const text=el("div");text.append(el("strong","",title),el("p","study-muted",desc));
+      const actionBtn=btn(label,action,"");
+      row.append(text,actionBtn);list.append(row);
+    }
+    const ids=new Set(ui.words.map(w=>w.progressId));
+    const due=ui.store.dueIds().filter(id=>ids.has(id));
+    const open=Object.values(data.mistakes||{}).filter(m=>!m.resolvedAt);
+    if(due.length) task("Ôn "+fmt(due.length)+" từ đến hạn","Ưu tiên lịch ôn SRS để chống quên.",()=>{ui.wordLevel="all";ui.wordMode="due";setTab("review");},"Ôn ngay");
+    if(open.length) task("Luyện lại "+fmt(open.length)+" câu sai","Ưu tiên câu sai nhiều lần trong sổ lỗi.",()=>{ui.errorLevel="all";ui.errorStatus="open";ui.page=0;setTab("mistakes");},"Mở sổ lỗi");
+    const ranked=skillRows(data).filter(comparable).sort((a,b)=>a.rate-b.rate||b.attempts-a.attempts);
+    const weak=ranked.find(row=>row.rate<.65);
+    if(weak){
+      const level=targetLevel(weak);
+      task(weak.label+" · HSK "+level,"30 ngày: "+Math.round(weak.rate*100)+"% khớp đáp án ("+fmt(weak.correct)+"/"+fmt(weak.attempts)+").",()=>ui.onPractice?.(weak.id,level),"Luyện ngay");
+    }else if(!ranked.length){
+      task("Khám phá điểm mạnh và điểm yếu","Cần ít nhất "+sampleMinimum+" lượt chấm cho mỗi kỹ năng để có nhận xét.",()=>setTab("skills"),"Xem kỹ năng");
+    }else{
+      const next=skillRows(data).find(row=>row.attempts<sampleMinimum && !["writing","speaking"].includes(row.id));
+      if(next)task("Bổ sung "+next.label,"Chưa đủ lượt chấm để đánh giá kỹ năng này.",()=>ui.onPractice?.(next.id,targetLevel(next)),"Luyện ngay");
+    }
+    if(!due.length){
+      const fresh=ui.words.filter(w=>w.progressId&&!data.reviews[w.progressId]&&!ui.isKnown(w)).length;
+      if(fresh)task("Thêm từ mới vào lịch ôn",fmt(fresh)+" từ chưa được lập lịch.",()=>{ui.wordLevel="all";ui.wordMode="new";setTab("review");},"Học từ mới");
+    }
+    if(!list.childElementCount)section.append(el("p","study-muted","Không còn việc ôn bắt buộc. Bạn có thể tự luyện hoặc xem thống kê."));
+    else section.append(list);
+    return section;
+  }
+  function skills(host,data) {
+    const controls=el("div","study-actions");
+    controls.append(select("Khoảng thời gian",[["7","7 ngày"],["30","30 ngày"],["all","Toàn bộ"]],ui.skillRange,v=>{ui.skillRange=v;draw();}),
+      select("Cấp HSK",levels,ui.skillLevel,v=>{ui.skillLevel=v;draw();}));
+    const rows=skillRows(data,ui.skillRange,ui.skillLevel);
+    const eligible=rows.filter(comparable);
+    const strong=eligible.filter(r=>r.rate>=.8).map(r=>r.label);
+    const weak=eligible.filter(r=>r.rate<.65).map(r=>r.label);
+    const summary=el("div","study-overview-grid");
+    summary.append(metric("Điểm mạnh",strong.join(", ")||"Chưa xác định","≥ 80% · từ "+sampleMinimum+" lượt chấm"),
+      metric("Cần cải thiện",weak.join(", ")||"Chưa xác định","Dưới 65% · từ "+sampleMinimum+" lượt chấm"));
+    const grid=el("div","study-skill-grid");
+    for(const row of rows){
+      const card=el("article","study-card study-skill");
+      const label=classify(row),head=el("div","study-line");
+      head.append(el("h3","",row.label),el("span",label==="Điểm mạnh"?"study-good":label==="Cần cải thiện"?"study-bad":"study-muted",label));card.append(head);
+      const bar=el("progress");bar.max=100;bar.value=row.attempts?Math.round(row.rate*100):0;
+      const metricLabel=row.id==="writing"?"chữ không sai nét / chữ được kiểm tra":row.id==="speaking"?"lượt khớp chữ / lượt nhận dạng":"lượt khớp đáp án / lượt chấm";
+      bar.setAttribute("aria-label",row.label+": "+(row.attempts?Math.round(row.rate*100)+"%":"chưa có dữ liệu"));
+      card.append(el("strong","study-value",row.attempts?Math.round(row.rate*100)+"%":"—"),bar,el("p","study-muted",fmt(row.correct)+"/"+fmt(row.attempts)+" "+metricLabel),practiceButton(row));
+      grid.append(card);
+    }
+    host.append(controls,summary,grid,el("p","study-note","Thống kê riêng từng kỹ năng bắt đầu từ bản nâng cấp này; tổng tiến độ cũ vẫn được giữ. Viết tính chữ được chấm không sai nét; nhận dạng nói chỉ đo khớp chữ, không đo thanh điệu. Hai chỉ số này không đưa vào phân loại điểm mạnh/yếu."));
   }
   function review(host,data) {
     const {words,store,isKnown} = ui;
@@ -164,6 +255,11 @@
       const empty=el("section","study-card");
       empty.append(el("h3","",ui.wordMode==="due"?"Đã ôn hết từ đến hạn":"Không còn từ mới trong cấp đã chọn"),
         el("p","study-muted",ui.wordMode==="due"?"Có thể chuyển sang danh sách từ chưa có lịch ôn.":"Chọn cấp khác hoặc xem danh sách đến hạn."));
+      if(ui.wordMode==="due"){
+        const upcoming=Object.entries(data.reviews).filter(([id,r])=>map.has(id)&&matched(map.get(id).level,ui.wordLevel)&&Number.isFinite(r?.dueAt)).sort((a,b)=>a[1].dueAt-b[1].dueAt);
+        if(upcoming.length)empty.append(el("p","study-muted","Lịch ôn tiếp theo: "+asDate(upcoming[0][1].dueAt)));
+        if(fresh.length)empty.append(btn("Học từ chưa có lịch",()=>{ui.wordMode="new";draw();},"main"));
+      }
       host.append(empty); return;
     }
     const card=el("section","study-card study-review-card");
@@ -183,7 +279,9 @@
         ui.message=ok&&r ? w.h+" · Ôn lại: "+asDate(r.dueAt) : "Chưa lưu được lịch ôn vào trình duyệt.";
         draw();
       },"study-rating "+(id==="again"?"study-again":id==="easy"?"study-easy":""));
-      b.append(el("small","",desc)); ratings.append(b);
+      const interval=store.previewRating?.(w.progressId,id);
+      const scheduleLabel=Number.isFinite(interval)?interval<1?"Sau "+Math.round(interval*1440)+" phút":"Sau "+Number(interval.toFixed(2)).toLocaleString("vi-VN")+" ngày":desc;
+      b.append(el("small","",scheduleLabel)); ratings.append(b);
     }
     const reveal=btn("Hiện Pinyin và nghĩa",()=>{info.hidden=false;ratings.hidden=false;reveal.hidden=true;},"main");
     card.append(info,reveal,ratings,el("p","study-muted","Tự đánh giá mức độ nhớ để đặt lịch ôn tiếp theo. Không thay đổi trạng thái đã thuộc."));
