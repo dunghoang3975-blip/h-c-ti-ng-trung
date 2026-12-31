@@ -10,7 +10,8 @@ const PAGE_TITLES = {
   shop: "Cửa hàng",
   mock: "Thi thử HSK",
   hskk: "Luyện nói HSKK",
-  grammardeep: "Ngữ pháp chuyên sâu"
+  grammardeep: "Ngữ pháp chuyên sâu",
+  studyplan: "Lộ trình cá nhân"
 };
 
 const TOPICS_MAP = typeof TOPIC_NAMES !== "undefined" ? TOPIC_NAMES : {};
@@ -594,6 +595,7 @@ function navigate(page) {
   if (state.activePage === "mock" && page !== "mock") window.HSKMock?.leave();
   if (state.activePage === "hskk" && page !== "hskk") window.HSKK?.leave();
   if (state.activePage === "grammardeep" && page !== "grammardeep") window.HSKGrammarDeep?.leave();
+  if (state.activePage === "studyplan" && page !== "studyplan") window.HSKStudyPlan?.leave();
   state.activePage = page;
 
   if (page !== "game") {
@@ -626,6 +628,7 @@ function navigate(page) {
   $("page-mock").hidden = page !== "mock";
   if ($("page-hskk")) $("page-hskk").hidden = page !== "hskk";
   if ($("page-grammardeep")) $("page-grammardeep").hidden = page !== "grammardeep";
+  if ($("page-studyplan")) $("page-studyplan").hidden = page !== "studyplan";
   $("page-coming").hidden = !["decks", "shop"].includes(page);
 
   setSidebarOpen(false);
@@ -653,6 +656,7 @@ function navigate(page) {
   if (page === "mock") openMockPage();
   if (page === "hskk") openHskkPage();
   if (page === "grammardeep") openGrammarDeepPage();
+  if (page === "studyplan") openStudyPlanPage();
   syncLessonVocabTheme();
 }
 
@@ -708,6 +712,48 @@ async function openGrammarDeepPage() {
       const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openGrammarDeepPage;host.append(retry);
     }
   }
+}
+
+// Lộ trình chỉ đọc known/SRS/thống kê; checklist mới không ghi vào tiến độ HSK.
+async function openStudyPlanPage() {
+  const uid=state.user?.uid, host=$("studyplan-root");
+  if(!uid||!host)return;
+  const valid=()=>state.user?.uid===uid&&state.activePage==="studyplan";
+  const open=()=>window.HSKStudyPlan.open(host,{
+    uid,words:ALL_WORDS,isKnown,study:window.HSKStudy,
+    progressReady:()=>state.user?.uid===uid&&progressSession?.uid===uid&&progressSession.ready===true,
+    onTask:openPlanTask
+  });
+  if(window.HSKStudyPlan){open();return;}
+  host.textContent="Đang tải lộ trình…";
+  try{
+    await window.HSKContent.ensure(0,null,"studyplan");
+    if(valid())open();
+  }catch{
+    if(valid()){
+      host.textContent="Không tải được lộ trình. ";
+      const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openStudyPlanPage;host.append(retry);
+    }
+  }
+}
+
+function openPlanTask(task){
+  if(!state.user||![1,2,3,4].includes(task?.level))return;
+  const lv=task.level;
+  if(task.id==="review"||task.id==="mistakes"){
+    navigate("summary");window.HSKDashboard?.focus(task.id,lv);return;
+  }
+  if(task.id==="new"){
+    state.flashLevel=lv;state.flashLesson="all";
+    $("level").value=String(lv);populateLessonSelect($("lesson"),String(lv),true);$("lesson").value="all";
+    refreshFlashWords();
+    const i=state.flashWords.findIndex(w=>!isKnown(w));if(i>=0)state.flashIndex=i;
+    $("vocab-level").value=String(lv);populateLessonSelect($("vocab-lesson"),String(lv),false);
+    $("vocab-lesson").value="all";$("vocab-search").value="";
+    navigate("vocab");return;
+  }
+  if(task.id==="mock"){navigate("mock");return;}
+  openStudyPractice(task.id,lv);
 }
 
 // Mở đúng khu luyện tập từ đề xuất/thống kê, giữ luồng chọn bài cũ.
@@ -2842,6 +2888,7 @@ async function handleSignedIn(user) {
     window.HSKMock?.reset();
     window.HSKK?.reset();
     window.HSKGrammarDeep?.reset();
+    window.HSKStudyPlan?.reset();
     lessonLoadSerial++;lessonRenderKey="";
     cancelEntContentLoad();
     window.HSKSkills?.stop();
@@ -2870,6 +2917,7 @@ function handleSignedOut() {
   window.HSKMock?.reset();
   window.HSKK?.reset();
   window.HSKGrammarDeep?.reset();
+  window.HSKStudyPlan?.reset();
   lessonLoadSerial++;lessonRenderKey="";lessonRenderContext=null;lessonRenderedTabs.clear();
   Object.values(lessonContentIds).forEach(id=>$(id).replaceChildren());
   cancelEntContentLoad();
@@ -2964,6 +3012,7 @@ function bindEvents() {
   window.addEventListener("pagehide",()=>{tickStudyTime();window.HSKSkills?.suspend();window.HSKK?.suspend();});
   window.addEventListener("pageshow",()=>window.HSKK?.resume());
   if($("open-hskk"))$("open-hskk").onclick=()=>navigate("hskk");
+  if($("open-studyplan"))$("open-studyplan").onclick=()=>navigate("studyplan");
   if($("open-grammardeep"))$("open-grammardeep").onclick=()=>navigate("grammardeep");
   window.setInterval(()=>tickStudyTime(),15000);
   $("google-login-btn").onclick = async () => {

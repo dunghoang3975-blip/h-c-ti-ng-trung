@@ -384,5 +384,13 @@
     }
     card.append(controls,result,next);host.append(card);
   }
-  root.HSKDashboard={render,reset,refreshOverview,gradeRetry};
+  // Chỉ đổi bộ lọc UI khi mở nhiệm vụ từ lộ trình; không chạm dữ liệu đã lưu.
+  function focus(tab,level){
+    if(!current()||![1,2,3,4].includes(Number(level)))return;
+    if(tab==="review"){ui.wordLevel=String(level);ui.wordMode="due";}
+    else if(tab==="mistakes"){ui.errorLevel=String(level);ui.errorStatus="open";ui.page=0;}
+    else return;
+    setTab(tab);
+  }
+  root.HSKDashboard={render,reset,refreshOverview,gradeRetry,focus};
 })(window);
