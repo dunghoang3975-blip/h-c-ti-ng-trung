@@ -132,3 +132,41 @@ Kiểm thử mới: `node kiem-tra-hoc-thong-minh.cjs` kiểm tra dữ liệu v1
 - Đề 02–10: 32 nghe (14+18, 4 lựa chọn, ẩn câu hỏi chữ và đọc cả câu hỏi bằng TTS); 32 đọc (10 điền từ theo 2 nhóm 5/6 lựa chọn, 15 đọc hiểu gồm đoạn đơn/đoạn nhiều câu, 7 điền câu theo 2 đoạn 3+4); 6 viết (5 đặt câu với từ và cảnh minh họa bằng biểu tượng, 1 đoạn văn ít nhất 80 chữ Hán, có đếm chữ và mẫu để đối chiếu). Không có ảnh/audio chính thức, tự luận không được chấm bằng thang điểm CTI. Đồng hồ tổng 80 phút, không khóa từng phần, nghe lại được; không mô phỏng phần nói riêng hoặc mọi thủ tục thi thật.
 - Mã đề/ID từng câu cố định, phân giải bài nháp và lịch sử theo `examId` (không chỉ theo level). Giữ key localStorage `hsk.mock.v1:<uid>`; tăng giới hạn lịch sử tối đa từ 20 lên 60, không xóa các kết quả hiện có. Mỗi tài khoản trên một thiết bị vẫn có một bài nháp.
 - Dữ liệu mới tải lười khi mở mục thi thử, không tăng JS tải ban đầu ngoài kiểm tra cầu nối. Chạy `node kiem-tra-thi-thu.cjs` kiểm tra từng đề, các nhóm, lựa chọn, mã câu duy nhất, điểm, lưu/khôi phục, mô phỏng DOM, mã cũ và checksum dữ liệu cũ. Không đảm bảo kiểm định ngôn ngữ, độ khó hoặc điểm đỗ tương đương CTI; chưa có kiểm tra trình duyệt thật/giọng thật ở môi trường này.
+
+## Giai đoạn 8 — kiểm định chất lượng và hồi quy (31/12/2026)
+
+**Phạm vi:** chỉ sửa lỗi phần mềm và thêm kiểm thử. Không đổi file từ vựng, giáo trình, đề thi, ID từ, khóa localStorage, mã đồng bộ, Firebase config hoặc Rules. Không dùng tài khoản thật.
+
+### Lỗi đã sửa
+
+- HSK4A bài 9 và 10 có script bổ sung gán trực tiếp vào `HSK4A_PHAN12`; bài 10 còn gán vào `HSK4A_READINGS` và `HSK4A_GRAMMAR`. Loader cũ tải song song các script không bảo đảm thứ tự. Vào thẳng bài 9/10 từ phiên mới có thể gây ReferenceError, hoặc bài 10 ở tab Ngữ pháp/ Bài đọc chưa nhận phần đã bổ sung trước đây.
+- Loader mới khai báo dependency, chờ đúng file gốc trước khi thực thi file bổ sung, deduplicate lượt tải đồng thời, giữ cơ chế retry khi tải lỗi; riêng Ngữ pháp bài 10 cũng yêu cầu đủ các dependency. Tăng version của loader từ 3 lên 4 trong HTML để tải bản sửa mới. Không chuyển các file nặng này thành script khởi động.
+- Thêm `kiem-tra-chat-luong.cjs`: tái hiện mỗi đường vào bài 9/10 trên ngữ cảnh sạch, mô phỏng mạng tải đảo thứ tự, hai tab yêu cầu cùng lúc và dependency lỗi rồi thử lại. Kiểm tra cả nội dung bổ sung bài đọc và ngữ pháp đã được áp dụng.
+
+### Kết quả kiểm định dữ liệu
+
+| Hạng mục | Kết quả |
+|---|---|
+| Từ vựng HSK1–4 | 500 + 772 + 483 + 833 = 2.588 mục. Không trùng progressId; không thiếu trường Hán/Pinyin/nghĩa/chủ đề. |
+| HSK3 | Đủ 18 bài: bài 1–6 mỗi bài 15 câu nghe mẫu (không phải 15 câu hỏi chấm điểm); bài 7–18 mỗi bài 10 câu hỏi nghe. Mỗi bài 10 ngữ pháp, 7 đọc hiểu. Tổng 426 câu hỏi và 90 câu nghe mẫu. |
+| HSK4 | 20 bài × 3 phần: 1.800 nghe, 1.200 ngữ pháp, 1.200 đọc hiểu = 4.200 câu. |
+| Cấu trúc câu hỏi HSK3–4 | 0 lỗi cấu trúc phát hiện: câu hỏi, bốn phương án không trùng (bỏ nhãn A/B/C/D), chỉ số đáp án hợp lệ, giải thích, đoạn Hán/Pinyin. Không phát hiện cùng câu hỏi/bối cảnh/phương án có hai đáp án khác nhau trong phạm vi kiểm tra. |
+| Thi thử | Kiểm thử hiện có: 10 đề HSK4/700 câu, toàn bộ HSK1–4/870 câu, ID và đáp án, lưu/khôi phục lịch sử, dữ liệu v1. |
+| Từ trùng chữ Hán/Pinyin trong cùng cấp | 12 nhóm cảnh báo (HSK2: 3, HSK3: 4, HSK4: 5); có thể là nghĩa/từ loại hoặc bài khác. Giữ nguyên ID và không gộp/xóa. |
+
+### Các lỗi nội dung chờ người dùng duyệt
+
+- Rà soát có mục tiêu ba chữ đa âm trong file bổ sung: 6 đoạn chứa 重新 với `zhòng xīn` (đúng: chóng xīn), 13 đoạn chứa 调整 với `diào zhěng` (đúng: tiáo zhěng), 3 đoạn chứa 音乐 với `yīn lè` (đúng: yīn yuè). Ví dụ: `hsk4-luyentap-bo-sung-bai12.js:705,2063`; `hsk4-luyentap-bo-sung-bai16.js:1523`. Các số liệu là cờ rà soát theo cặp đoạn/Pinyin, có thể cùng xuất hiện trong một đoạn, không phải tổng số lỗi ngôn ngữ của toàn bộ giáo trình. Test in từng vị trí để tiện kiểm tra.
+- Chưa kiểm chứng ngôn ngữ 100% từng câu, Pinyin, bản dịch và đáp án bằng chuyên gia. Kiểm thử cấu trúc không đồng nghĩa đáp án chắc chắn đúng nghĩa. Giữ nguyên các dữ liệu này theo yêu cầu, không tự đổi tiến độ, không tuyên bố đề tự soạn là đề thi thật.
+- Bài HSK3 1–6 chưa có dạng câu hỏi nghe chấm điểm như 7–18; không tự bổ sung để giữ nội dung cũ.
+
+### Kiểm thử và giới hạn
+
+```sh
+node kiem-tra-chat-luong.cjs
+node kiem-tra-id-tu.cjs --verify-baseline
+for f in kiem-tra-*.cjs; do node "$f" || exit 1; done
+```
+
+- Kiểm tra trang GitHub Pages đang chạy bằng Chrome thật trước cập nhật: màn hình đăng nhập hiển thị đúng, số lượng 2.588 mục từ và nút đăng nhập Google. Không đăng nhập hay dùng mic/tài khoản thật, tránh tác động dữ liệu.
+- Môi trường Node có Playwright và lệnh `chromium` nhưng thiếu executable Chromium thực tế (`/usr/lib/chromium/chromium`); không thể kiểm thử E2E phần sau đăng nhập trên máy cục bộ. Các kịch bản tải, chấm, tiến độ, giọng đọc và kỹ năng phía sau đăng nhập vẫn dùng thiết lập mô phỏng. Chưa kiểm thử Firestore Rules bằng emulator hoặc trên dự án thật; không đụng đến Rules hiện hành.

@@ -13,6 +13,15 @@
     const group=relative===10?3:Math.floor((relative-1)/3);
     return "luyentap-hsk4"+book+"-"+hsk4Files[group]+".js";
   }
+  // Bài 9–10 có các phép bổ sung trực tiếp vào dữ liệu bài đọc/ngữ pháp.
+  // Không được thực thi các script này trước các file khai báo dữ liệu gốc.
+  const supplements={
+    "hsk4-luyentap-bo-sung-bai09.js":["hsk4a-phan12.js"],
+    "hsk4-luyentap-bo-sung-bai10.js":["hsk4a-phan12.js","bai-doc-hsk4a.js","ngu-phap-hsk4a.js"]
+  };
+  function withDependencies(files) {
+    return [...new Set(files.flatMap(file=>[...(supplements[file]||[]),file]))];
+  }
   function filesFor(level,lesson,kind) {
     level=Number(level);
     lesson=lesson==null?null:Number(lesson);
@@ -36,11 +45,13 @@
     }
     if(!Number.isInteger(lesson)||lesson<1||lesson>20)return [];
     const book=lesson<=10?"a":"b";
-    if(kind==="grammar")return ["ngu-phap-hsk4"+book+".js"];
+    if(kind==="grammar")return withDependencies(lesson===10
+      ? ["hsk4-luyentap-bo-sung-bai10.js"]
+      : ["ngu-phap-hsk4"+book+".js"]);
     if(kind==="reading"||kind==="practice"){
       const files=["hsk4"+book+"-phan12.js",practiceFile(lesson),"hsk4-luyentap-bo-sung-bai"+String(lesson).padStart(2,"0")+".js"];
       if(kind==="reading")files.push("bai-doc-hsk4"+book+".js");
-      return files;
+      return withDependencies(files);
     }
     return [];
   }
@@ -58,9 +69,13 @@
     jobs.set(path,promise);
     return promise;
   }
+  function loadWithDependencies(file) {
+    const deps=supplements[file];
+    return deps ? Promise.all(deps.map(loadFile)).then(()=>loadFile(file)) : loadFile(file);
+  }
   root.HSKContent={
     filesFor,
     ready(level,lesson,kind){return filesFor(level,lesson,kind).every(f=>loaded.has(f));},
-    ensure(level,lesson,kind){return Promise.all(filesFor(level,lesson,kind).map(loadFile));}
+    ensure(level,lesson,kind){return Promise.all(filesFor(level,lesson,kind).map(loadWithDependencies));}
   };
 })(window);
