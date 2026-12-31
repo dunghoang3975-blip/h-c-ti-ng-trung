@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="hskk.css?v=1">
   <link rel="stylesheet" href="grammar-deep.css?v=1">
   <link rel="stylesheet" href="study-plan.css?v=1">
+  <link rel="stylesheet" href="study-backup.css?v=1">
 </head>
 <body>
   <!-- Màn hình đăng nhập bắt buộc -->
@@ -76,6 +77,7 @@
         <button class="nav-item" data-page="hskk" type="button"><span>8. Luyện nói HSKK</span></button>
         <button class="nav-item" data-page="grammardeep" type="button"><span>9. Ngữ pháp chuyên sâu</span></button>
         <button class="nav-item" data-page="studyplan" type="button"><span>10. Lộ trình cá nhân</span></button>
+        <button class="nav-item" data-page="backup" type="button"><span>11. Sao lưu &amp; khôi phục</span></button>
       </nav>
 
       <div class="sidebar-foot">
@@ -399,7 +401,7 @@
 
       <!-- 5. Tổng hợp học tập -->
       <section id="page-summary" hidden>
-        <div class="plan-linkbar"><button id="open-studyplan" class="plan-btn primary" type="button">Lộ trình học cá nhân →</button></div>
+        <div class="plan-linkbar"><button id="open-studyplan" class="plan-btn primary" type="button">Lộ trình học cá nhân →</button><button id="open-backup" class="backup-btn" type="button">Sao lưu tiến độ →</button></div>
         <div id="study-dashboard"></div>
       </section>
 
@@ -408,6 +410,7 @@
       <section id="page-hskk" hidden><div id="hskk-root"></div></section>
       <section id="page-grammardeep" hidden><div id="grammardeep-root"></div></section>
       <section id="page-studyplan" hidden><div id="studyplan-root"></div></section>
+      <section id="page-backup" hidden><div id="backup-root"></div></section>
 
       <!-- 4, 6. Sắp ra mắt -->
       <section id="page-coming" hidden>
@@ -452,7 +455,7 @@
   <script defer src="luyentap-hsk3-bai13-15.js"></script>
   <script defer src="luyentap-hsk3-bai16-18.js"></script>
   <script defer src="chuyen-de.js"></script>
-  <script defer src="content-loader.js?v=7"></script>
+  <script defer src="content-loader.js?v=8"></script>
   <script defer src="translation-practice.js?v=1"></script>
   <script defer src="learning-progress.js?v=4"></script>
   <script defer src="learning-dashboard.js?v=5"></script>
@@ -482,6 +485,6 @@
     })();
   </script>
   <script src="petals.js?v=2" defer></script>
-  <script type="module" src="app.js?v=24"></script>
+  <script type="module" src="app.js?v=25"></script>
 </body>
 </html>

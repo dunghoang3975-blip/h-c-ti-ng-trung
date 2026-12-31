@@ -241,5 +241,5 @@ function open(element,account){
 }
 function leave(){active=false;}
 function reset(){active=false;host=null;uid=null;store=empty();storageError=false;view="home";selectedTopic=null;session=null;filters={level:"all",status:"all",search:""};}
-root.HSKGrammarDeep={open,leave,reset,_test:{key,readStore,writeStore,empty,stat,matchTopic,questionsFor,chooseCorrect,mixed}};
+root.HSKGrammarDeep={open,leave,reset,backupError:()=>storageError?"Tiến độ ngữ pháp chưa lưu được.":"",_test:{key,readStore,writeStore,empty,stat,matchTopic,questionsFor,chooseCorrect,mixed}};
 })(window);

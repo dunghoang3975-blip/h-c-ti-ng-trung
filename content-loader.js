@@ -25,10 +25,11 @@
   function filesFor(level,lesson,kind) {
     level=Number(level);
     lesson=lesson==null?null:Number(lesson);
-    if(kind==="studyplan")return ["study-plan.js?v=1"];
-    if(kind==="grammardeep")return ["grammar-deep-data.js?v=1","grammar-deep.js?v=1"];
-    if(kind==="hskk")return ["hskk-data.js?v=1","hskk.js?v=1"];
-    if(kind==="mock")return ["hsk-mock-data.js?v=1","hsk4-mock-bank.js?v=1","hsk-mock.js?v=2"];
+    if(kind==="backup")return ["study-backup.js?v=1"];
+    if(kind==="studyplan")return ["study-plan.js?v=2"];
+    if(kind==="grammardeep")return ["grammar-deep-data.js?v=1","grammar-deep.js?v=2"];
+    if(kind==="hskk")return ["hskk-data.js?v=1","hskk.js?v=2"];
+    if(kind==="mock")return ["hsk-mock-data.js?v=1","hsk4-mock-bank.js?v=1","hsk-mock.js?v=3"];
     if(kind==="vocab")return [];
     if(level===1||level===2){
       if(kind==="grammar")return ["ngu-phap.js"];

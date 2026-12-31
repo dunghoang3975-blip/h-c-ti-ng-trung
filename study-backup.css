@@ -1,0 +1,25 @@
+#backup-root{display:grid;gap:16px;max-width:1000px;margin:0 auto;color:var(--ink,#182438)}
+#backup-root .backup-head h2,#backup-root h3{margin:0 0 8px}
+#backup-root p{margin:8px 0;line-height:1.55}
+#backup-root .backup-muted{font-size:.9rem;color:var(--muted,#596579)}
+#backup-root .backup-panel{padding:18px;border:1px solid var(--line,#dce2ea);border-radius:16px;background:var(--surface,#fff);display:grid;gap:10px;min-width:0}
+.backup-btn{font:inherit;font-weight:650;min-height:44px;padding:10px 14px;border:1px solid #b8c7d7;border-radius:10px;background:#f4f7fc;color:#22344c;cursor:pointer;text-align:center}
+.backup-btn.primary{background:#205a9d;color:#fff;border-color:#205a9d}
+.backup-btn:disabled{opacity:.55;cursor:not-allowed}
+.backup-btn:focus-visible,#backup-root input:focus-visible{outline:3px solid #5796cf;outline-offset:2px}
+#backup-root .backup-panel .backup-btn{justify-self:start}
+#backup-root .backup-check{display:flex;align-items:flex-start;gap:9px;font-size:.92rem;line-height:1.5;min-height:44px;cursor:pointer;padding:6px 0}
+#backup-root input[type=checkbox]{flex:0 0 21px;width:21px;height:21px;accent-color:#205a9d;margin-top:2px}
+#backup-root .backup-field{display:grid;gap:7px;font-weight:600;min-width:0}
+#backup-root input[type=file]{width:100%;min-width:0;box-sizing:border-box;border:1px dashed var(--line,#cbd4df);border-radius:10px;padding:12px;font:inherit;color:inherit}
+#backup-root .backup-note,#backup-root .backup-warning{padding:11px 12px;border-radius:10px;background:#e9f4fb;color:#17496a;overflow-wrap:anywhere}
+#backup-root .backup-warning{background:#fff3dd;color:#774600}
+#backup-root .backup-note:empty{display:none}
+#backup-root .backup-table-scroll{overflow-x:auto;max-width:100%}
+#backup-root .backup-table{width:100%;border-collapse:collapse;font-size:.85rem}
+#backup-root .backup-table caption{text-align:left;padding:8px 0;font-weight:600}
+#backup-root .backup-table th,#backup-root .backup-table td{border-bottom:1px solid var(--line,#dce2ea);padding:8px;text-align:left;vertical-align:top}
+#backup-root .backup-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#backup-root .backup-table tbody th{font-weight:500;min-width:120px}
+.plan-linkbar{gap:8px;flex-wrap:wrap}
+@media(max-width:540px){#backup-root .backup-panel{padding:12px}#backup-root .backup-panel .backup-btn,.plan-linkbar .backup-btn{width:100%}#backup-root .backup-table th,#backup-root .backup-table td{padding:6px}}

@@ -103,7 +103,7 @@ const selectSection=section=>{const sel=host.all(x=>x.tag==="select")[0];assert(
  const html=read("index.html"),source=read("app.js"),loader=read("content-loader.js");
  assert(html.includes('data-page="hskk"')&&html.includes('id="page-hskk"')&&html.includes('id="open-hskk"'));
  assert(!/<script[^>]*src="hskk(?:-data)?\.js/.test(html));
- assert(loader.includes('"hskk-data.js?v=1","hskk.js?v=1"'));
+ assert(loader.includes('"hskk-data.js?v=1","hskk.js?v=2"'));
  assert(source.includes('state.activePage === "hskk" && page !== "hskk"')&&source.includes('window.HSKK?.reset()')&&source.includes('window.HSKK?.suspend()'));
  console.log("PASS DOM: luyện tranh/đề thi, giấu lời mẫu, TTS 1 lần, timeout, bỏ qua chuẩn bị, ghi bản thu, đánh giá, tách UID, hủy mic đang chờ, thu hồi URL và không chạm dữ liệu cũ.");
 })().catch(err=>{console.error(err);process.exitCode=1;});

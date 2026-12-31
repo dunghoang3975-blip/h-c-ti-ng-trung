@@ -260,6 +260,7 @@ root.HSKMock={
     host=el;active=true;renderHome();
   },
   leave(){if(draft)persist();stopTimer();stopAudio();active=false;draft=null;exam=null;review=null;clock=null;notice=null;if(host)host.replaceChildren();host=null;},
+  backupError(){return store.warning;},
   reset(){this.leave();uid=null;filterLevel=4;store.use(null);}
 };
 })(typeof window!=="undefined"?window:globalThis);

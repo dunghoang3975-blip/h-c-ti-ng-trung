@@ -253,5 +253,5 @@
     }
     host.append(section);
   }
-  root.HSKStudyPlan={open,leave,reset,refresh,_test:{dayKey,parseDay,shift,dates,eligible,validConfig,scopeLevels,metrics,tasksFor,focusFor,newCapacity,createStore}};
+  root.HSKStudyPlan={open,leave,reset,refresh,backupError:()=>ui?.store.error()||"",_test:{dayKey,parseDay,shift,dates,eligible,validConfig,scopeLevels,metrics,tasksFor,focusFor,newCapacity,createStore}};
 })(window);

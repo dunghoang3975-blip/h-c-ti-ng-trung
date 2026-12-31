@@ -311,5 +311,5 @@ function leave(){active=false;stopTicker();stopMedia();status="";questionToken++
 function suspend(){if(!active)return;stopTicker();stopMedia();questionToken++;status="Đã dừng âm thanh khi chuyển tab.";syncControls();}
 function resume(){if(active&&session&&session.phase!=="review"){tick();startTicker();}}
 function reset(){leave();clearRecordings();session=null;host=null;uid=null;view="home";selectedExam=0;selectedSection="all";reviewIndex=0;historyError=false;}
-root.HSKK={open,leave,suspend,resume,reset,_test:{key,makeSession,advanceSession,catchUp,remaining,readHistory,summary,saveHistory}};
+root.HSKK={open,leave,suspend,resume,reset,backupError:()=>historyError?"Lịch sử HSKK chưa lưu được.": "",_test:{key,makeSession,advanceSession,catchUp,remaining,readHistory,summary,saveHistory}};
 })(window);

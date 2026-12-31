@@ -119,6 +119,6 @@ blocked=true;app.open(host,"blocked");assert(host.textContent.includes("Không t
 const html=read("index.html"),loader=read("content-loader.js"),source=read("app.js");
 assert(html.includes('data-page="grammardeep"')&&html.includes('id="open-grammardeep"')&&html.includes('id="page-grammardeep"'));
 assert(!/<script[^>]*src="grammar-deep(?:-data)?\.js/.test(html));
-assert(loader.includes('"grammar-deep-data.js?v=1","grammar-deep.js?v=1"'));
+assert(loader.includes('"grammar-deep-data.js?v=1","grammar-deep.js?v=2"'));
 assert(source.includes('state.activePage === "grammardeep" && page !== "grammardeep"')&&source.includes('window.HSKGrammarDeep?.reset()'));
 console.log("PASS DOM: lọc, xem lý thuyết, luyện/sắp xếp, chấm ngay, sửa câu sai, lưu theo UID, phục hồi sau đổi trang, khóa lưu cũ không đổi và lỗi storage.");

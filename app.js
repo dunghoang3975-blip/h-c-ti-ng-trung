@@ -11,7 +11,8 @@ const PAGE_TITLES = {
   mock: "Thi thử HSK",
   hskk: "Luyện nói HSKK",
   grammardeep: "Ngữ pháp chuyên sâu",
-  studyplan: "Lộ trình cá nhân"
+  studyplan: "Lộ trình cá nhân",
+  backup: "Sao lưu & khôi phục"
 };
 
 const TOPICS_MAP = typeof TOPIC_NAMES !== "undefined" ? TOPIC_NAMES : {};
@@ -596,6 +597,7 @@ function navigate(page) {
   if (state.activePage === "hskk" && page !== "hskk") window.HSKK?.leave();
   if (state.activePage === "grammardeep" && page !== "grammardeep") window.HSKGrammarDeep?.leave();
   if (state.activePage === "studyplan" && page !== "studyplan") window.HSKStudyPlan?.leave();
+  if (state.activePage === "backup" && page !== "backup") window.HSKBackup?.leave();
   state.activePage = page;
 
   if (page !== "game") {
@@ -629,6 +631,7 @@ function navigate(page) {
   if ($("page-hskk")) $("page-hskk").hidden = page !== "hskk";
   if ($("page-grammardeep")) $("page-grammardeep").hidden = page !== "grammardeep";
   if ($("page-studyplan")) $("page-studyplan").hidden = page !== "studyplan";
+  if ($("page-backup")) $("page-backup").hidden = page !== "backup";
   $("page-coming").hidden = !["decks", "shop"].includes(page);
 
   setSidebarOpen(false);
@@ -657,6 +660,7 @@ function navigate(page) {
   if (page === "hskk") openHskkPage();
   if (page === "grammardeep") openGrammarDeepPage();
   if (page === "studyplan") openStudyPlanPage();
+  if (page === "backup") openBackupPage();
   syncLessonVocabTheme();
 }
 
@@ -754,6 +758,53 @@ function openPlanTask(task){
   }
   if(task.id==="mock"){navigate("mock");return;}
   openStudyPractice(task.id,lv);
+}
+
+// Sao lưu theo danh mục cho phép. Không ghi lên Firebase, kể cả khi nhập file.
+function backupContext(uid){
+  const session=progressSession;
+  const ready=!!window.HSKStudy&&state.user?.uid===uid&&session?.uid===uid&&session.ready===true;
+  window.HSKStudy?.snapshot(); // chốt trạng thái đọc/lưu; không ghi dữ liệu
+  const errors=[window.HSKStudy?.error(),window.HSKMock?.backupError?.(),window.HSKK?.backupError?.(),
+    window.HSKGrammarDeep?.backupError?.(),window.HSKStudyPlan?.backupError?.()].filter(Boolean);
+  return {uid,ready,pending:!ready||session.pending.size>0,local:session?.local===true,known:{...state.known},
+    error:errors.join(" · "),pairs:ALL_WORDS.map(w=>({stable:wordKey(w),legacy:legacyWordKey(w)}))};
+}
+function reloadRestoredProgress(uid,switchLocal){
+  const session=progressSession;
+  if(state.user?.uid!==uid||session?.uid!==uid||!session.ready||session.pending.size)throw Error("Tài khoản/tiến độ đã đổi.");
+  // Bản thi đã được cất khi rời trang. Chỉ làm mới cache thi thử;
+  // không reset HSKK/ngữ pháp/lộ trình để giữ bài đang luyện/bản thu trong RAM.
+  window.HSKMock?.reset();
+  const restored=window.HSKStudy.useAccount(uid);
+  if(switchLocal){
+    if(session.fallbackTimer)clearTimeout(session.fallbackTimer);
+    if(session.unsubscribe)session.unsubscribe();
+    session.fallbackTimer=null;session.unsubscribe=null;session.local=true;
+  }
+  if(session.local){
+    session.remoteKnown={...restored.known};applyProgressSnapshot(session);
+    setSyncNote("Đã khôi phục trên trình duyệt này · chưa đồng bộ Google.");
+  }
+  refreshProgressViews();
+}
+async function openBackupPage(){
+  const uid=state.user?.uid,host=$("backup-root");
+  if(!uid||!host)return;
+  const valid=()=>state.user?.uid===uid&&state.activePage==="backup";
+  const open=()=>window.HSKBackup.open(host,{uid,isCurrent:valid,context:()=>backupContext(uid),
+    afterRestore:switchLocal=>reloadRestoredProgress(uid,switchLocal)});
+  if(window.HSKBackup){open();return;}
+  host.textContent="Đang tải sao lưu…";
+  try{
+    await window.HSKContent.ensure(0,null,"backup");
+    if(valid())open();
+  }catch{
+    if(valid()){
+      host.textContent="Không tải được công cụ sao lưu. ";
+      const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openBackupPage;host.append(retry);
+    }
+  }
 }
 
 // Mở đúng khu luyện tập từ đề xuất/thống kê, giữ luồng chọn bài cũ.
@@ -2889,6 +2940,7 @@ async function handleSignedIn(user) {
     window.HSKK?.reset();
     window.HSKGrammarDeep?.reset();
     window.HSKStudyPlan?.reset();
+    window.HSKBackup?.reset();
     lessonLoadSerial++;lessonRenderKey="";
     cancelEntContentLoad();
     window.HSKSkills?.stop();
@@ -2918,6 +2970,7 @@ function handleSignedOut() {
   window.HSKK?.reset();
   window.HSKGrammarDeep?.reset();
   window.HSKStudyPlan?.reset();
+  window.HSKBackup?.reset();
   lessonLoadSerial++;lessonRenderKey="";lessonRenderContext=null;lessonRenderedTabs.clear();
   Object.values(lessonContentIds).forEach(id=>$(id).replaceChildren());
   cancelEntContentLoad();
@@ -3012,6 +3065,7 @@ function bindEvents() {
   window.addEventListener("pagehide",()=>{tickStudyTime();window.HSKSkills?.suspend();window.HSKK?.suspend();});
   window.addEventListener("pageshow",()=>window.HSKK?.resume());
   if($("open-hskk"))$("open-hskk").onclick=()=>navigate("hskk");
+  if($("open-backup"))$("open-backup").onclick=()=>navigate("backup");
   if($("open-studyplan"))$("open-studyplan").onclick=()=>navigate("studyplan");
   if($("open-grammardeep"))$("open-grammardeep").onclick=()=>navigate("grammardeep");
   window.setInterval(()=>tickStudyTime(),15000);

@@ -121,7 +121,7 @@ assert.equal(JSON.stringify(snap),snapshotJSON);assert.equal(JSON.stringify(word
 const js=read('app.js'),html=read('index.html'),loader=read('content-loader.js');
 assert(html.includes('data-page="studyplan"')&&html.includes('id="page-studyplan"')&&html.includes('id="open-studyplan"'));
 assert(!html.includes('<script defer src="study-plan.js'));
-assert(loader.includes('kind==="studyplan")return ["study-plan.js?v=1"]'));
+assert(loader.includes('kind==="studyplan")return ["study-plan.js?v=2"]'));
 assert(js.includes('if (page === "studyplan") openStudyPlanPage()'));
 assert(js.includes('window.HSKStudyPlan?.leave()'));
 assert.equal((js.match(/window\.HSKStudyPlan\?\.reset\(\)/g)||[]).length,2);
