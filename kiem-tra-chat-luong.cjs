@@ -101,6 +101,7 @@ for(let l=1;l<=20;l++)for(let p=1;p<=3;p++){
 // Rà soát đích danh ba chữ đa âm đã xác nhận bằng ví dụ thủ công.
 // Chuỗi doan/Pinyin nằm cạnh nhau trong các file bổ sung; đây chỉ là dấu hiệu cần duyệt,
 // không phải trình chấm ngôn ngữ và KHÔNG tự thay dữ liệu.
+// GĐ14: các lỗi cụ thể từng phát hiện đã được sửa; không cho tái xuất hiện.
 const polyphones=[['重新','zhòng xīn','chóng xīn'],['调整','diào zhěng','tiáo zhěng'],['音乐','yīn lè','yīn yuè']];
 for(const file of [...files].filter(f=>/^hsk4-luyentap-bo-sung-bai\d+\.js$/.test(f)).sort()){
   const lines=read(file).split('\n');
@@ -108,7 +109,7 @@ for(const file of [...files].filter(f=>/^hsk4-luyentap-bo-sung-bai\d+\.js$/.test
     if(!lines[i].includes('"doan"')||!lines[i+1].includes('"pinyin"'))continue;
     for(const [han,bad,good] of polyphones)
       if(lines[i].includes(han)&&lines[i+1].includes(bad))
-        warn(file+':'+(i+2),han+' có Pinyin '+bad+'; cần duyệt cách đọc '+good);
+        invalid(file+':'+(i+2),han+' có Pinyin '+bad+'; cần duyệt cách đọc '+good);
   }
 }
 console.log('Dữ liệu từ vựng:',JSON.stringify(tally.vocab));

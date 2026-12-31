@@ -532,19 +532,19 @@ const LUYENTAP_HSK4B_BAI4_6 = [
         giaithich: "Cấu trúc '把 + tân ngữ + động từ + 了' biểu thị hành động đã hoàn thành và tạo ra kết quả rõ rệt ('đã hủy vé')."
       },
       {
-        cauhoi: "她仔细检查了报告中的数据，______补充了两个新案例。",
+        cauhoi: "她仔细检查了报告中的数据，______补充了两个新案例。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         dapan: ["并且", "说不定", "却", "不如"],
         dung: 0,
         giaithich: "'并且' nối hai vế câu/động từ có quan hệ bổ sung, tiến tầng (kiểm tra kỹ số liệu, đồng thời bổ sung thêm 2 ví dụ mới)."
       },
       {
-        cauhoi: "天阴得很厉害，带把伞吧，一会儿______会下雨。",
+        cauhoi: "天阴得很厉害，带把伞吧，一会儿______会下雨。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         dapan: ["却", "并且", "说不定", "由"],
         dung: 2,
         giaithich: "'说不定' biểu thị sự suy đoán không chắc chắn (biết đâu lát nữa sẽ mưa)."
       },
       {
-        cauhoi: "我们原本计划去公园散步，外面______突然下起了大雨。",
+        cauhoi: "我们原本计划去公园散步，外面______突然下起了大雨。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         dapan: ["并且", "说不定", "把", "却"],
         dung: 3,
         giaithich: "Phó từ '却' đặt sau chủ ngữ ('外面') để biểu thị sự chuyển ngoặt ngoài dự kiến."
@@ -556,7 +556,7 @@ const LUYENTAP_HSK4B_BAI4_6 = [
         giaithich: "'却' là phó từ, PHẢI đứng sau chủ ngữ và trước vị ngữ ('她却觉得……'), không đứng trước chủ ngữ như '但是'."
       },
       {
-        cauhoi: "别太担心，这次计划被打乱，______会带来更好的机会呢。",
+        cauhoi: "别太担心，这次计划被打乱，______会带来更好的机会呢。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         dapan: ["却", "说不定", "并且", "由"],
         dung: 1,
         giaithich: "'说不定' dùng để phán đoán khả năng có thể xảy ra (biết đâu sẽ mang lại cơ hội tốt hơn)."
@@ -568,7 +568,7 @@ const LUYENTAP_HSK4B_BAI4_6 = [
         giaithich: "Câu chữ '把 + O + V + 了' diễn đạt sự hoàn thành của hành động xử lý đối tượng ('đã in xong tất cả tài liệu')."
       },
       {
-        cauhoi: "这家酒店不仅位置方便，______服务也很周到，价格还很合理。",
+        cauhoi: "这家酒店不仅位置方便，______服务也很周到，价格还很合理。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         dapan: ["却", "说不定", "由", "并且"],
         dung: 3,
         giaithich: "'不仅……，并且……' (không những... mà còn...) nối hai đặc điểm cùng chiều."

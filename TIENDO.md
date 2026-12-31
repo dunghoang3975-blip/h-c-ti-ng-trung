@@ -94,3 +94,8 @@ Mục tiêu mỗi bài có 3 phần, mỗi phần 30 câu nghe, 20 câu ngữ ph
 
 - Bài 20: bổ sung 178 câu luyện tự biên soạn theo chủ đề/ngữ pháp PDF 4B; giữ dữ liệu có sẵn. Kiểm thử 30/20/20, đáp án, chấm dưới bài đọc, điều khiển âm thanh và cú pháp JS.
 - Bài 20: thêm 50 mục từ và kiểm thử điều hướng; pinyin đoạn luyện chuyển tự động theo âm tiết, chưa kiểm chứng thủ công toàn bộ cách đọc đa âm.
+
+## Kiểm định nội dung — giai đoạn 14 (31/12/2026)
+
+- Rà soát cấu trúc toàn bộ từ vựng và bài tập HSK3–4; sửa Pinyin đa âm ở 107 trường thuộc 9 bộ HSK4 B12–20, tổng 260 âm tiết; làm rõ nghĩa 有的 ở HSK1, thêm ngữ cảnh/yêu cầu cho 69 câu trắc nghiệm và sửa 2 giải thích ngữ pháp HSK3.
+- Giữ nguyên mọi ID/khóa tiến độ và số câu, kiểm tra hồi quy cả 18 bộ Node. Xem chi tiết, giới hạn kiểm định và nhật ký kiểm tra tại NANGCAP.md và kiem-dinh-giai-doan14.json.

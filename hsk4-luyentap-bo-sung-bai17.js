@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Lớp bóng bàn cơ bản",
         "doan": "女：我想报名参加乒乓球课，听说有适合新手的班。男：新手班每个星期二上课。女：几点开始？男：晚上六点开始，地点在学校体育馆。女：那上课地点是在学校体育馆，对吗？男：对，这个班由李教练负责指导。女：一节课大约一小时吗？男：没错。女：第一次去上课要带什么？男：准备乒乓球拍就行。女：班里有多少学员？男：目前有八个人。男：教练会先帮助大家学习基本握拍动作，不要急着比较成绩。女：听说教练很有耐心，我也想跟着学。",
-        "pinyin": "nǚ： wǒ xiǎng bào míng cān jiā pīng pāng qiú kè， tīng shuō yǒu shì hé xīn shǒu de bān. nán： xīn shǒu bān měi gè xīng qī èr shàng kè. nǚ： jǐ diǎn kāi shǐ？ nán： wǎn shàng liù diǎn kāi shǐ， de diǎn zài xué xiào tǐ yù guǎn. nǚ： nà shàng kè de diǎn shì zài xué xiào tǐ yù guǎn， duì ma？ nán： duì， zhè gè bān yóu lǐ jiào liàn fù zé zhǐ dǎo. nǚ： yī jié kè dà yuē yī xiǎo shí ma？ nán： méi cuò. nǚ： dì yī cì qù shàng kè yào dài shén me？ nán： zhǔn bèi pīng pāng qiú pāi jiù xíng. nǚ： bān lǐ yǒu duō shǎo xué yuán？ nán： mù qián yǒu bā gè rén. nán： jiào liàn huì xiān bāng zhù dà jiā xué xí jī běn wò pāi dòng zuò， bù yào jí zhe bǐ jiào chéng jì. nǚ： tīng shuō jiào liàn hěn yǒu nài xīn， wǒ yě xiǎng gēn zhe xué.",
+        "pinyin": "nǚ： wǒ xiǎng bào míng cān jiā pīng pāng qiú kè， tīng shuō yǒu shì hé xīn shǒu de bān. nán： xīn shǒu bān měi gè xīng qī èr shàng kè. nǚ： jǐ diǎn kāi shǐ？ nán： wǎn shàng liù diǎn kāi shǐ， dì diǎn zài xué xiào tǐ yù guǎn. nǚ： nà shàng kè dì diǎn shì zài xué xiào tǐ yù guǎn， duì ma？ nán： duì， zhè gè bān yóu lǐ jiào liàn fù zé zhǐ dǎo. nǚ： yī jié kè dà yuē yī xiǎo shí ma？ nán： méi cuò. nǚ： dì yī cì qù shàng kè yào dài shén me？ nán： zhǔn bèi pīng pāng qiú pāi jiù xíng. nǚ： bān lǐ yǒu duō shǎo xué yuán？ nán： mù qián yǒu bā gè rén. nán： jiào liàn huì xiān bāng zhù dà jiā xué xí jī běn wò pāi dòng zuò， bù yào jí zhe bǐ jiào chéng jì. nǚ： tīng shuō jiào liàn hěn yǒu nài xīn， wǒ yě xiǎng gēn zhe xué.",
         "nghia": "Lớp bóng bàn thứ ba lúc 6h tối tại nhà thể thao, huấn luyện viên Lý, 1 giờ, mang vợt, 8 người, học động tác cầm vợt; HLV kiên nhẫn.",
         "cauhoi": [
           {
@@ -242,7 +242,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Đi bộ cùng bạn",
         "doan": "女：我最近参加了快走活动，觉得很有意思。男：你在哪里练习？女：在公园。女：我通常每周星期三去一次。男：你几点开始？女：早上七点。男：你为什么选择这项活动？女：主要是想放松心情。女：我常和同学一起参加。男：去练习需要带什么？女：我会带水杯。男：教练提醒你什么？女：注意自己的节奏，不勉强自己。女：我每次大约练二十分钟，感觉舒服就好。男：好，练习结束以后可以一起聊聊天。",
-        "pinyin": "nǚ： wǒ zuì jìn cān jiā le kuài zǒu huó dòng， jué dé hěn yǒu yì sī. nán： nǐ zài nǎ lǐ liàn xí？ nǚ： zài gōng yuán. nǚ： wǒ tōng cháng měi zhōu xīng qī sān qù yī cì. nán： nǐ jǐ diǎn kāi shǐ？ nǚ： zǎo shàng qī diǎn. nán： nǐ wèi shén me xuǎn zé zhè xiàng huó dòng？ nǚ： zhǔ yào shì xiǎng fàng sōng xīn qíng. nǚ： wǒ cháng hé tóng xué yī qǐ cān jiā. nán： qù liàn xí xū yào dài shén me？ nǚ： wǒ huì dài shuǐ bēi. nán： jiào liàn tí xǐng nǐ shén me？ nǚ： zhù yì zì jǐ de jié zòu， bù miǎn qiáng zì jǐ. nǚ： wǒ měi cì dà yuē liàn èr shí fēn zhōng， gǎn jué shū fú jiù hǎo. nán： hǎo， liàn xí jié shù yǐ hòu kě yǐ yī qǐ liáo liáo tiān.",
+        "pinyin": "nǚ： wǒ zuì jìn cān jiā le kuài zǒu huó dòng， jué de hěn yǒu yì sī. nán： nǐ zài nǎ lǐ liàn xí？ nǚ： zài gōng yuán. nǚ： wǒ tōng cháng měi zhōu xīng qī sān qù yī cì. nán： nǐ jǐ diǎn kāi shǐ？ nǚ： zǎo shàng qī diǎn. nán： nǐ wèi shén me xuǎn zé zhè xiàng huó dòng？ nǚ： zhǔ yào shì xiǎng fàng sōng xīn qíng. nǚ： wǒ cháng hé tóng xué yī qǐ cān jiā. nán： qù liàn xí xū yào dài shén me？ nǚ： wǒ huì dài shuǐ bēi. nán： jiào liàn tí xǐng nǐ shén me？ nǚ： zhù yì zì jǐ de jié zòu， bù miǎn qiáng zì jǐ. nǚ： wǒ měi cì dà yuē liàn èr shí fēn zhōng， gǎn jué shū fú jiù hǎo. nán： hǎo， liàn xí jié shù yǐ hòu kě yǐ yī qǐ liáo liáo tiān.",
         "nghia": "Đi bộ nhanh ở công viên mỗi thứ tư lúc 7 giờ sáng, muốn thư giãn, đi với bạn học, mang nước, chú ý nhịp độ, 20 phút, rồi trò chuyện.",
         "cauhoi": [
           {
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Từ người mới đến yêu thích vận động",
         "doan": "小韩以前没有参加运动队，后来爱上了乒乓球。他在学校体育馆参加了面向初学者的活动。活动每周安排三次训练。第一次训练时，他只能完成几个简单的发球动作。他和同学一同练习，互相鼓励。最初的困难是控制球的方向。教练建议他从基本动作开始练习，而不是只关注成绩。后来他的发球技术明显有了进步。他现在每次练完都觉得十分开心。他希望今后继续参加活动，目标是坚持参加自己喜欢的运动。",
-        "pinyin": "xiǎo hán yǐ qián méi yǒu cān jiā yùn dòng duì， hòu lái ài shàng le pīng pāng qiú. tā zài xué xiào tǐ yù guǎn cān jiā le miàn xiàng chū xué zhě de huó dòng. huó dòng měi zhōu ān pái sān cì xùn liàn. dì yī cì xùn liàn shí， tā zhǐ néng wán chéng jǐ gè jiǎn dān de fā qiú dòng zuò. tā hé tóng xué yī tóng liàn xí， hù xiāng gǔ lì. zuì chū de kùn nán shì kòng zhì qiú de fāng xiàng. jiào liàn jiàn yì tā cóng jī běn dòng zuò kāi shǐ liàn xí， ér bù shì zhǐ guān zhù chéng jì. hòu lái tā de fā qiú jì shù míng xiǎn yǒu le jìn bù. tā xiàn zài měi cì liàn wán dōu jué dé shí fēn kāi xīn. tā xī wàng jīn hòu jì xù cān jiā huó dòng， mù biāo shì jiān chí cān jiā zì jǐ xǐ huān de yùn dòng.",
+        "pinyin": "xiǎo hán yǐ qián méi yǒu cān jiā yùn dòng duì， hòu lái ài shàng le pīng pāng qiú. tā zài xué xiào tǐ yù guǎn cān jiā le miàn xiàng chū xué zhě de huó dòng. huó dòng měi zhōu ān pái sān cì xùn liàn. dì yī cì xùn liàn shí， tā zhǐ néng wán chéng jǐ gè jiǎn dān de fā qiú dòng zuò. tā hé tóng xué yī tóng liàn xí， hù xiāng gǔ lì. zuì chū de kùn nán shì kòng zhì qiú de fāng xiàng. jiào liàn jiàn yì tā cóng jī běn dòng zuò kāi shǐ liàn xí， ér bù shì zhǐ guān zhù chéng jì. hòu lái tā de fā qiú jì shù míng xiǎn yǒu le jìn bù. tā xiàn zài měi cì liàn wán dōu jué de shí fēn kāi xīn. tā xī wàng jīn hòu jì xù cān jiā huó dòng， mù biāo shì jiān chí cān jiā zì jǐ xǐ huān de yùn dòng.",
         "nghia": "Tiểu Hàn tham gia bóng bàn ở trường, 3 buổi/tuần, ban đầu chỉ phát bóng, tập với bạn cùng lớp, khó kiểm soát hướng bóng, HLV khuyên luyện từ động tác cơ bản, phát bóng tiến bộ, vui, muốn tham gia đều đặn.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Đội bóng rổ sinh viên",
         "doan": "为了丰富课余生活，学校成立了一支篮球队。球队通常在每周星期四训练。训练地点在操场。目前队里共有十个人。由队长负责制定训练计划。第一次比赛时，队员遇到的主要困难是配合不够熟练。比赛结束后，他们坐在一起分析比赛中的问题。接下来教练重点鼓励队员互相帮助。一个月后，球队配合比以前更好了。这次经历让大家认识到，团队合作非常重要。",
-        "pinyin": "wèi le fēng fù kè yú shēng huó， xué xiào chéng lì le yī zhī lán qiú duì. qiú duì tōng cháng zài měi zhōu xīng qī sì xùn liàn. xùn liàn de diǎn zài cāo chǎng. mù qián duì lǐ gòng yǒu shí gè rén. yóu duì zhǎng fù zé zhì dìng xùn liàn jì huà. dì yī cì bǐ sài shí， duì yuán yù dào de zhǔ yào kùn nán shì pèi hé bù gòu shú liàn. bǐ sài jié shù hòu， tā men zuò zài yī qǐ fēn xī bǐ sài zhōng de wèn tí. jiē xià lái jiào liàn zhòng diǎn gǔ lì duì yuán hù xiāng bāng zhù. yī gè yuè hòu， qiú duì pèi hé bǐ yǐ qián gèng hǎo le. zhè cì jīng lì ràng dà jiā rèn shí dào， tuán duì hé zuò fēi cháng zhòng yào.",
+        "pinyin": "wèi le fēng fù kè yú shēng huó， xué xiào chéng lì le yī zhī lán qiú duì. qiú duì tōng cháng zài měi zhōu xīng qī sì xùn liàn. xùn liàn dì diǎn zài cāo chǎng. mù qián duì lǐ gòng yǒu shí gè rén. yóu duì zhǎng fù zé zhì dìng xùn liàn jì huà. dì yī cì bǐ sài shí， duì yuán yù dào de zhǔ yào kùn nán shì pèi hé bù gòu shú liàn. bǐ sài jié shù hòu， tā men zuò zài yī qǐ fēn xī bǐ sài zhōng de wèn tí. jiē xià lái jiào liàn zhòng diǎn gǔ lì duì yuán hù xiāng bāng zhù. yī gè yuè hòu， qiú duì pèi hé bǐ yǐ qián gèng hǎo le. zhè cì jīng lì ràng dà jiā rèn shí dào， tuán duì hé zuò fēi cháng zhòng yào.",
         "nghia": "Trường lập đội bóng rổ, thứ năm tập tại sân trường, 10 người, đội trưởng phụ trách, khó phối hợp, cùng phân tích trận đấu, HLV khuyến khích, sau tháng phối hợp tốt, hiểu giá trị hợp tác.",
         "cauhoi": [
           {
@@ -824,7 +824,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Lớp cầu lông cuối tuần",
         "doan": "女：我想报名参加羽毛球课，听说有适合新手的班。男：新手班每个星期六上课。女：几点开始？男：下午三点开始，地点在社区体育馆。女：那上课地点是在社区体育馆，对吗？男：对，这个班由张教练负责指导。女：一节课大约四十分钟吗？男：没错。女：第一次去上课要带什么？男：准备运动鞋就行。女：班里有多少学员？男：目前有十二个人。男：教练会先帮助大家学习基本步法，不要急着比较成绩。女：听说教练很认真细致，我也想跟着学。",
-        "pinyin": "nǚ： wǒ xiǎng bào míng cān jiā yǔ máo qiú kè， tīng shuō yǒu shì hé xīn shǒu de bān. nán： xīn shǒu bān měi gè xīng qī liù shàng kè. nǚ： jǐ diǎn kāi shǐ？ nán： xià wǔ sān diǎn kāi shǐ， de diǎn zài shè qū tǐ yù guǎn. nǚ： nà shàng kè de diǎn shì zài shè qū tǐ yù guǎn， duì ma？ nán： duì， zhè gè bān yóu zhāng jiào liàn fù zé zhǐ dǎo. nǚ： yī jié kè dà yuē sì shí fēn zhōng ma？ nán： méi cuò. nǚ： dì yī cì qù shàng kè yào dài shén me？ nán： zhǔn bèi yùn dòng xié jiù xíng. nǚ： bān lǐ yǒu duō shǎo xué yuán？ nán： mù qián yǒu shí èr gè rén. nán： jiào liàn huì xiān bāng zhù dà jiā xué xí jī běn bù fǎ， bù yào jí zhe bǐ jiào chéng jì. nǚ： tīng shuō jiào liàn hěn rèn zhēn xì zhì， wǒ yě xiǎng gēn zhe xué.",
+        "pinyin": "nǚ： wǒ xiǎng bào míng cān jiā yǔ máo qiú kè， tīng shuō yǒu shì hé xīn shǒu de bān. nán： xīn shǒu bān měi gè xīng qī liù shàng kè. nǚ： jǐ diǎn kāi shǐ？ nán： xià wǔ sān diǎn kāi shǐ， dì diǎn zài shè qū tǐ yù guǎn. nǚ： nà shàng kè dì diǎn shì zài shè qū tǐ yù guǎn， duì ma？ nán： duì， zhè gè bān yóu zhāng jiào liàn fù zé zhǐ dǎo. nǚ： yī jié kè dà yuē sì shí fēn zhōng ma？ nán： méi cuò. nǚ： dì yī cì qù shàng kè yào dài shén me？ nán： zhǔn bèi yùn dòng xié jiù xíng. nǚ： bān lǐ yǒu duō shǎo xué yuán？ nán： mù qián yǒu shí èr gè rén. nán： jiào liàn huì xiān bāng zhù dà jiā xué xí jī běn bù fǎ， bù yào jí zhe bǐ jiào chéng jì. nǚ： tīng shuō jiào liàn hěn rèn zhēn xì zhì， wǒ yě xiǎng gēn zhe xué.",
         "nghia": "Lớp cầu lông thứ bảy 3h tại nhà thể thao cộng đồng, HLV Trương, 40 phút, giày thể thao, 12 người, học bước di chuyển, hướng dẫn tỉ mỉ.",
         "cauhoi": [
           {
@@ -1060,7 +1060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Tập thể dục ở nhà",
         "doan": "女：我最近参加了健身操活动，觉得很有意思。男：你在哪里练习？女：在社区活动室。女：我通常每周星期五去一次。男：你几点开始？女：晚上八点。男：你为什么选择这项活动？女：主要是想下班后放松一下。女：我常和姐姐一起参加。男：去练习需要带什么？女：我会带毛巾。男：教练提醒你什么？女：注意动作是否准确，不勉强自己。女：我每次大约练半小时，感觉舒服就好。男：好，练习结束以后可以一起听听音乐。",
-        "pinyin": "nǚ： wǒ zuì jìn cān jiā le jiàn shēn cāo huó dòng， jué dé hěn yǒu yì sī. nán： nǐ zài nǎ lǐ liàn xí？ nǚ： zài shè qū huó dòng shì. nǚ： wǒ tōng cháng měi zhōu xīng qī wǔ qù yī cì. nán： nǐ jǐ diǎn kāi shǐ？ nǚ： wǎn shàng bā diǎn. nán： nǐ wèi shén me xuǎn zé zhè xiàng huó dòng？ nǚ： zhǔ yào shì xiǎng xià bān hòu fàng sōng yī xià. nǚ： wǒ cháng hé jiě jiě yī qǐ cān jiā. nán： qù liàn xí xū yào dài shén me？ nǚ： wǒ huì dài máo jīn. nán： jiào liàn tí xǐng nǐ shén me？ nǚ： zhù yì dòng zuò shì fǒu zhǔn què， bù miǎn qiáng zì jǐ. nǚ： wǒ měi cì dà yuē liàn bàn xiǎo shí， gǎn jué shū fú jiù hǎo. nán： hǎo， liàn xí jié shù yǐ hòu kě yǐ yī qǐ tīng tīng yīn lè.",
+        "pinyin": "nǚ： wǒ zuì jìn cān jiā le jiàn shēn cāo huó dòng， jué de hěn yǒu yì sī. nán： nǐ zài nǎ lǐ liàn xí？ nǚ： zài shè qū huó dòng shì. nǚ： wǒ tōng cháng měi zhōu xīng qī wǔ qù yī cì. nán： nǐ jǐ diǎn kāi shǐ？ nǚ： wǎn shàng bā diǎn. nán： nǐ wèi shén me xuǎn zé zhè xiàng huó dòng？ nǚ： zhǔ yào shì xiǎng xià bān hòu fàng sōng yī xià. nǚ： wǒ cháng hé jiě jiě yī qǐ cān jiā. nán： qù liàn xí xū yào dài shén me？ nǚ： wǒ huì dài máo jīn. nán： jiào liàn tí xǐng nǐ shén me？ nǚ： zhù yì dòng zuò shì fǒu zhǔn què， bù miǎn qiáng zì jǐ. nǚ： wǒ měi cì dà yuē liàn bàn xiǎo shí， gǎn jué shū fú jiù hǎo. nán： hǎo， liàn xí jié shù yǐ hòu kě yǐ yī qǐ tīng tīng yīn yuè.",
         "nghia": "Nữ tập aerobic tại phòng sinh hoạt, thứ sáu 8h tối, muốn thư giãn sau làm, tập với chị, mang khăn, chú ý động tác chính xác, 30 phút, rồi nghe nhạc.",
         "cauhoi": [
           {
@@ -1402,7 +1402,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Học chạy tiếp sức",
         "doan": "小高以前没有参加运动队，后来爱上了接力跑。他在操场参加了面向初学者的活动。活动每周安排两次训练。第一次训练时，他只能完成简单的交接动作。他和队友一同练习，互相鼓励。最初的困难是交接时机。教练建议他先慢慢熟悉动作，而不是只关注成绩。后来他的配合能力明显有了进步。他现在每次练完都觉得十分满意。他希望今后继续参加活动，目标是享受运动带来的乐趣。",
-        "pinyin": "xiǎo gāo yǐ qián méi yǒu cān jiā yùn dòng duì， hòu lái ài shàng le jiē lì pǎo. tā zài cāo chǎng cān jiā le miàn xiàng chū xué zhě de huó dòng. huó dòng měi zhōu ān pái liǎng cì xùn liàn. dì yī cì xùn liàn shí， tā zhǐ néng wán chéng jiǎn dān de jiāo jiē dòng zuò. tā hé duì yǒu yī tóng liàn xí， hù xiāng gǔ lì. zuì chū de kùn nán shì jiāo jiē shí jī. jiào liàn jiàn yì tā xiān màn màn shú xī dòng zuò， ér bù shì zhǐ guān zhù chéng jì. hòu lái tā de pèi hé néng lì míng xiǎn yǒu le jìn bù. tā xiàn zài měi cì liàn wán dōu jué dé shí fēn mǎn yì. tā xī wàng jīn hòu jì xù cān jiā huó dòng， mù biāo shì xiǎng shòu yùn dòng dài lái de lè qù.",
+        "pinyin": "xiǎo gāo yǐ qián méi yǒu cān jiā yùn dòng duì， hòu lái ài shàng le jiē lì pǎo. tā zài cāo chǎng cān jiā le miàn xiàng chū xué zhě de huó dòng. huó dòng měi zhōu ān pái liǎng cì xùn liàn. dì yī cì xùn liàn shí， tā zhǐ néng wán chéng jiǎn dān de jiāo jiē dòng zuò. tā hé duì yǒu yī tóng liàn xí， hù xiāng gǔ lì. zuì chū de kùn nán shì jiāo jiē shí jī. jiào liàn jiàn yì tā xiān màn màn shú xī dòng zuò， ér bù shì zhǐ guān zhù chéng jì. hòu lái tā de pèi hé néng lì míng xiǎn yǒu le jìn bù. tā xiàn zài měi cì liàn wán dōu jué de shí fēn mǎn yì. tā xī wàng jīn hòu jì xù cān jiā huó dòng， mù biāo shì xiǎng shòu yùn dòng dài lái de lè qù.",
         "nghia": "Tiểu Cao học chạy tiếp sức ở sân tập, 2 buổi/tuần, đầu tập chuyền gậy, tập với đồng đội, khó trao gậy đúng lúc, HLV tập chậm cho quen, phối hợp tiến bộ, hài lòng, hưởng niềm vui thể thao.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Thành lập đội bóng đá",
         "doan": "为了丰富课余生活，社区成立了一支足球队。球队通常在每周星期日训练。训练地点在操场。目前队里共有十二个人。由教练负责制定训练计划。第一次比赛时，队员遇到的主要困难是传球不够准确。比赛结束后，他们坐在一起观看比赛录像。接下来教练重点鼓励队员互相帮助。一个月后，球队传球准确多了。这次经历让大家认识到，共同进步比只看输赢更重要。",
-        "pinyin": "wèi le fēng fù kè yú shēng huó， shè qū chéng lì le yī zhī zú qiú duì. qiú duì tōng cháng zài měi zhōu xīng qī rì xùn liàn. xùn liàn de diǎn zài cāo chǎng. mù qián duì lǐ gòng yǒu shí èr gè rén. yóu jiào liàn fù zé zhì dìng xùn liàn jì huà. dì yī cì bǐ sài shí， duì yuán yù dào de zhǔ yào kùn nán shì chuán qiú bù gòu zhǔn què. bǐ sài jié shù hòu， tā men zuò zài yī qǐ guān kàn bǐ sài lù xiàng. jiē xià lái jiào liàn zhòng diǎn gǔ lì duì yuán hù xiāng bāng zhù. yī gè yuè hòu， qiú duì chuán qiú zhǔn què duō le. zhè cì jīng lì ràng dà jiā rèn shí dào， gòng tóng jìn bù bǐ zhǐ kàn shū yíng gèng zhòng yào.",
+        "pinyin": "wèi le fēng fù kè yú shēng huó， shè qū chéng lì le yī zhī zú qiú duì. qiú duì tōng cháng zài měi zhōu xīng qī rì xùn liàn. xùn liàn dì diǎn zài cāo chǎng. mù qián duì lǐ gòng yǒu shí èr gè rén. yóu jiào liàn fù zé zhì dìng xùn liàn jì huà. dì yī cì bǐ sài shí， duì yuán yù dào de zhǔ yào kùn nán shì chuán qiú bù gòu zhǔn què. bǐ sài jié shù hòu， tā men zuò zài yī qǐ guān kàn bǐ sài lù xiàng. jiē xià lái jiào liàn zhòng diǎn gǔ lì duì yuán hù xiāng bāng zhù. yī gè yuè hòu， qiú duì chuán qiú zhǔn què duō le. zhè cì jīng lì ràng dà jiā rèn shí dào， gòng tóng jìn bù bǐ zhǐ kàn shū yíng gèng zhòng yào.",
         "nghia": "Cộng đồng lập đội bóng đá, chủ nhật ở sân tập, 12 người, HLV phụ trách, khó truyền bóng, phân tích video, sau tháng truyền chính xác, hiểu tiến bộ hơn thắng thua.",
         "cauhoi": [
           {
@@ -1642,7 +1642,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[17] = {
       {
         "title": "Tập động tác đúng",
         "doan": "女：我刚办了健身房的会员卡。男：教练教你哪些内容？女：主要是正确的动作。男：你可以对着镜子观察动作。女：练习了两周，我感觉动作比以前准确了。男：真不错，我相信你会继续进步。",
-        "pinyin": "nǚ： wǒ gāng bàn le jiàn shēn fáng de huì yuán kǎ. nán： jiào liàn jiào nǐ nǎ xiē nèi róng？ nǚ： zhǔ yào shì zhèng què de dòng zuò. nán： nǐ kě yǐ duì zhe jìng zǐ guān chá dòng zuò. nǚ： liàn xí le liǎng zhōu， wǒ gǎn jué dòng zuò bǐ yǐ qián zhǔn què le. nán： zhēn bù cuò， wǒ xiāng xìn nǐ huì jì xù jìn bù.",
+        "pinyin": "nǚ： wǒ gāng bàn le jiàn shēn fáng de huì yuán kǎ. nán： jiào liàn jiāo nǐ nǎ xiē nèi róng？ nǚ： zhǔ yào shì zhèng què de dòng zuò. nán： nǐ kě yǐ duì zhe jìng zǐ guān chá dòng zuò. nǚ： liàn xí le liǎng zhōu， wǒ gǎn jué dòng zuò bǐ yǐ qián zhǔn què le. nán： zhēn bù cuò， wǒ xiāng xìn nǐ huì jì xù jìn bù.",
         "nghia": "Nữ mới tập ở phòng gym, HLV nhắc động tác, tập trước gương, thấy tiến bộ, được bạn động viên.",
         "cauhoi": [
           {

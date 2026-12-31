@@ -124,19 +124,19 @@ const LUYENTAP_HSK3 = [
         giaithich: "'哪天' dùng trong câu trần thuật chỉ một ngày nào đó chưa xác định cụ thể."
       },
       {
-        cauhoi: "李文是______年轻人吗？",
+        cauhoi: "李文是______年轻人吗？", "cue": "Dùng thứ tự: chỉ thị + lượng từ, trạng thái/mặc trang phục, đặc điểm mái tóc.",
         dapan: ["短头发的穿着黑衣服的那个", "那个短头发的穿着黑衣服的", "那个穿着黑衣服的短头发的", "黑衣服的穿着短头发的那个"],
         dung: 2,
         giaithich: "Trật tự nhiều định ngữ: chỉ thị + lượng từ (那个) -> trạng thái/động tác (穿着黑衣服的) -> đặc điểm (短头发的)."
       },
       {
-        cauhoi: "______是我的朋友。",
+        cauhoi: "______是我的朋友。", "cue": "Đặt cụm thời gian trước cụm chỉ hành động, sau đó là số lượng người.",
         dapan: ["两个人昨天和家月一起看电影的", "昨天和家月一起看电影的两个人", "和家月昨天一起看电影的两个人", "昨天两个人和家月一起看电影的"],
         dung: 1,
         giaithich: "Trật tự nhiều định ngữ: thời gian (昨天) -> động tác (和家月一起看电影的) -> số lượng (两个人)."
       },
       {
-        cauhoi: "我______衣服在哪儿？",
+        cauhoi: "我______衣服在哪儿？", "cue": "Dùng thứ tự: chỉ thị + lượng từ, hành động mới mua, đặc điểm màu sắc.",
         dapan: ["白色的那件新买的", "那件白色的衣服新买的", "白色的那个新买的", "那件新买的白色的"],
         dung: 3,
         giaithich: "Trật tự nhiều định ngữ: chỉ thị + lượng từ (那件) -> động tác (新买的) -> đặc điểm màu sắc (白色的)."
@@ -292,7 +292,7 @@ const LUYENTAP_HSK3 = [
         giaithich: "Dùng '又忙又累' (vừa bận vừa mệt) để biểu thị hai trạng thái song song."
       },
       {
-        cauhoi: "您点的这些菜真不错，______菜都好吃。",
+        cauhoi: "您点的这些菜真不错，______菜都好吃。", "cue": "Dùng đại từ 哪 kết hợp lượng từ để chỉ từng món đã gọi.",
         dapan: ["什么", "哪个", "谁", "怎么"],
         dung: 1,
         giaithich: "'哪个 + danh từ + 都' biểu thị phiếm chỉ: món nào cũng ngon."

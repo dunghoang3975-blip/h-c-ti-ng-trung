@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Chuyến đi vườn thú",
         "doan": "女：节假日人太多，我们星期五去野生动物园吧。男：好，我们早上八点在学校门口见。女：那里有直达的公交车，不必换车。男：在网上提前买票，每人八十元。女：我怎么也忘不了上次看见的东北虎。男：工作人员说千万不要给动物喂食。女：我带了地图，可以先去树林那边。男：中午我们在休息区吃面条。女：下午三点长颈鹿区有讲解活动。男：最后买一张照片留作纪念吧。",
-        "pinyin": "nǚ： jié jiǎ rì rén tài duō， wǒ men xīng qī wǔ qù yě shēng dòng wù yuán ba. nán： hǎo， wǒ men zǎo shàng bā diǎn zài xué xiào mén kǒu jiàn. nǚ： nà lǐ yǒu zhí dá de gōng jiāo chē， bù bì huàn chē. nán： zài wǎng shàng tí qián mǎi piào， měi rén bā shí yuán. nǚ： wǒ zěn me yě wàng bù le shàng cì kàn jiàn de dōng běi hǔ. nán： gōng zuò rén yuán shuō qiān wàn bù yào gěi dòng wù wèi shí. nǚ： wǒ dài le de tú， kě yǐ xiān qù shù lín nà biān. nán： zhōng wǔ wǒ men zài xiū xī qū chī miàn tiáo. nǚ： xià wǔ sān diǎn zhǎng jǐng lù qū yǒu jiǎng jiě huó dòng. nán： zuì hòu mǎi yī zhāng zhào piàn liú zuò jì niàn ba.",
+        "pinyin": "nǚ： jié jià rì rén tài duō， wǒ men xīng qī wǔ qù yě shēng dòng wù yuán ba. nán： hǎo， wǒ men zǎo shàng bā diǎn zài xué xiào mén kǒu jiàn. nǚ： nà lǐ yǒu zhí dá de gōng jiāo chē， bù bì huàn chē. nán： zài wǎng shàng tí qián mǎi piào， měi rén bā shí yuán. nǚ： wǒ zěn me yě wàng bù le shàng cì kàn jiàn de dōng běi hǔ. nán： gōng zuò rén yuán shuō qiān wàn bù yào gěi dòng wù wèi shí. nǚ： wǒ dài le dì tú， kě yǐ xiān qù shù lín nà biān. nán： zhōng wǔ wǒ men zài xiū xī qū chī miàn tiáo. nǚ： xià wǔ sān diǎn cháng jǐng lù qū yǒu jiǎng jiě huó dòng. nán： zuì hòu mǎi yī zhāng zhào piàn liú zuò jì niàn ba.",
         "nghia": "Hai bạn đi vườn thú thứ sáu, tránh ngày lễ, đi xe buýt lúc 8 giờ, mua vé online, xem hổ Đông Bắc, không được cho động vật ăn, nghỉ trưa, rồi xem hươu cao cổ và mua ảnh lưu niệm.",
         "cauhoi": [
           {
@@ -124,7 +124,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Đêm Trung thu",
         "doan": "男：作为加拿大留学生，我第一次在中国过中秋节。女：欢迎你来我家，星期三正好是中秋节。男：我大约晚上六点到，来得及吃晚饭吗？女：可以，我妈妈准备了好几种月饼。男：我想带些葡萄，你们喜欢吗？女：吃完饭，我们去附近的剧院看演出吧。男：演出大约一个小时就结束吧？女：对，票已经买好了，每张六十元。男：我估计晚上九点左右可以回宿舍。女：别忘了给加拿大的父母打个视频电话。",
-        "pinyin": "nán： zuò wèi jiā ná dà liú xué shēng， wǒ dì yī cì zài zhōng guó guò zhōng qiū jié. nǚ： huān yíng nǐ lái wǒ jiā， xīng qī sān zhèng hǎo shì zhōng qiū jié. nán： wǒ dà yuē wǎn shàng liù diǎn dào， lái dé jí chī wǎn fàn ma？ nǚ： kě yǐ， wǒ mā mā zhǔn bèi le hǎo jǐ zhǒng yuè bǐng. nán： wǒ xiǎng dài xiē pú táo， nǐ men xǐ huān ma？ nǚ： chī wán fàn， wǒ men qù fù jìn de jù yuàn kàn yǎn chū ba. nán： yǎn chū dà yuē yī gè xiǎo shí jiù jié shù ba？ nǚ： duì， piào yǐ jīng mǎi hǎo le， měi zhāng liù shí yuán. nán： wǒ gū jì wǎn shàng jiǔ diǎn zuǒ yòu kě yǐ huí sù shě. nǚ： bié wàng le gěi jiā ná dà de fù mǔ dǎ gè shì pín diàn huà.",
+        "pinyin": "nán： zuò wéi jiā ná dà liú xué shēng， wǒ dì yī cì zài zhōng guó guò zhōng qiū jié. nǚ： huān yíng nǐ lái wǒ jiā， xīng qī sān zhèng hǎo shì zhōng qiū jié. nán： wǒ dà yuē wǎn shàng liù diǎn dào， lái de jí chī wǎn fàn ma？ nǚ： kě yǐ， wǒ mā mā zhǔn bèi le hǎo jǐ zhǒng yuè bǐng. nán： wǒ xiǎng dài xiē pú táo， nǐ men xǐ huān ma？ nǚ： chī wán fàn， wǒ men qù fù jìn de jù yuàn kàn yǎn chū ba. nán： yǎn chū dà yuē yī gè xiǎo shí jiù jié shù ba？ nǚ： duì， piào yǐ jīng mǎi hǎo le， měi zhāng liù shí yuán. nán： wǒ gū jì wǎn shàng jiǔ diǎn zuǒ yòu kě yǐ huí sù shě. nǚ： bié wàng le gěi jiā ná dà de fù mǔ dǎ gè shì pín diàn huà.",
         "nghia": "Bạn quốc tế người Canada đón Trung thu cùng gia đình bạn, đến lúc sáu tối, mua nho, ăn bánh trung thu, đi xem biểu diễn, về nhà lúc chín giờ, gọi bố mẹ.",
         "cauhoi": [
           {
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Ký ức năm mới",
         "doan": "我小时候，每年春节都在外婆家度过。除夕下午，外婆会先去市场买新鲜的蔬菜。我们几个孩子负责把西红柿洗干净。舅舅最会包饺子，总是教我怎么把饺子包好。年夜饭通常七点左右开始。吃完饭后，我们到街道上看舞狮表演。回家以后，外婆常给我们讲她童年的故事。今年家里大约有三十个人回来团圆。虽然我已经到了中年，却仍然喜欢外婆做的饺子。对我来说，这顿年夜饭的意义是家人的团圆。",
-        "pinyin": "wǒ xiǎo shí hòu， měi nián chūn jié dōu zài wài pó jiā dù guò. chú xī xià wǔ， wài pó huì xiān qù shì chǎng mǎi xīn xiān de shū cài. wǒ men jǐ gè hái zǐ fù zé bǎ xī hóng shì xǐ gàn jìng. jiù jiù zuì huì bāo jiǎo zǐ， zǒng shì jiào wǒ zěn me bǎ jiǎo zǐ bāo hǎo. nián yè fàn tōng cháng qī diǎn zuǒ yòu kāi shǐ. chī wán fàn hòu， wǒ men dào jiē dào shàng kàn wǔ shī biǎo yǎn. huí jiā yǐ hòu， wài pó cháng gěi wǒ men jiǎng tā tóng nián de gù shì. jīn nián jiā lǐ dà yuē yǒu sān shí gè rén huí lái tuán yuán. suī rán wǒ yǐ jīng dào le zhōng nián， què réng rán xǐ huān wài pó zuò de jiǎo zǐ. duì wǒ lái shuō， zhè dùn nián yè fàn de yì yì shì jiā rén de tuán yuán.",
+        "pinyin": "wǒ xiǎo shí hòu， měi nián chūn jié dōu zài wài pó jiā dù guò. chú xī xià wǔ， wài pó huì xiān qù shì chǎng mǎi xīn xiān de shū cài. wǒ men jǐ gè hái zǐ fù zé bǎ xī hóng shì xǐ gān jìng. jiù jiù zuì huì bāo jiǎo zǐ， zǒng shì jiāo wǒ zěn me bǎ jiǎo zǐ bāo hǎo. nián yè fàn tōng cháng qī diǎn zuǒ yòu kāi shǐ. chī wán fàn hòu， wǒ men dào jiē dào shàng kàn wǔ shī biǎo yǎn. huí jiā yǐ hòu， wài pó cháng gěi wǒ men jiǎng tā tóng nián de gù shì. jīn nián jiā lǐ dà yuē yǒu sān shí gè rén huí lái tuán yuán. suī rán wǒ yǐ jīng dào le zhōng nián， què réng rán xǐ huān wài pó zuò de jiǎo zǐ. duì wǒ lái shuō， zhè dùn nián yè fàn de yì yì shì jiā rén de tuán yuán.",
         "nghia": "Người kể nhớ tuổi thơ ở nhà bà ngoại vào dịp Tết; chuẩn bị rau, làm sủi cảo, xem múa lân, bà kể chuyện, năm nay 30 người tụ họp. Món ăn không đắt nhưng có ý nghĩa đoàn viên.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Một ngày ở khu thắng cảnh",
         "doan": "国庆节第一天，李华和同学去了城外的景区。为了避开人最多的时候，他们早上七点就到了。景区门口的工作人员给了他们一张地图。他们沿着树林里的小路步行了半小时。到了山顶，他们发现景色一处比一处美。山顶有几个游客留下的空瓶子，同学们主动捡了起来。午饭时，他们吃自己带来的面包和水果。李华在河边拍了十张照片作为纪念。下午四点半，大家坐旅游大巴返回学校。回到学校以后，李华最想分享的是山顶的美丽风景。",
-        "pinyin": "guó qìng jié dì yī tiān， lǐ huá hé tóng xué qù le chéng wài de jǐng qū. wèi le bì kāi rén zuì duō de shí hòu， tā men zǎo shàng qī diǎn jiù dào le. jǐng qū mén kǒu de gōng zuò rén yuán gěi le tā men yī zhāng de tú. tā men yán zhe shù lín lǐ de xiǎo lù bù xíng le bàn xiǎo shí. dào le shān dǐng， tā men fā xiàn jǐng sè yī chù bǐ yī chù měi. shān dǐng yǒu jǐ gè yóu kè liú xià de kōng píng zǐ， tóng xué men zhǔ dòng jiǎn le qǐ lái. wǔ fàn shí， tā men chī zì jǐ dài lái de miàn bāo hé shuǐ guǒ. lǐ huá zài hé biān pāi le shí zhāng zhào piàn zuò wèi jì niàn. xià wǔ sì diǎn bàn， dà jiā zuò lǚ yóu dà bā fǎn huí xué xiào. huí dào xué xiào yǐ hòu， lǐ huá zuì xiǎng fēn xiǎng de shì shān dǐng de měi lì fēng jǐng.",
+        "pinyin": "guó qìng jié dì yī tiān， lǐ huá hé tóng xué qù le chéng wài de jǐng qū. wèi le bì kāi rén zuì duō de shí hòu， tā men zǎo shàng qī diǎn jiù dào le. jǐng qū mén kǒu de gōng zuò rén yuán gěi le tā men yī zhāng dì tú. tā men yán zhe shù lín lǐ de xiǎo lù bù xíng le bàn xiǎo shí. dào le shān dǐng， tā men fā xiàn jǐng sè yī chù bǐ yī chù měi. shān dǐng yǒu jǐ gè yóu kè liú xià de kōng píng zǐ， tóng xué men zhǔ dòng jiǎn le qǐ lái. wǔ fàn shí， tā men chī zì jǐ dài lái de miàn bāo hé shuǐ guǒ. lǐ huá zài hé biān pāi le shí zhāng zhào piàn zuò wéi jì niàn. xià wǔ sì diǎn bàn， dà jiā zuò lǚ yóu dà bā fǎn huí xué xiào. huí dào xué xiào yǐ hòu， lǐ huá zuì xiǎng fēn xiǎng de shì shān dǐng de měi lì fēng jǐng.",
         "nghia": "Nhóm lớp đi khu thắng cảnh ngày lễ, đến sớm, mang đồ ăn, đi bộ trong rừng, lên đỉnh, nhặt rác, nghỉ trưa, chụp ảnh, về bằng xe du lịch, nhớ nhất khung cảnh.",
         "cauhoi": [
           {
@@ -824,7 +824,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Về nhà dịp nghỉ lễ",
         "doan": "女：作为铁路工作人员，你春节也要值班吗？男：是的，我怎么也没办法在除夕之前回去。女：那你父母今年会反向过来跟你团圆吗？男：他们星期一坐高铁，上午十点左右到。女：你打算去火车站接他们吧？男：对，我已经准备了三天的假期陪他们。女：附近的公园刚修好，可以带他们去走走。男：我还预订了离家很近的饭店。女：这样你们就可以提前吃年夜饭了。男：是啊，一家人团圆的日子最有意义。",
-        "pinyin": "nǚ： zuò wèi tiě lù gōng zuò rén yuán， nǐ chūn jié yě yào zhí bān ma？ nán： shì de， wǒ zěn me yě méi bàn fǎ zài chú xī zhī qián huí qù. nǚ： nà nǐ fù mǔ jīn nián huì fǎn xiàng guò lái gēn nǐ tuán yuán ma？ nán： tā men xīng qī yī zuò gāo tiě， shàng wǔ shí diǎn zuǒ yòu dào. nǚ： nǐ dǎ suàn qù huǒ chē zhàn jiē tā men ba？ nán： duì， wǒ yǐ jīng zhǔn bèi le sān tiān de jiǎ qī péi tā men. nǚ： fù jìn de gōng yuán gāng xiū hǎo， kě yǐ dài tā men qù zǒu zǒu. nán： wǒ hái yù dìng le lí jiā hěn jìn de fàn diàn. nǚ： zhè yàng nǐ men jiù kě yǐ tí qián chī nián yè fàn le. nán： shì a， yī jiā rén tuán yuán de rì zǐ zuì yǒu yì yì.",
+        "pinyin": "nǚ： zuò wéi tiě lù gōng zuò rén yuán， nǐ chūn jié yě yào zhí bān ma？ nán： shì de， wǒ zěn me yě méi bàn fǎ zài chú xī zhī qián huí qù. nǚ： nà nǐ fù mǔ jīn nián huì fǎn xiàng guò lái gēn nǐ tuán yuán ma？ nán： tā men xīng qī yī zuò gāo tiě， shàng wǔ shí diǎn zuǒ yòu dào. nǚ： nǐ dǎ suàn qù huǒ chē zhàn jiē tā men ba？ nán： duì， wǒ yǐ jīng zhǔn bèi le sān tiān de jià qī péi tā men. nǚ： fù jìn de gōng yuán gāng xiū hǎo， kě yǐ dài tā men qù zǒu zǒu. nán： wǒ hái yù dìng le lí jiā hěn jìn de fàn diàn. nǚ： zhè yàng nǐ men jiù kě yǐ tí qián chī nián yè fàn le. nán： shì a， yī jiā rén tuán yuán de rì zǐ zuì yǒu yì yì.",
         "nghia": "Nhân viên đường sắt không thể nghỉ đúng Tết, bố mẹ đi tàu ngược chiều đến thăm. Tàu tới lúc 10h, con đón ở ga, ở ba ngày, đi tham quan công viên và ăn cơm tất niên sớm.",
         "cauhoi": [
           {
@@ -942,7 +942,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Mua vé biểu diễn",
         "doan": "女：中秋节街道附近的剧院有传统节目演出。男：我怎么也买不到星期五晚上的票。女：那就看星期日下午三点那场吧。男：这场演出一张票大约一百元。女：我选了第五排的位置，离舞台比较近。男：我们提前二十分钟进场比较好。女：坐地铁到剧院，只需要四站。男：演出结束后一起去吃烤红薯怎么样？女：好，我还想买一张节目单留作纪念。男：作为观众，演出期间记得把手机调成静音。",
-        "pinyin": "nǚ： zhōng qiū jié jiē dào fù jìn de jù yuàn yǒu chuán tǒng jié mù yǎn chū. nán： wǒ zěn me yě mǎi bù dào xīng qī wǔ wǎn shàng de piào. nǚ： nà jiù kàn xīng qī rì xià wǔ sān diǎn nà chǎng ba. nán： zhè chǎng yǎn chū yī zhāng piào dà yuē yī bǎi yuán. nǚ： wǒ xuǎn le dì wǔ pái de wèi zhì， lí wǔ tái bǐ jiào jìn. nán： wǒ men tí qián èr shí fēn zhōng jìn chǎng bǐ jiào hǎo. nǚ： zuò de tiě dào jù yuàn， zhǐ xū yào sì zhàn. nán： yǎn chū jié shù hòu yī qǐ qù chī kǎo hóng shǔ zěn me yàng？ nǚ： hǎo， wǒ hái xiǎng mǎi yī zhāng jié mù dān liú zuò jì niàn. nán： zuò wèi guān zhòng， yǎn chū qī jiān jì dé bǎ shǒu jī diào chéng jìng yīn.",
+        "pinyin": "nǚ： zhōng qiū jié jiē dào fù jìn de jù yuàn yǒu chuán tǒng jié mù yǎn chū. nán： wǒ zěn me yě mǎi bù dào xīng qī wǔ wǎn shàng de piào. nǚ： nà jiù kàn xīng qī rì xià wǔ sān diǎn nà chǎng ba. nán： zhè chǎng yǎn chū yī zhāng piào dà yuē yī bǎi yuán. nǚ： wǒ xuǎn le dì wǔ pái de wèi zhì， lí wǔ tái bǐ jiào jìn. nán： wǒ men tí qián èr shí fēn zhōng jìn chǎng bǐ jiào hǎo. nǚ： zuò dì tiě dào jù yuàn， zhǐ xū yào sì zhàn. nán： yǎn chū jié shù hòu yī qǐ qù chī kǎo hóng shǔ zěn me yàng？ nǚ： hǎo， wǒ hái xiǎng mǎi yī zhāng jié mù dān liú zuò jì niàn. nán： zuò wéi guān zhòng， yǎn chū qī jiān jì de bǎ shǒu jī tiáo chéng jìng yīn.",
         "nghia": "Hai bạn định xem biểu diễn kịch dịp lễ; vé tối thứ sáu hết, mua vé thứ chủ nhật 3 giờ chiều, 100 tệ, ghế hàng thứ năm, tới sớm hai mươi phút, đi tàu điện ngầm, ăn tối rồi về.",
         "cauhoi": [
           {
@@ -1060,7 +1060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Tham quan vườn nho",
         "doan": "女：九月的葡萄最好吃，我们去城外的果园吧。男：园主说门票是五十元，包括两斤葡萄。女：就是说，每个人可以自己摘两斤葡萄。男：我们坐出租车过去，大约四十分钟能到。女：果园里没有很多阴凉的地方，千万记得带帽子。男：那我们上午九点开始摘葡萄。女：老板说今年的葡萄一串比一串甜。男：中午在旁边的饭馆吃鱼。女：我想买几串葡萄送给外婆。男：下午四点左右我们就回家。",
-        "pinyin": "nǚ： jiǔ yuè de pú táo zuì hǎo chī， wǒ men qù chéng wài de guǒ yuán ba. nán： yuán zhǔ shuō mén piào shì wǔ shí yuán， bāo kuò liǎng jīn pú táo. nǚ： jiù shì shuō， měi gè rén kě yǐ zì jǐ zhāi liǎng jīn pú táo. nán： wǒ men zuò chū zū chē guò qù， dà yuē sì shí fēn zhōng néng dào. nǚ： guǒ yuán lǐ méi yǒu hěn duō yīn liáng de de fāng， qiān wàn jì dé dài mào zǐ. nán： nà wǒ men shàng wǔ jiǔ diǎn kāi shǐ zhāi pú táo. nǚ： lǎo bǎn shuō jīn nián de pú táo yī chuàn bǐ yī chuàn tián. nán： zhōng wǔ zài páng biān de fàn guǎn chī yú. nǚ： wǒ xiǎng mǎi jǐ chuàn pú táo sòng gěi wài pó. nán： xià wǔ sì diǎn zuǒ yòu wǒ men jiù huí jiā.",
+        "pinyin": "nǚ： jiǔ yuè de pú táo zuì hǎo chī， wǒ men qù chéng wài de guǒ yuán ba. nán： yuán zhǔ shuō mén piào shì wǔ shí yuán， bāo kuò liǎng jīn pú táo. nǚ： jiù shì shuō， měi gè rén kě yǐ zì jǐ zhāi liǎng jīn pú táo. nán： wǒ men zuò chū zū chē guò qù， dà yuē sì shí fēn zhōng néng dào. nǚ： guǒ yuán lǐ méi yǒu hěn duō yīn liáng de dì fāng， qiān wàn jì de dài mào zǐ. nán： nà wǒ men shàng wǔ jiǔ diǎn kāi shǐ zhāi pú táo. nǚ： lǎo bǎn shuō jīn nián de pú táo yī chuàn bǐ yī chuàn tián. nán： zhōng wǔ zài páng biān de fàn guǎn chī yú. nǚ： wǒ xiǎng mǎi jǐ chuàn pú táo sòng gěi wài pó. nán： xià wǔ sì diǎn zuǒ yòu wǒ men jiù huí jiā.",
         "nghia": "Đi vườn nho đầu thu, chủ vườn giải thích giống nho; vé 50 tệ, mỗi người được hái hai cân, mang mũ, bắt đầu 9 giờ, ăn cá buổi trưa, mua nho tặng bà ngoại, về 4 giờ.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Người trực trong dịp lễ",
         "doan": "小赵是一个景区的工作人员，节假日是他最忙的时候。国庆节期间，他每天早上六点半到达岗位。他首先检查树林里的步行小路是否安全。八点开门后，很多游客向他询问洗手间的位置。有个孩子在广场上找不到家人，着急得哭了。小赵请服务中心的工作人员帮忙联系孩子的父母。十分钟以后，孩子的家人赶到了。中午忙完一部分工作后，他休息了二十分钟。晚上八点，他才回到自己家里。第二天，孩子的父母发来一张照片感谢他的帮助。",
-        "pinyin": "xiǎo zhào shì yī gè jǐng qū de gōng zuò rén yuán， jié jiǎ rì shì tā zuì máng de shí hòu. guó qìng jié qī jiān， tā měi tiān zǎo shàng liù diǎn bàn dào dá gǎng wèi. tā shǒu xiān jiǎn chá shù lín lǐ de bù xíng xiǎo lù shì fǒu ān quán. bā diǎn kāi mén hòu， hěn duō yóu kè xiàng tā xún wèn xǐ shǒu jiān de wèi zhì. yǒu gè hái zǐ zài guǎng chǎng shàng zhǎo bù dào jiā rén， zhe jí dé kū le. xiǎo zhào qǐng fú wù zhōng xīn de gōng zuò rén yuán bāng máng lián xì hái zǐ de fù mǔ. shí fēn zhōng yǐ hòu， hái zǐ de jiā rén gǎn dào le. zhōng wǔ máng wán yī bù fēn gōng zuò hòu， tā xiū xī le èr shí fēn zhōng. wǎn shàng bā diǎn， tā cái huí dào zì jǐ jiā lǐ. dì èr tiān， hái zǐ de fù mǔ fā lái yī zhāng zhào piàn gǎn xiè tā de bāng zhù.",
+        "pinyin": "xiǎo zhào shì yī gè jǐng qū de gōng zuò rén yuán， jié jià rì shì tā zuì máng de shí hòu. guó qìng jié qī jiān， tā měi tiān zǎo shàng liù diǎn bàn dào dá gǎng wèi. tā shǒu xiān jiǎn chá shù lín lǐ de bù xíng xiǎo lù shì fǒu ān quán. bā diǎn kāi mén hòu， hěn duō yóu kè xiàng tā xún wèn xǐ shǒu jiān de wèi zhì. yǒu gè hái zǐ zài guǎng chǎng shàng zhǎo bù dào jiā rén， zháo jí de kū le. xiǎo zhào qǐng fú wù zhōng xīn de gōng zuò rén yuán bāng máng lián xì hái zǐ de fù mǔ. shí fēn zhōng yǐ hòu， hái zǐ de jiā rén gǎn dào le. zhōng wǔ máng wán yī bù fēn gōng zuò hòu， tā xiū xī le èr shí fēn zhōng. wǎn shàng bā diǎn， tā cái huí dào zì jǐ jiā lǐ. dì èr tiān， hái zǐ de fù mǔ fā lái yī zhāng zhào piàn gǎn xiè tā de bāng zhù.",
         "nghia": "Nhân viên cảnh khu làm việc ngày lễ, đến sớm, kiểm tra đường đi, hướng dẫn du khách, tìm giúp trẻ lạc, nghỉ sau hai giờ, trở về nhà muộn, nhận ảnh cảm ơn.",
         "cauhoi": [
           {
@@ -1642,7 +1642,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Kỷ niệm tuổi thơ",
         "doan": "男：小时候一到冬天，外婆就给我烤红薯。女：你最喜欢和她坐在院子里聊天吧？男：是呀，我现在在外地上大学，很想念她。女：春节你会坐高铁回老家吗？男：会的，我还准备带一个相册给外婆。",
-        "pinyin": "nán： xiǎo shí hòu yī dào dōng tiān， wài pó jiù gěi wǒ kǎo hóng shǔ. nǚ： nǐ zuì xǐ huān hé tā zuò zài yuàn zǐ lǐ liáo tiān ba？ nán： shì ya， wǒ xiàn zài zài wài de shàng dà xué， hěn xiǎng niàn tā. nǚ： chūn jié nǐ huì zuò gāo tiě huí lǎo jiā ma？ nán： huì de， wǒ hái zhǔn bèi dài yī gè xiāng cè gěi wài pó.",
+        "pinyin": "nán： xiǎo shí hòu yī dào dōng tiān， wài pó jiù gěi wǒ kǎo hóng shǔ. nǚ： nǐ zuì xǐ huān hé tā zuò zài yuàn zǐ lǐ liáo tiān ba？ nán： shì ya， wǒ xiàn zài zài wài dì shàng dà xué， hěn xiǎng niàn tā. nǚ： chūn jié nǐ huì zuò gāo tiě huí lǎo jiā ma？ nán： huì de， wǒ hái zhǔn bèi dài yī gè xiàng cè gěi wài pó.",
         "nghia": "Người kể nhắc tuổi thơ với bạn: bà nướng khoai lang vào mùa đông, cả nhà quây quần, giờ học ở xa, Tết mua vé về quê, mang album.",
         "cauhoi": [
           {
@@ -1705,7 +1705,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Chuyến đi cuối tuần",
         "doan": "女：天气预报说星期日是晴天，适合去树林散步。男：走路比较多，记得穿运动鞋。女：我们上午九点在景区门口见吧。男：我准备带相机，拍些秋天的风景。女：我们先步行一小时，再找地方休息。",
-        "pinyin": "nǚ： tiān qì yù bào shuō xīng qī rì shì qíng tiān， shì hé qù shù lín sàn bù. nán： zǒu lù bǐ jiào duō， jì dé chuān yùn dòng xié. nǚ： wǒ men shàng wǔ jiǔ diǎn zài jǐng qū mén kǒu jiàn ba. nán： wǒ zhǔn bèi dài xiāng jī， pāi xiē qiū tiān de fēng jǐng. nǚ： wǒ men xiān bù xíng yī xiǎo shí， zài zhǎo de fāng xiū xī.",
+        "pinyin": "nǚ： tiān qì yù bào shuō xīng qī rì shì qíng tiān， shì hé qù shù lín sàn bù. nán： zǒu lù bǐ jiào duō， jì de chuān yùn dòng xié. nǚ： wǒ men shàng wǔ jiǔ diǎn zài jǐng qū mén kǒu jiàn ba. nán： wǒ zhǔn bèi dài xiàng jī， pāi xiē qiū tiān de fēng jǐng. nǚ： wǒ men xiān bù xíng yī xiǎo shí， zài zhǎo dì fāng xiū xī.",
         "nghia": "Hai người đến rừng cây, mặc giày thể thao, hẹn 9 giờ, mang máy ảnh, đi bộ một giờ, thấy khung cảnh đẹp.",
         "cauhoi": [
           {
@@ -1768,7 +1768,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Làm bánh trung thu",
         "doan": "男：我昨天跟奶奶学做月饼，第一次做得不太好。女：是不是没有合适的工具？我给你带了圆形的模具。男：奶奶说这种月饼大约要烤二十分钟。女：做好以后可以送给外国同学尝尝。男：这次终于成功了，我十分满意。",
-        "pinyin": "nán： wǒ zuó tiān gēn nǎi nǎi xué zuò yuè bǐng， dì yī cì zuò dé bù tài hǎo. nǚ： shì bù shì méi yǒu hé shì de gōng jù？ wǒ gěi nǐ dài le yuán xíng de mó jù. nán： nǎi nǎi shuō zhè zhǒng yuè bǐng dà yuē yào kǎo èr shí fēn zhōng. nǚ： zuò hǎo yǐ hòu kě yǐ sòng gěi wài guó tóng xué cháng cháng. nán： zhè cì zhōng yú chéng gōng le， wǒ shí fēn mǎn yì.",
+        "pinyin": "nán： wǒ zuó tiān gēn nǎi nǎi xué zuò yuè bǐng， dì yī cì zuò de bù tài hǎo. nǚ： shì bù shì méi yǒu hé shì de gōng jù？ wǒ gěi nǐ dài le yuán xíng de mó jù. nán： nǎi nǎi shuō zhè zhǒng yuè bǐng dà yuē yào kǎo èr shí fēn zhōng. nǚ： zuò hǎo yǐ hòu kě yǐ sòng gěi wài guó tóng xué cháng cháng. nán： zhè cì zhōng yú chéng gōng le， wǒ shí fēn mǎn yì.",
         "nghia": "Bạn học làm bánh trung thu, lần đầu hình chưa đẹp, mua khuôn tròn, nướng hai mươi phút, tặng bạn nước ngoài, vui vì thành công.",
         "cauhoi": [
           {
@@ -2008,7 +2008,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[13] = {
       {
         "title": "Quà lưu niệm của ngày lễ",
         "doan": "这次旅行，小丁最特别的经历是在景区亲手做灯笼。工作人员教他先选一张红色的纸。他大约花了半小时才把灯笼做好。他把灯笼带回家，作为送给朋友的礼物。",
-        "pinyin": "zhè cì lǚ xíng， xiǎo dīng zuì tè bié de jīng lì shì zài jǐng qū qīn shǒu zuò dēng lóng. gōng zuò rén yuán jiào tā xiān xuǎn yī zhāng hóng sè de zhǐ. tā dà yuē huā le bàn xiǎo shí cái bǎ dēng lóng zuò hǎo. tā bǎ dēng lóng dài huí jiā， zuò wèi sòng gěi péng yǒu de lǐ wù.",
+        "pinyin": "zhè cì lǚ xíng， xiǎo dīng zuì tè bié de jīng lì shì zài jǐng qū qīn shǒu zuò dēng lóng. gōng zuò rén yuán jiāo tā xiān xuǎn yī zhāng hóng sè de zhǐ. tā dà yuē huā le bàn xiǎo shí cái bǎ dēng lóng zuò hǎo. tā bǎ dēng lóng dài huí jiā， zuò wéi sòng gěi péng yǒu de lǐ wù.",
         "nghia": "Khách du lịch chọn không chỉ mua đồ; tham gia làm đèn, mất nửa giờ, đưa về tặng bạn, nhớ trải nghiệm.",
         "cauhoi": [
           {

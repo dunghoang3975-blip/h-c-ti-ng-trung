@@ -1588,7 +1588,14 @@ function renderPracticeQuiz(questions, quizKey, container, lessonNumber, passage
       choices.appendChild(optionRow);
     });
 
-    card.append(title, prompt, choices, feedback);
+    card.append(title, prompt);
+    if (typeof question.cue === "string" && question.cue.trim()) {
+      const cue = document.createElement("p");
+      cue.className = "sub";
+      cue.textContent = "Yêu cầu: " + question.cue;
+      card.appendChild(cue);
+    }
+    card.append(choices, feedback);
     container.appendChild(card);
     updateFeedback();
   });

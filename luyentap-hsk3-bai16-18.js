@@ -84,7 +84,7 @@ const LUYENTAP_HSK3_BAI16_18 = [
         giaithich: "'一会儿冷，一会儿热' (lúc lạnh, lúc nóng) dùng '一会儿……，一会儿……' chỉ trạng thái đối lập thay đổi liên tục."
       },
       {
-        cauhoi: "运动会上，他______参加跑步比赛，______参加跳高比赛，忙坏了。",
+        cauhoi: "运动会上，他______参加跑步比赛，______参加跳高比赛，忙坏了。", "cue": "Diễn đạt hai hoạt động thay phiên nhau, không chỉ trước/sau một lần.",
         dapan: ["一会儿……一会儿……", "先……然后……", "或者……或者……", "只要……就……"],
         dung: 0,
         giaithich: "Dùng '一会儿……，一会儿……' biểu thị hai hoạt động diễn ra nối tiếp xen kẽ nhau."
@@ -108,13 +108,13 @@ const LUYENTAP_HSK3_BAI16_18 = [
         giaithich: "Cụm cố định '一般来说' (nói chung / thông thường mà nói) đặt đầu câu nêu quy luật chung."
       },
       {
-        cauhoi: "______，这种树每年春天开一次花，非常漂亮。",
+        cauhoi: "______，这种树每年春天开一次花，非常漂亮。", "cue": "Dùng cụm mở đầu nhận xét khái quát (“nói chung”).",
         dapan: ["一般来说", "看来", "其实", "最后"],
         dung: 0,
         giaithich: "'一般来说' dùng để nhận xét tình huống xảy ra trong đa số trường hợp."
       },
       {
-        cauhoi: "动物园冬天游客少，所以冬天比夏天______一个小时。",
+        cauhoi: "动物园冬天游客少，所以冬天比夏天______一个小时。", "cue": "Đặt 早 trước động từ, rồi đến lượng thời gian chênh lệch.",
         dapan: ["早关门", "关门早", "早关了门", "关早门"],
         dung: 0,
         giaithich: "Câu so sánh (11): 'A 比 B + 早/晚/多/少 + Động từ + Số lượng từ' ('冬天比夏天早关门一个小时')."
@@ -302,7 +302,7 @@ const LUYENTAP_HSK3_BAI16_18 = [
         giaithich: "Cấu trúc '……，更……' biểu thị sự tiến triển thêm một tầng ý nghĩa."
       },
       {
-        cauhoi: "______想清楚自己真正喜欢什么，______能做出最合适的选择。",
+        cauhoi: "______想清楚自己真正喜欢什么，______能做出最合适的选择。", "cue": "Biểu thị điều kiện cần: “chỉ khi… mới…”.",
         dapan: ["只有……才……", "只要……就……", "如果……就……", "虽然……但是……"],
         dung: 0,
         giaithich: "Câu phức điều kiện duy nhất '只有……，才……' (chỉ có nghĩ rõ mình thật sự thích gì thì mới có thể đưa ra lựa chọn phù hợp nhất)."
@@ -448,10 +448,10 @@ const LUYENTAP_HSK3_BAI16_18 = [
         giaithich: "Hai chữ số liền nhau '三四年' biểu thị khoảng thời gian ước chừng ba bốn năm."
       },
       {
-        cauhoi: "______的电话是我妈妈打来的，她问我什么时候回家。",
+        cauhoi: "______的电话是我妈妈打来的，她问我什么时候回家。", "cue": "Dùng danh từ thời gian 刚才 làm định ngữ.",
         dapan: ["刚才", "刚刚", "以前", "后来"],
         dung: 0,
-        giaithich: "'刚才' là danh từ chỉ thời gian (vừa nãy), có thể đứng đầu câu làm định ngữ ('刚才的电话': cuộc điện thoại vừa nãy), còn '刚刚' không làm định ngữ."
+        giaithich: "刚才 là từ chỉ thời gian “vừa nãy”, thường dùng trong dạng 刚才的电话. 刚刚的电话 cũng gặp trong giao tiếp; câu này yêu cầu từ 刚才."
       },
       {
         cauhoi: "他______来北京两个月，很多地方还没去过呢。",
@@ -460,13 +460,13 @@ const LUYENTAP_HSK3_BAI16_18 = [
         giaithich: "'刚刚' là phó từ thời gian chỉ sự việc mới xảy ra cách đây không lâu (vài ngày hoặc vài tháng), đặt sau chủ ngữ và trước động từ."
       },
       {
-        cauhoi: "我不是______开始学习中文的，我已经学了一年多了。",
+        cauhoi: "我不是______开始学习中文的，我已经学了一年多了。", "cue": "Nhấn mạnh mới bắt đầu học gần đây, dùng phó từ chỉ sự việc mới xảy ra.",
         dapan: ["刚刚", "刚才", "经常", "总是"],
         dung: 0,
-        giaithich: "Dạng phủ định '不是刚刚……' (không phải mới bắt đầu...) chỉ dùng với phó từ '刚刚'."
+        giaithich: "刚刚 nhấn mạnh hành động mới xảy ra, ở đây đối lập với 已经学了一年多了. 刚才 thường chỉ thời điểm vừa nãy; cấu trúc 不是…的 không chỉ chấp nhận 刚刚."
       },
       {
-        cauhoi: "他刚离开家时，我______几天不跟他视频，就很想他。",
+        cauhoi: "他刚离开家时，我______几天不跟他视频，就很想他。", "cue": "Biểu thị điều kiện đủ: “chỉ cần… là…”.",
         dapan: ["只要", "只有", "如果", "虽然"],
         dung: 0,
         giaithich: "Câu phức điều kiện đủ '只要……，就……' (chỉ cần mấy ngày không gọi video với con là rất nhớ con)."

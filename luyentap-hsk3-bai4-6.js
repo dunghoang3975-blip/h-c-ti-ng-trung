@@ -106,7 +106,7 @@ const LUYENTAP_HSK3_BAI4_6 = [
         giaithich: "Dùng '一点儿 + danh từ + 都 + 没' (一点儿时间都没有: chút thời gian cũng không có)."
       },
       {
-        cauhoi: "这家宾馆很特别，跟别的都______。",
+        cauhoi: "这家宾馆很特别，跟别的都______。", "cue": "Chọn dạng phủ định trực tiếp của mẫu 跟…一样.",
         dapan: ["不一样", "一样不", "不相同", "没一样"],
         dung: 0,
         giaithich: "Dạng phủ định của câu so sánh 'A跟B一样' là thêm '不' trước '一样' (跟别的都不一样)."
@@ -130,7 +130,7 @@ const LUYENTAP_HSK3_BAI4_6 = [
         giaithich: "Cấu trúc '除了……(以外)，还/也……' biểu thị ngoài đối tượng được nêu ra còn bổ sung thêm đối tượng khác."
       },
       {
-        cauhoi: "除了我以外，大家______在玩手机。",
+        cauhoi: "除了我以外，大家______在玩手机。", "cue": "Nhấn mạnh toàn bộ những người còn lại, không diễn đạt “vẫn” hoặc “cũng”.",
         dapan: ["都", "还", "也", "就"],
         dung: 0,
         giaithich: "'除了……(以外)，……都……' biểu thị loại trừ một phần, tất cả phần còn lại trong phạm vi đều giống nhau."
@@ -286,13 +286,13 @@ const LUYENTAP_HSK3_BAI4_6 = [
         giaithich: "Cấu trúc 'tính từ + 得很' dùng trong khẩu ngữ chỉ mức độ cao (难过得很: buồn lắm)."
       },
       {
-        cauhoi: "这些照片______都非常好看，我很喜欢。",
+        cauhoi: "这些照片______都非常好看，我很喜欢。", "cue": "Dùng lượng từ lặp dạng AA, không thêm 一.",
         dapan: ["一张张", "张张", "张一张", "张的张"],
         dung: 1,
         giaithich: "Lặp lại lượng từ '张张' (tấm nào cũng) đứng trước '都' để nhấn mạnh mọi đối tượng trong phạm vi đều có đặc điểm đó."
       },
       {
-        cauhoi: "这个超市里的苹果______都很大，也很新鲜。",
+        cauhoi: "这个超市里的苹果______都很大，也很新鲜。", "cue": "Dùng lượng từ lặp dạng AA, không thêm 一.",
         dapan: ["一个个", "个个", "个的个", "一一个个"],
         dung: 1,
         giaithich: "Lượng từ '个' lặp lại thành '个个' (quả nào cũng) kết hợp với '都'."
@@ -322,13 +322,13 @@ const LUYENTAP_HSK3_BAI4_6 = [
         giaithich: "Câu tồn hiện: '前面 + 开过来 + 很多车' (phía trước có nhiều xe chạy tới)."
       },
       {
-        cauhoi: "音乐会七点多结束，你______音乐会就来我家吃饭。",
+        cauhoi: "音乐会七点多结束，你______音乐会就来我家吃饭。", "cue": "Luyện mẫu động từ thứ nhất + 了 trước 就.",
         dapan: ["听完了", "听完", "了听完", "完听了"],
         dung: 0,
         giaithich: "Câu phức rút gọn 'V1 + 了……就 + V2……' diễn tả hai hành động xảy ra nối tiếp nhau (nghe xong buổi hòa nhạc là tới nhà tôi ăn cơm)."
       },
       {
-        cauhoi: "昨天我们______课就回家了。",
+        cauhoi: "昨天我们______课就回家了。", "cue": "Luyện mẫu động từ thứ nhất + 了 trước 就.",
         dapan: ["下了", "下", "了下", "下过"],
         dung: 0,
         giaithich: "Hai hành động nối tiếp trong quá khứ dùng cấu trúc '动词1 + 了……就 + 动词2 + 了' (下了课就回家了)."
@@ -484,7 +484,7 @@ const LUYENTAP_HSK3_BAI4_6 = [
         giaithich: "Cấu trúc '该买高铁票了' (đến lúc phải mua vé tàu cao tốc rồi)."
       },
       {
-        cauhoi: "______没走错路，我们二十分钟以前就到了。",
+        cauhoi: "______没走错路，我们二十分钟以前就到了。", "cue": "Giả định trái với thực tế: người nói đã đi nhầm đường.",
         dapan: ["虽然", "因为", "如果", "除了"],
         dung: 2,
         giaithich: "Câu phức giả thiết '如果……，就……' nêu giả thiết và kết quả tương ứng."
@@ -496,7 +496,7 @@ const LUYENTAP_HSK3_BAI4_6 = [
         giaithich: "Trong câu '如果……，就……', khi hai vế khác chủ ngữ, chủ ngữ của vế thứ hai (我们) phải đặt trước '就'."
       },
       {
-        cauhoi: "如果明天下雨，我______不去爬山了。",
+        cauhoi: "如果明天下雨，我______不去爬山了。", "cue": "Chọn từ nối biểu thị hệ quả trực tiếp của điều kiện 如果.",
         dapan: ["才", "就", "也", "还"],
         dung: 1,
         giaithich: "Cặp liên từ giả thiết '如果……，就……' (nếu ngày mai trời mưa thì tôi không đi leo núi nữa)."

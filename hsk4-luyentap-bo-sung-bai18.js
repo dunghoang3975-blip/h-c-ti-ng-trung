@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Đặt lịch sửa thiết bị tại nhà",
         "doan": "女：最近我想预约洗衣机维修服务，不知道怎么操作。男：可以先打开生活服务应用，看一下说明。女：我想预约星期五上门，可以吗？男：可以，系统显示下午三点还有空。女：服务地址填写家里的小区地址就行吧？男：页面写着基本费用是八十元。女：这次服务由专业维修人员负责。男：工作人员到达后会先检查设备的问题。女：我上次操作时遇到了填错地址，不知道怎么办。男：不用担心，如果有问题，可以联系平台客服。",
-        "pinyin": "nǚ： zuì jìn wǒ xiǎng yù yuē xǐ yī jī wéi xiū fú wù， bù zhī dào zěn me cāo zuò. nán： kě yǐ xiān dǎ kāi shēng huó fú wù yīng yòng， kàn yī xià shuō míng. nǚ： wǒ xiǎng yù yuē xīng qī wǔ shàng mén， kě yǐ ma？ nán： kě yǐ， xì tǒng xiǎn shì xià wǔ sān diǎn hái yǒu kōng. nǚ： fú wù de zhǐ tián xiě jiā lǐ de xiǎo qū de zhǐ jiù xíng ba？ nán： yè miàn xiě zhe jī běn fèi yòng shì bā shí yuán. nǚ： zhè cì fú wù yóu zhuān yè wéi xiū rén yuán fù zé. nán： gōng zuò rén yuán dào dá hòu huì xiān jiǎn chá shè bèi de wèn tí. nǚ： wǒ shàng cì cāo zuò shí yù dào le tián cuò de zhǐ， bù zhī dào zěn me bàn. nán： bù yòng dān xīn， rú guǒ yǒu wèn tí， kě yǐ lián xì píng tái kè fú.",
+        "pinyin": "nǚ： zuì jìn wǒ xiǎng yù yuē xǐ yī jī wéi xiū fú wù， bù zhī dào zěn me cāo zuò. nán： kě yǐ xiān dǎ kāi shēng huó fú wù yìng yòng， kàn yī xià shuō míng. nǚ： wǒ xiǎng yù yuē xīng qī wǔ shàng mén， kě yǐ ma？ nán： kě yǐ， xì tǒng xiǎn shì xià wǔ sān diǎn hái yǒu kòng. nǚ： fú wù dì zhǐ tián xiě jiā lǐ de xiǎo qū dì zhǐ jiù xíng ba？ nán： yè miàn xiě zhe jī běn fèi yòng shì bā shí yuán. nǚ： zhè cì fú wù yóu zhuān yè wéi xiū rén yuán fù zé. nán： gōng zuò rén yuán dào dá hòu huì xiān jiǎn chá shè bèi de wèn tí. nǚ： wǒ shàng cì cāo zuò shí yù dào le tián cuò dì zhǐ， bù zhī dào zěn me bàn. nán： bù yòng dān xīn， rú guǒ yǒu wèn tí， kě yǐ lián xì píng tái kè fú.",
         "nghia": "Nữ đặt sửa máy giặt qua ứng dụng dịch vụ, thứ sáu 3h, địa chỉ nhà ở chung cư, phí 80 tệ, thợ kỹ thuật, trước kiểm tra lỗi, lần trước nhập sai địa chỉ, có thể liên hệ hỗ trợ.",
         "cauhoi": [
           {
@@ -124,7 +124,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Trải nghiệm máy in 3D",
         "doan": "男：你听说科技中心新推出了3D打印机吗？女：听说星期六可以去体验。男：体验费用是五十元，不必另外交钱。女：第一次使用时，首先需要选择合适的模型，对吗？男：对，这个设备主要可以用来制作立体模型。女：最大的便利是什么？男：能节省制作时间。女：然而，使用时可能出现模型选择错误。男：说明书上建议出现问题时咨询工作人员。女：我想把体验过程写下来并分享给同学。男：好，先了解实际情况再作评价比较合理。",
-        "pinyin": "nán： nǐ tīng shuō kē jì zhōng xīn xīn tuī chū le3D dǎ yìn jī ma？ nǚ： tīng shuō xīng qī liù kě yǐ qù tǐ yàn. nán： tǐ yàn fèi yòng shì wǔ shí yuán， bù bì lìng wài jiāo qián. nǚ： dì yī cì shǐ yòng shí， shǒu xiān xū yào xuǎn zé hé shì de mó xíng， duì ma？ nán： duì， zhè gè shè bèi zhǔ yào kě yǐ yòng lái zhì zuò lì tǐ mó xíng. nǚ： zuì dà de biàn lì shì shén me？ nán： néng jié shěng zhì zuò shí jiān. nǚ： rán ér， shǐ yòng shí kě néng chū xiàn mó xíng xuǎn zé cuò wù. nán： shuō míng shū shàng jiàn yì chū xiàn wèn tí shí zī xún gōng zuò rén yuán. nǚ： wǒ xiǎng bǎ tǐ yàn guò chéng xiě xià lái bìng fēn xiǎng gěi tóng xué. nán： hǎo， xiān le jiě shí jì qíng kuàng zài zuò píng jià bǐ jiào hé lǐ.",
+        "pinyin": "nán： nǐ tīng shuō kē jì zhōng xīn xīn tuī chū le3D dǎ yìn jī ma？ nǚ： tīng shuō xīng qī liù kě yǐ qù tǐ yàn. nán： tǐ yàn fèi yòng shì wǔ shí yuán， bù bì lìng wài jiāo qián. nǚ： dì yī cì shǐ yòng shí， shǒu xiān xū yào xuǎn zé hé shì de mó xíng， duì ma？ nán： duì， zhè gè shè bèi zhǔ yào kě yǐ yòng lái zhì zuò lì tǐ mó xíng. nǚ： zuì dà de biàn lì shì shén me？ nán： néng jié shěng zhì zuò shí jiān. nǚ： rán ér， shǐ yòng shí kě néng chū xiàn mó xíng xuǎn zé cuò wù. nán： shuō míng shū shàng jiàn yì chū xiàn wèn tí shí zī xún gōng zuò rén yuán. nǚ： wǒ xiǎng bǎ tǐ yàn guò chéng xiě xià lái bìng fēn xiǎng gěi tóng xué. nán： hǎo， xiān liǎo jiě shí jì qíng kuàng zài zuò píng jià bǐ jiào hé lǐ.",
         "nghia": "Trung tâm khoa học giới thiệu máy in 3D, trải nghiệm thứ bảy 50 tệ, chọn mẫu, in mô hình, tiết kiệm thời gian, lỗi chọn sai mẫu, hỏi nhân viên, chia sẻ bạn học.",
         "cauhoi": [
           {
@@ -242,7 +242,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Quay video giới thiệu món ăn",
         "doan": "女：老师要求各个小组拍一个关于地方小吃的短视频。男：我们小组一共有四个人。女：我准备演厨师，你可以负责拍摄。男：我们在学校食堂拍摄比较方便。女：那就下午两点集合吧。男：拍摄时需要带相机，用来记录画面。女：上次拍摄遇到声音没有录清楚，这次要提前检查。男：这次我会先检查麦克风，然后开始拍。女：老师要求视频长度不超过五分钟。男：完成以后，我们可以发给老师看看。",
-        "pinyin": "nǚ： lǎo shī yào qiú gè gè xiǎo zǔ pāi yī gè guān yú de fāng xiǎo chī de duǎn shì pín. nán： wǒ men xiǎo zǔ yī gòng yǒu sì gè rén. nǚ： wǒ zhǔn bèi yǎn chú shī， nǐ kě yǐ fù zé pāi shè. nán： wǒ men zài xué xiào shí táng pāi shè bǐ jiào fāng biàn. nǚ： nà jiù xià wǔ liǎng diǎn jí hé ba. nán： pāi shè shí xū yào dài xiāng jī， yòng lái jì lù huà miàn. nǚ： shàng cì pāi shè yù dào shēng yīn méi yǒu lù qīng chǔ， zhè cì yào tí qián jiǎn chá. nán： zhè cì wǒ huì xiān jiǎn chá mài kè fēng， rán hòu kāi shǐ pāi. nǚ： lǎo shī yào qiú shì pín zhǎng dù bù chāo guò wǔ fēn zhōng. nán： wán chéng yǐ hòu， wǒ men kě yǐ fā gěi lǎo shī kàn kàn.",
+        "pinyin": "nǚ： lǎo shī yāo qiú gè gè xiǎo zǔ pāi yī gè guān yú dì fāng xiǎo chī de duǎn shì pín. nán： wǒ men xiǎo zǔ yī gòng yǒu sì gè rén. nǚ： wǒ zhǔn bèi yǎn chú shī， nǐ kě yǐ fù zé pāi shè. nán： wǒ men zài xué xiào shí táng pāi shè bǐ jiào fāng biàn. nǚ： nà jiù xià wǔ liǎng diǎn jí hé ba. nán： pāi shè shí xū yào dài xiàng jī， yòng lái jì lù huà miàn. nǚ： shàng cì pāi shè yù dào shēng yīn méi yǒu lù qīng chǔ， zhè cì yào tí qián jiǎn chá. nán： zhè cì wǒ huì xiān jiǎn chá mài kè fēng， rán hòu kāi shǐ pāi. nǚ： lǎo shī yāo qiú shì pín cháng dù bù chāo guò wǔ fēn zhōng. nán： wán chéng yǐ hòu， wǒ men kě yǐ fā gěi lǎo shī kàn kàn.",
         "nghia": "Nhóm 4 người quay ẩm thực, nữ đóng đầu bếp, quay ở nhà ăn, 2h chiều, mang máy ảnh, trước thiếu âm thanh, kiểm tra micro, tối đa 5 phút, gửi thầy.",
         "cauhoi": [
           {
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Dùng xe đạp chia sẻ",
         "doan": "小方过去习惯步行去地铁站，现在开始尝试新的方式。他发现使用共享单车可以让办事更方便。他第一次体验的地点是地铁站出口。工作人员告诉他，首先应该按说明扫描二维码。这次操作的费用是两元。与以前相比，新的方式能够节约步行时间。然而，他第一次遇到了二维码没有扫成功的问题。他向工作人员询问，耐心地按照说明重新操作。最后，他顺利打开了车锁。这次经历使他明白，了解操作方法才能更好地使用科技。",
-        "pinyin": "xiǎo fāng guò qù xí guàn bù xíng qù de tiě zhàn， xiàn zài kāi shǐ cháng shì xīn de fāng shì. tā fā xiàn shǐ yòng gòng xiǎng dān chē kě yǐ ràng bàn shì gèng fāng biàn. tā dì yī cì tǐ yàn de de diǎn shì de tiě zhàn chū kǒu. gōng zuò rén yuán gào sù tā， shǒu xiān yīng gāi àn shuō míng sǎo miáo èr wéi mǎ. zhè cì cāo zuò de fèi yòng shì liǎng yuán. yǔ yǐ qián xiāng bǐ， xīn de fāng shì néng gòu jié yuē bù xíng shí jiān. rán ér， tā dì yī cì yù dào le èr wéi mǎ méi yǒu sǎo chéng gōng de wèn tí. tā xiàng gōng zuò rén yuán xún wèn， nài xīn de àn zhào shuō míng zhòng xīn cāo zuò. zuì hòu， tā shùn lì dǎ kāi le chē suǒ. zhè cì jīng lì shǐ tā míng bái， le jiě cāo zuò fāng fǎ cái néng gèng hǎo de shǐ yòng kē jì.",
+        "pinyin": "xiǎo fāng guò qù xí guàn bù xíng qù dì tiě zhàn， xiàn zài kāi shǐ cháng shì xīn de fāng shì. tā fā xiàn shǐ yòng gòng xiǎng dān chē kě yǐ ràng bàn shì gèng fāng biàn. tā dì yī cì tǐ yàn de dì diǎn shì dì tiě zhàn chū kǒu. gōng zuò rén yuán gào sù tā， shǒu xiān yīng gāi àn shuō míng sǎo miáo èr wéi mǎ. zhè cì cāo zuò de fèi yòng shì liǎng yuán. yǔ yǐ qián xiāng bǐ， xīn de fāng shì néng gòu jié yuē bù xíng shí jiān. rán ér， tā dì yī cì yù dào le èr wéi mǎ méi yǒu sǎo chéng gōng de wèn tí. tā xiàng gōng zuò rén yuán xún wèn， nài xīn de àn zhào shuō míng chóng xīn cāo zuò. zuì hòu， tā shùn lì dǎ kāi le chē suǒ. zhè cì jīng lì shǐ tā míng bái， liǎo jiě cāo zuò fāng fǎ cái néng gèng hǎo de shǐ yòng kē jì.",
         "nghia": "Tiểu Phương trước đi bộ, sử dụng xe đạp chia sẻ, thử ở ga tàu điện, quét QR theo hướng dẫn, phí 2 tệ, tiết kiệm thời gian đi bộ, quét lần đầu không thành công, hỏi nhân viên, mở khóa thành công; cần học thao tác.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Thư viện số",
         "doan": "为了方便大家，学校图书馆开始使用自动借书系统。这一改变主要是为了减少排队时间。刚开始，工作人员先介绍操作步骤。第一次活动有十二个人参加体验。大家在图书馆集中学习怎样操作。试用后发现，新技术可以快速查询借书信息。然而，也有使用者反映屏幕上的字太小。工作人员决定调整页面字体大小并增加提示。调整之后，更多人能够独立完成操作。这个例子说明，技术还需要根据人的实际需要改进。",
-        "pinyin": "wèi le fāng biàn dà jiā， xué xiào tú shū guǎn kāi shǐ shǐ yòng zì dòng jiè shū xì tǒng. zhè yī gǎi biàn zhǔ yào shì wèi le jiǎn shǎo pái duì shí jiān. gāng kāi shǐ， gōng zuò rén yuán xiān jiè shào cāo zuò bù zhòu. dì yī cì huó dòng yǒu shí èr gè rén cān jiā tǐ yàn. dà jiā zài tú shū guǎn jí zhōng xué xí zěn yàng cāo zuò. shì yòng hòu fā xiàn， xīn jì shù kě yǐ kuài sù chá xún jiè shū xìn xī. rán ér， yě yǒu shǐ yòng zhě fǎn yìng píng mù shàng de zì tài xiǎo. gōng zuò rén yuán jué dìng diào zhěng yè miàn zì tǐ dà xiǎo bìng zēng jiā tí shì. diào zhěng zhī hòu， gèng duō rén néng gòu dú lì wán chéng cāo zuò. zhè gè lì zǐ shuō míng， jì shù hái xū yào gēn jù rén de shí jì xū yào gǎi jìn.",
+        "pinyin": "wèi le fāng biàn dà jiā， xué xiào tú shū guǎn kāi shǐ shǐ yòng zì dòng jiè shū xì tǒng. zhè yī gǎi biàn zhǔ yào shì wèi le jiǎn shǎo pái duì shí jiān. gāng kāi shǐ， gōng zuò rén yuán xiān jiè shào cāo zuò bù zhòu. dì yī cì huó dòng yǒu shí èr gè rén cān jiā tǐ yàn. dà jiā zài tú shū guǎn jí zhōng xué xí zěn yàng cāo zuò. shì yòng hòu fā xiàn， xīn jì shù kě yǐ kuài sù chá xún jiè shū xìn xī. rán ér， yě yǒu shǐ yòng zhě fǎn yìng píng mù shàng de zì tài xiǎo. gōng zuò rén yuán jué dìng tiáo zhěng yè miàn zì tǐ dà xiǎo bìng zēng jiā tí shì. tiáo zhěng zhī hòu， gèng duō rén néng gòu dú lì wán chéng cāo zuò. zhè gè lì zǐ shuō míng， jì shù hái xū yào gēn jù rén de shí jì xū yào gǎi jìn.",
         "nghia": "Thư viện dùng hệ thống mượn sách tự động, giảm xếp hàng, hướng dẫn, 12 người, thư viện, tra cứu nhanh, chữ nhỏ, tăng cỡ chữ và hướng dẫn, ai cũng dùng dễ hơn.",
         "cauhoi": [
           {
@@ -824,7 +824,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Đặt lịch nhận hàng",
         "doan": "女：最近我想预约上门取快递服务，不知道怎么操作。男：可以先打开快递服务应用，看一下说明。女：我想预约星期三上门，可以吗？男：可以，系统显示上午九点还有空。女：服务地址填写学校宿舍就行吧？男：页面写着基本费用是二十元。女：这次服务由快递员负责。男：工作人员到达后会先核对寄件信息。女：我上次操作时遇到了选错了预约时间，不知道怎么办。男：不用担心，如果有问题，可以在应用里修改预约。",
-        "pinyin": "nǚ： zuì jìn wǒ xiǎng yù yuē shàng mén qǔ kuài dì fú wù， bù zhī dào zěn me cāo zuò. nán： kě yǐ xiān dǎ kāi kuài dì fú wù yīng yòng， kàn yī xià shuō míng. nǚ： wǒ xiǎng yù yuē xīng qī sān shàng mén， kě yǐ ma？ nán： kě yǐ， xì tǒng xiǎn shì shàng wǔ jiǔ diǎn hái yǒu kōng. nǚ： fú wù de zhǐ tián xiě xué xiào sù shě jiù xíng ba？ nán： yè miàn xiě zhe jī běn fèi yòng shì èr shí yuán. nǚ： zhè cì fú wù yóu kuài dì yuán fù zé. nán： gōng zuò rén yuán dào dá hòu huì xiān hé duì jì jiàn xìn xī. nǚ： wǒ shàng cì cāo zuò shí yù dào le xuǎn cuò le yù yuē shí jiān， bù zhī dào zěn me bàn. nán： bù yòng dān xīn， rú guǒ yǒu wèn tí， kě yǐ zài yīng yòng lǐ xiū gǎi yù yuē.",
+        "pinyin": "nǚ： zuì jìn wǒ xiǎng yù yuē shàng mén qǔ kuài dì fú wù， bù zhī dào zěn me cāo zuò. nán： kě yǐ xiān dǎ kāi kuài dì fú wù yìng yòng， kàn yī xià shuō míng. nǚ： wǒ xiǎng yù yuē xīng qī sān shàng mén， kě yǐ ma？ nán： kě yǐ， xì tǒng xiǎn shì shàng wǔ jiǔ diǎn hái yǒu kòng. nǚ： fú wù dì zhǐ tián xiě xué xiào sù shě jiù xíng ba？ nán： yè miàn xiě zhe jī běn fèi yòng shì èr shí yuán. nǚ： zhè cì fú wù yóu kuài dì yuán fù zé. nán： gōng zuò rén yuán dào dá hòu huì xiān hé duì jì jiàn xìn xī. nǚ： wǒ shàng cì cāo zuò shí yù dào le xuǎn cuò le yù yuē shí jiān， bù zhī dào zěn me bàn. nán： bù yòng dān xīn， rú guǒ yǒu wèn tí， kě yǐ zài yìng yòng lǐ xiū gǎi yù yuē.",
         "nghia": "Nữ dùng ứng dụng chuyển phát đặt lấy bưu kiện tận nhà, thứ tư 9 giờ, ký túc xá, phí 20, nhân viên giao nhận, kiểm tra thông tin gửi, trước chọn sai khung giờ, sửa lịch trên ứng dụng.",
         "cauhoi": [
           {
@@ -942,7 +942,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Kính thông minh tại triển lãm",
         "doan": "男：你听说科技博物馆新推出了AI眼镜吗？女：听说星期日可以去体验。男：体验费用是六十元，不必另外交钱。女：第一次使用时，首先需要阅读使用说明，对吗？男：对，这个设备主要可以用来查看展品的介绍。女：最大的便利是什么？男：能快速了解展品信息。女：然而，使用时可能出现网络连接不稳定。男：说明书上建议出现问题时向现场人员求助。女：我想把体验过程写下来并分享给妈妈。男：好，先了解实际情况再作评价比较合理。",
-        "pinyin": "nán： nǐ tīng shuō kē jì bó wù guǎn xīn tuī chū le AI yǎn jìng ma？ nǚ： tīng shuō xīng qī rì kě yǐ qù tǐ yàn. nán： tǐ yàn fèi yòng shì liù shí yuán， bù bì lìng wài jiāo qián. nǚ： dì yī cì shǐ yòng shí， shǒu xiān xū yào yuè dú shǐ yòng shuō míng， duì ma？ nán： duì， zhè gè shè bèi zhǔ yào kě yǐ yòng lái chá kàn zhǎn pǐn de jiè shào. nǚ： zuì dà de biàn lì shì shén me？ nán： néng kuài sù le jiě zhǎn pǐn xìn xī. nǚ： rán ér， shǐ yòng shí kě néng chū xiàn wǎng luò lián jiē bù wěn dìng. nán： shuō míng shū shàng jiàn yì chū xiàn wèn tí shí xiàng xiàn chǎng rén yuán qiú zhù. nǚ： wǒ xiǎng bǎ tǐ yàn guò chéng xiě xià lái bìng fēn xiǎng gěi mā mā. nán： hǎo， xiān le jiě shí jì qíng kuàng zài zuò píng jià bǐ jiào hé lǐ.",
+        "pinyin": "nán： nǐ tīng shuō kē jì bó wù guǎn xīn tuī chū le AI yǎn jìng ma？ nǚ： tīng shuō xīng qī rì kě yǐ qù tǐ yàn. nán： tǐ yàn fèi yòng shì liù shí yuán， bù bì lìng wài jiāo qián. nǚ： dì yī cì shǐ yòng shí， shǒu xiān xū yào yuè dú shǐ yòng shuō míng， duì ma？ nán： duì， zhè gè shè bèi zhǔ yào kě yǐ yòng lái chá kàn zhǎn pǐn de jiè shào. nǚ： zuì dà de biàn lì shì shén me？ nán： néng kuài sù liǎo jiě zhǎn pǐn xìn xī. nǚ： rán ér， shǐ yòng shí kě néng chū xiàn wǎng luò lián jiē bù wěn dìng. nán： shuō míng shū shàng jiàn yì chū xiàn wèn tí shí xiàng xiàn chǎng rén yuán qiú zhù. nǚ： wǒ xiǎng bǎ tǐ yàn guò chéng xiě xià lái bìng fēn xiǎng gěi mā mā. nán： hǎo， xiān liǎo jiě shí jì qíng kuàng zài zuò píng jià bǐ jiào hé lǐ.",
         "nghia": "Bảo tàng giới thiệu kính AI, thử chủ nhật 60 tệ, đọc hướng dẫn, xem chú thích vật trưng bày, giải thích nhanh, mạng yếu, hỏi nhân viên, chia sẻ mẹ.",
         "cauhoi": [
           {
@@ -1060,7 +1060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Video đi lại xanh",
         "doan": "女：老师要求各个小组拍一个关于绿色出行的短视频。男：我们小组一共有六个人。女：我准备演游客，你可以负责拍摄。男：我们在公园拍摄比较方便。女：那就上午九点集合吧。男：拍摄时需要带照相机，用来记录画面。女：上次拍摄遇到画面不稳定，这次要提前检查。男：这次我会先检查拍摄支架，然后开始拍。女：老师要求视频长度不超过十分钟。男：完成以后，我们可以一起观看并修改。",
-        "pinyin": "nǚ： lǎo shī yào qiú gè gè xiǎo zǔ pāi yī gè guān yú lǜ sè chū xíng de duǎn shì pín. nán： wǒ men xiǎo zǔ yī gòng yǒu liù gè rén. nǚ： wǒ zhǔn bèi yǎn yóu kè， nǐ kě yǐ fù zé pāi shè. nán： wǒ men zài gōng yuán pāi shè bǐ jiào fāng biàn. nǚ： nà jiù shàng wǔ jiǔ diǎn jí hé ba. nán： pāi shè shí xū yào dài zhào xiāng jī， yòng lái jì lù huà miàn. nǚ： shàng cì pāi shè yù dào huà miàn bù wěn dìng， zhè cì yào tí qián jiǎn chá. nán： zhè cì wǒ huì xiān jiǎn chá pāi shè zhī jià， rán hòu kāi shǐ pāi. nǚ： lǎo shī yào qiú shì pín zhǎng dù bù chāo guò shí fēn zhōng. nán： wán chéng yǐ hòu， wǒ men kě yǐ yī qǐ guān kàn bìng xiū gǎi.",
+        "pinyin": "nǚ： lǎo shī yāo qiú gè gè xiǎo zǔ pāi yī gè guān yú lǜ sè chū xíng de duǎn shì pín. nán： wǒ men xiǎo zǔ yī gòng yǒu liù gè rén. nǚ： wǒ zhǔn bèi yǎn yóu kè， nǐ kě yǐ fù zé pāi shè. nán： wǒ men zài gōng yuán pāi shè bǐ jiào fāng biàn. nǚ： nà jiù shàng wǔ jiǔ diǎn jí hé ba. nán： pāi shè shí xū yào dài zhào xiàng jī， yòng lái jì lù huà miàn. nǚ： shàng cì pāi shè yù dào huà miàn bù wěn dìng， zhè cì yào tí qián jiǎn chá. nán： zhè cì wǒ huì xiān jiǎn chá pāi shè zhī jià， rán hòu kāi shǐ pāi. nǚ： lǎo shī yāo qiú shì pín cháng dù bù chāo guò shí fēn zhōng. nán： wán chéng yǐ hòu， wǒ men kě yǐ yī qǐ guān kàn bìng xiū gǎi.",
         "nghia": "Nhóm 6 người quay giao thông xanh, nữ đóng khách du lịch, tại công viên, 9h, máy ảnh, trước hình ảnh rung, kiểm tra giá đỡ, tối đa 10 phút, cùng xem chỉnh sửa.",
         "cauhoi": [
           {
@@ -1402,7 +1402,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Đặt lịch ở trung tâm dịch vụ",
         "doan": "小吴过去习惯直接去服务大厅排队，现在开始尝试新的方式。他发现使用网上预约可以让办事更方便。他第一次体验的地点是社区服务中心。工作人员告诉他，首先应该注册个人账号。这次操作的费用是零元。与以前相比，新的方式能够减少来回跑的次数。然而，他第一次遇到了预约日期选错的问题。他向工作人员询问，耐心地按照说明重新操作。最后，他顺利预约了办事时间。这次经历使他明白，先阅读说明有助于减少错误。",
-        "pinyin": "xiǎo wú guò qù xí guàn zhí jiē qù fú wù dà tīng pái duì， xiàn zài kāi shǐ cháng shì xīn de fāng shì. tā fā xiàn shǐ yòng wǎng shàng yù yuē kě yǐ ràng bàn shì gèng fāng biàn. tā dì yī cì tǐ yàn de de diǎn shì shè qū fú wù zhōng xīn. gōng zuò rén yuán gào sù tā， shǒu xiān yīng gāi zhù cè gè rén zhàng hào. zhè cì cāo zuò de fèi yòng shì líng yuán. yǔ yǐ qián xiāng bǐ， xīn de fāng shì néng gòu jiǎn shǎo lái huí pǎo de cì shù. rán ér， tā dì yī cì yù dào le yù yuē rì qī xuǎn cuò de wèn tí. tā xiàng gōng zuò rén yuán xún wèn， nài xīn de àn zhào shuō míng zhòng xīn cāo zuò. zuì hòu， tā shùn lì yù yuē le bàn shì shí jiān. zhè cì jīng lì shǐ tā míng bái， xiān yuè dú shuō míng yǒu zhù yú jiǎn shǎo cuò wù.",
+        "pinyin": "xiǎo wú guò qù xí guàn zhí jiē qù fú wù dà tīng pái duì， xiàn zài kāi shǐ cháng shì xīn de fāng shì. tā fā xiàn shǐ yòng wǎng shàng yù yuē kě yǐ ràng bàn shì gèng fāng biàn. tā dì yī cì tǐ yàn de dì diǎn shì shè qū fú wù zhōng xīn. gōng zuò rén yuán gào sù tā， shǒu xiān yīng gāi zhù cè gè rén zhàng hào. zhè cì cāo zuò de fèi yòng shì líng yuán. yǔ yǐ qián xiāng bǐ， xīn de fāng shì néng gòu jiǎn shǎo lái huí pǎo de cì shù. rán ér， tā dì yī cì yù dào le yù yuē rì qī xuǎn cuò de wèn tí. tā xiàng gōng zuò rén yuán xún wèn， nài xīn de àn zhào shuō míng chóng xīn cāo zuò. zuì hòu， tā shùn lì yù yuē le bàn shì shí jiān. zhè cì jīng lì shǐ tā míng bái， xiān yuè dú shuō míng yǒu zhù yú jiǎn shǎo cuò wù.",
         "nghia": "Tiểu Ngô trước đến tận trung tâm xếp hàng, thử đặt lịch online, tại nhà, đăng ký tài khoản, phí miễn, giảm đi lại, chọn sai ngày, hỏi nhân viên, đặt thành công; đọc hướng dẫn trước.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Ứng dụng tra cứu ở trường",
         "doan": "为了方便大家，学校开始使用课程查询应用。这一改变主要是为了减少记错上课时间的情况。刚开始，工作人员先演示怎样查询课程。第一次活动有二十个人参加体验。大家在教室集中学习怎样操作。试用后发现，新技术可以及时查看课程变化。然而，也有使用者反映通知内容不够清楚。工作人员决定修改通知页面并增加操作说明。调整之后，更多人能够独立完成操作。这个例子说明，好用的技术需要重视使用者的意见。",
-        "pinyin": "wèi le fāng biàn dà jiā， xué xiào kāi shǐ shǐ yòng kè chéng chá xún yīng yòng. zhè yī gǎi biàn zhǔ yào shì wèi le jiǎn shǎo jì cuò shàng kè shí jiān de qíng kuàng. gāng kāi shǐ， gōng zuò rén yuán xiān yǎn shì zěn yàng chá xún kè chéng. dì yī cì huó dòng yǒu èr shí gè rén cān jiā tǐ yàn. dà jiā zài jiào shì jí zhōng xué xí zěn yàng cāo zuò. shì yòng hòu fā xiàn， xīn jì shù kě yǐ jí shí chá kàn kè chéng biàn huà. rán ér， yě yǒu shǐ yòng zhě fǎn yìng tōng zhī nèi róng bù gòu qīng chǔ. gōng zuò rén yuán jué dìng xiū gǎi tōng zhī yè miàn bìng zēng jiā cāo zuò shuō míng. diào zhěng zhī hòu， gèng duō rén néng gòu dú lì wán chéng cāo zuò. zhè gè lì zǐ shuō míng， hǎo yòng de jì shù xū yào zhòng shì shǐ yòng zhě de yì jiàn.",
+        "pinyin": "wèi le fāng biàn dà jiā， xué xiào kāi shǐ shǐ yòng kè chéng chá xún yìng yòng. zhè yī gǎi biàn zhǔ yào shì wèi le jiǎn shǎo jì cuò shàng kè shí jiān de qíng kuàng. gāng kāi shǐ， gōng zuò rén yuán xiān yǎn shì zěn yàng chá xún kè chéng. dì yī cì huó dòng yǒu èr shí gè rén cān jiā tǐ yàn. dà jiā zài jiào shì jí zhōng xué xí zěn yàng cāo zuò. shì yòng hòu fā xiàn， xīn jì shù kě yǐ jí shí chá kàn kè chéng biàn huà. rán ér， yě yǒu shǐ yòng zhě fǎn yìng tōng zhī nèi róng bù gòu qīng chǔ. gōng zuò rén yuán jué dìng xiū gǎi tōng zhī yè miàn bìng zēng jiā cāo zuò shuō míng. tiáo zhěng zhī hòu， gèng duō rén néng gòu dú lì wán chéng cāo zuò. zhè gè lì zǐ shuō míng， hǎo yòng de jì shù xū yào zhòng shì shǐ yòng zhě de yì jiàn.",
         "nghia": "Trường dùng ứng dụng tra lịch học, tránh nhầm giờ, giáo viên hướng dẫn, 20 người, lớp học, xem thay đổi, thông báo không rõ, sửa giao diện, thêm chỉ dẫn.",
         "cauhoi": [
           {
@@ -1642,7 +1642,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Mở khóa xe đạp",
         "doan": "女：地铁站出口有一排共享单车。男：我们先打开手机，对着二维码扫一扫。女：然后在页面上选择要使用的车辆。男：费用会显示在手机屏幕上。女：骑完记得停在规定的停车区域。",
-        "pinyin": "nǚ： de tiě zhàn chū kǒu yǒu yī pái gòng xiǎng dān chē. nán： wǒ men xiān dǎ kāi shǒu jī， duì zhe èr wéi mǎ sǎo yī sǎo. nǚ： rán hòu zài yè miàn shàng xuǎn zé yào shǐ yòng de chē liàng. nán： fèi yòng huì xiǎn shì zài shǒu jī píng mù shàng. nǚ： qí wán jì dé tíng zài guī dìng de tíng chē qū yù.",
+        "pinyin": "nǚ： dì tiě zhàn chū kǒu yǒu yī pái gòng xiǎng dān chē. nán： wǒ men xiān dǎ kāi shǒu jī， duì zhe èr wéi mǎ sǎo yī sǎo. nǚ： rán hòu zài yè miàn shàng xuǎn zé yào shǐ yòng de chē liàng. nán： fèi yòng huì xiǎn shì zài shǒu jī píng mù shàng. nǚ： qí wán jì de tíng zài guī dìng de tíng chē qū yù.",
         "nghia": "Bạn đứng ở cửa ra ga tàu điện, quét QR, chọn xe, phí hiện trên màn hình, nhắc đỗ vào khu quy định.",
         "cauhoi": [
           {
@@ -1705,7 +1705,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Nhận video nhóm",
         "doan": "女：昨天拍的小组视频发给大家了吗？男：发到班级群了，大家可以直接观看。女：视频只有四分钟，应该符合老师的要求。男：老师提出可以增加中文字幕。女：好，我明天下午修改完成。",
-        "pinyin": "nǚ： zuó tiān pāi de xiǎo zǔ shì pín fā gěi dà jiā le ma？ nán： fā dào bān jí qún le， dà jiā kě yǐ zhí jiē guān kàn. nǚ： shì pín zhǐ yǒu sì fēn zhōng， yīng gāi fú hé lǎo shī de yào qiú. nán： lǎo shī tí chū kě yǐ zēng jiā zhōng wén zì mù. nǚ： hǎo， wǒ míng tiān xià wǔ xiū gǎi wán chéng.",
+        "pinyin": "nǚ： zuó tiān pāi de xiǎo zǔ shì pín fā gěi dà jiā le ma？ nán： fā dào bān jí qún le， dà jiā kě yǐ zhí jiē guān kàn. nǚ： shì pín zhǐ yǒu sì fēn zhōng， yīng gāi fú hé lǎo shī de yāo qiú. nán： lǎo shī tí chū kě yǐ zēng jiā zhōng wén zì mù. nǚ： hǎo， wǒ míng tiān xià wǔ xiū gǎi wán chéng.",
         "nghia": "Nữ quay video, bạn gửi ở nhóm, dài 4 phút, thầy góp ý thêm phụ đề, sẽ sửa chiều mai.",
         "cauhoi": [
           {
@@ -1768,7 +1768,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Thông báo đơn đặt lịch",
         "doan": "男：我在网上预约了下午三点办事。女：系统会发送短信确认吧？男：对，还提醒我带齐有关的证件。女：最好提前十分钟到达服务中心。男：有了预约，就不必长时间排队了。",
-        "pinyin": "nán： wǒ zài wǎng shàng yù yuē le xià wǔ sān diǎn bàn shì. nǚ： xì tǒng huì fā sòng duǎn xìn què rèn ba？ nán： duì， hái tí xǐng wǒ dài qí yǒu guān de zhèng jiàn. nǚ： zuì hǎo tí qián shí fēn zhōng dào dá fú wù zhōng xīn. nán： yǒu le yù yuē， jiù bù bì zhǎng shí jiān pái duì le.",
+        "pinyin": "nán： wǒ zài wǎng shàng yù yuē le xià wǔ sān diǎn bàn shì. nǚ： xì tǒng huì fā sòng duǎn xìn què rèn ba？ nán： duì， hái tí xǐng wǒ dài qí yǒu guān de zhèng jiàn. nǚ： zuì hǎo tí qián shí fēn zhōng dào dá fú wù zhōng xīn. nán： yǒu le yù yuē， jiù bù bì cháng shí jiān pái duì le.",
         "nghia": "Người đàn ông đặt lịch 3 giờ chiều, hệ thống gửi SMS, đem giấy tờ, đến sớm 10 phút, không cần xếp hàng.",
         "cauhoi": [
           {
@@ -1945,7 +1945,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Một sáng dùng bản đồ điện tử",
         "doan": "周小姐第一次去市科技博物馆，不熟悉路线。她打开手机地图，选择乘坐地铁的路线。地图提示她从三号出口出站。出站后她查看了博物馆网站上的开放时间。最终她按时赶到，参加了当天的科技活动。",
-        "pinyin": "zhōu xiǎo jiě dì yī cì qù shì kē jì bó wù guǎn， bù shú xī lù xiàn. tā dǎ kāi shǒu jī de tú， xuǎn zé chéng zuò de tiě de lù xiàn. de tú tí shì tā cóng sān hào chū kǒu chū zhàn. chū zhàn hòu tā chá kàn le bó wù guǎn wǎng zhàn shàng de kāi fàng shí jiān. zuì zhōng tā àn shí gǎn dào， cān jiā le dāng tiān de kē jì huó dòng.",
+        "pinyin": "zhōu xiǎo jiě dì yī cì qù shì kē jì bó wù guǎn， bù shú xī lù xiàn. tā dǎ kāi shǒu jī dì tú， xuǎn zé chéng zuò dì tiě de lù xiàn. dì tú tí shì tā cóng sān hào chū kǒu chū zhàn. chū zhàn hòu tā chá kàn le bó wù guǎn wǎng zhàn shàng de kāi fàng shí jiān. zuì zhōng tā àn shí gǎn dào， cān jiā le dāng tiān de kē jì huó dòng.",
         "nghia": "Khách đi bảo tàng lần đầu, mở bản đồ, chọn tàu điện, thấy lối ra, đọc thông báo, đến đúng giờ.",
         "cauhoi": [
           {
@@ -2060,7 +2060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[18] = {
       {
         "title": "Thói quen xem tin công nghệ",
         "doan": "小余在互联网上看到一则介绍新科技产品的广告。他没有马上购买，而是先了解产品的实际功能。他又查阅了两份介绍资料，并与朋友讨论。最后他认为，使用科技产品也应该根据自己的实际需要。",
-        "pinyin": "xiǎo yú zài hù lián wǎng shàng kàn dào yī zé jiè shào xīn kē jì chǎn pǐn de guǎng gào. tā méi yǒu mǎ shàng gòu mǎi， ér shì xiān le jiě chǎn pǐn de shí jì gōng néng. tā yòu chá yuè le liǎng fèn jiè shào zī liào， bìng yǔ péng yǒu tǎo lùn. zuì hòu tā rèn wèi， shǐ yòng kē jì chǎn pǐn yě yīng gāi gēn jù zì jǐ de shí jì xū yào.",
+        "pinyin": "xiǎo yú zài hù lián wǎng shàng kàn dào yī zé jiè shào xīn kē jì chǎn pǐn de guǎng gào. tā méi yǒu mǎ shàng gòu mǎi， ér shì xiān liǎo jiě chǎn pǐn de shí jì gōng néng. tā yòu chá yuè le liǎng fèn jiè shào zī liào， bìng yǔ péng yǒu tǎo lùn. zuì hòu tā rèn wéi， shǐ yòng kē jì chǎn pǐn yě yīng gāi gēn jù zì jǐ de shí jì xū yào.",
         "nghia": "Tiểu Vũ đọc bài giới thiệu thiết bị mới, hỏi nguồn và chức năng, đọc thêm hai tài liệu, trao đổi bạn, hiểu không nên tin quảng cáo ngay.",
         "cauhoi": [
           {

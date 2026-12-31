@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Chuyến đi đổi lịch",
         "doan": "女：我们本来计划星期五去杭州旅行。男：可是刚刚收到消息，因为暴雨，原来的行程必须调整。女：原来我们打算坐高铁，现在怎么办？男：已经把原来的车票取消了。女：可以把出发日期推迟到星期六吗？男：好，今天先去博物馆看看。女：在那里我们可以观看展览，也是个不错的选择。男：中午我们就吃面条吧。女：我还会把新的计划发给同学。男：说不定这次变化会带来一次有趣的经历。",
-        "pinyin": "nǚ： wǒ men běn lái jì huà xīng qī wǔ qù háng zhōu lǚ xíng. nán： kě shì gāng gāng shōu dào xiāo xī， yīn wèi bào yǔ， yuán lái de xíng chéng bì xū diào zhěng. nǚ： yuán lái wǒ men dǎ suàn zuò gāo tiě， xiàn zài zěn me bàn？ nán： yǐ jīng bǎ yuán lái de chē piào qǔ xiāo le. nǚ： kě yǐ bǎ chū fā rì qī tuī chí dào xīng qī liù ma？ nán： hǎo， jīn tiān xiān qù bó wù guǎn kàn kàn. nǚ： zài nà lǐ wǒ men kě yǐ guān kàn zhǎn lǎn， yě shì gè bù cuò de xuǎn zé. nán： zhōng wǔ wǒ men jiù chī miàn tiáo ba. nǚ： wǒ hái huì bǎ xīn de jì huà fā gěi tóng xué. nán： shuō bù dìng zhè cì biàn huà huì dài lái yī cì yǒu qù de jīng lì.",
+        "pinyin": "nǚ： wǒ men běn lái jì huà xīng qī wǔ qù háng zhōu lǚ xíng. nán： kě shì gāng gāng shōu dào xiāo xī， yīn wèi bào yǔ， yuán lái de xíng chéng bì xū tiáo zhěng. nǚ： yuán lái wǒ men dǎ suàn zuò gāo tiě， xiàn zài zěn me bàn？ nán： yǐ jīng bǎ yuán lái de chē piào qǔ xiāo le. nǚ： kě yǐ bǎ chū fā rì qī tuī chí dào xīng qī liù ma？ nán： hǎo， jīn tiān xiān qù bó wù guǎn kàn kàn. nǚ： zài nà lǐ wǒ men kě yǐ guān kàn zhǎn lǎn， yě shì gè bù cuò de xuǎn zé. nán： zhōng wǔ wǒ men jiù chī miàn tiáo ba. nǚ： wǒ hái huì bǎ xīn de jì huà fā gěi tóng xué. nán： shuō bù dìng zhè cì biàn huà huì dài lái yī cì yǒu qù de jīng lì.",
         "nghia": "Kế hoạch đi Hàng Châu thứ sáu, tàu hủy do mưa lớn, đổi thứ bảy, hôm nay đi bảo tàng, xem triển lãm, ăn mì, báo cho bạn.",
         "cauhoi": [
           {
@@ -124,7 +124,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Điều chỉnh lịch học",
         "doan": "女：原定上午九点的课程要调整了。男：什么原因呢？女：由于老师身体不舒服，不得不改期。男：新的时间确定在下午三点了吗？女：对，地点改到402教室。男：这次调整由谁负责？女：由班长负责。男：我已经把学习资料整理好了。女：还要在计划里增加小组讨论。男：我把新的安排通过班级群发给大家。女：请大家在中午十二点前确认能不能参加。男：这样大家就能提前安排时间，避免再出现错误。",
-        "pinyin": "nǚ： yuán dìng shàng wǔ jiǔ diǎn de kè chéng yào diào zhěng le. nán： shén me yuán yīn ne？ nǚ： yóu yú lǎo shī shēn tǐ bù shū fú， bù dé bù gǎi qī. nán： xīn de shí jiān què dìng zài xià wǔ sān diǎn le ma？ nǚ： duì， de diǎn gǎi dào402jiào shì. nán： zhè cì diào zhěng yóu shéi fù zé？ nǚ： yóu bān zhǎng fù zé. nán： wǒ yǐ jīng bǎ xué xí zī liào zhěng lǐ hǎo le. nǚ： hái yào zài jì huà lǐ zēng jiā xiǎo zǔ tǎo lùn. nán： wǒ bǎ xīn de ān pái tōng guò bān jí qún fā gěi dà jiā. nǚ： qǐng dà jiā zài zhōng wǔ shí èr diǎn qián què rèn néng bù néng cān jiā. nán： zhè yàng dà jiā jiù néng tí qián ān pái shí jiān， bì miǎn zài chū xiàn cuò wù.",
+        "pinyin": "nǚ： yuán dìng shàng wǔ jiǔ diǎn de kè chéng yào tiáo zhěng le. nán： shén me yuán yīn ne？ nǚ： yóu yú lǎo shī shēn tǐ bù shū fú， bù dé bù gǎi qī. nán： xīn de shí jiān què dìng zài xià wǔ sān diǎn le ma？ nǚ： duì， dì diǎn gǎi dào402jiào shì. nán： zhè cì tiáo zhěng yóu shéi fù zé？ nǚ： yóu bān zhǎng fù zé. nán： wǒ yǐ jīng bǎ xué xí zī liào zhěng lǐ hǎo le. nǚ： hái yào zài jì huà lǐ zēng jiā xiǎo zǔ tǎo lùn. nán： wǒ bǎ xīn de ān pái tōng guò bān jí qún fā gěi dà jiā. nǚ： qǐng dà jiā zài zhōng wǔ shí èr diǎn qián què rèn néng bù néng cān jiā. nán： zhè yàng dà jiā jiù néng tí qián ān pái shí jiān， bì miǎn zài chū xiàn cuò wù.",
         "nghia": "Tiết học 9 giờ bị đổi vì giáo viên ốm, chuyển 3 giờ phòng 402, lớp trưởng phụ trách, tài liệu đã sắp, thêm thảo luận nhóm, báo trong nhóm lớp trước trưa.",
         "cauhoi": [
           {
@@ -242,7 +242,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Họp dự án",
         "doan": "男：我们的项目讨论会原计划在星期四举行。女：原来预订的地点是三楼会议室，对吧？男：对，刚刚通知我们，活动临时推迟了半小时。女：是不是因为会议室临时维修？男：没错。女：那我们能不能先通过视频会议讨论一部分内容？男：我已经把项目设计图发给所有成员了。女：讨论控制在二十分钟以内，可以吗？男：可以，由组长把主要意见记录下来。女：关键是检查设计中的问题，别因为时间变化就停下来。男：对，计划应该灵活，实际目标不能忘。",
-        "pinyin": "nán： wǒ men de xiàng mù tǎo lùn huì yuán jì huà zài xīng qī sì jǔ xíng. nǚ： yuán lái yù dìng de de diǎn shì sān lóu huì yì shì， duì ba？ nán： duì， gāng gāng tōng zhī wǒ men， huó dòng lín shí tuī chí le bàn xiǎo shí. nǚ： shì bù shì yīn wèi huì yì shì lín shí wéi xiū？ nán： méi cuò. nǚ： nà wǒ men néng bù néng xiān tōng guò shì pín huì yì tǎo lùn yī bù fēn nèi róng？ nán： wǒ yǐ jīng bǎ xiàng mù shè jì tú fā gěi suǒ yǒu chéng yuán le. nǚ： tǎo lùn kòng zhì zài èr shí fēn zhōng yǐ nèi， kě yǐ ma？ nán： kě yǐ， yóu zǔ zhǎng bǎ zhǔ yào yì jiàn jì lù xià lái. nǚ： guān jiàn shì jiǎn chá shè jì zhōng de wèn tí， bié yīn wèi shí jiān biàn huà jiù tíng xià lái. nán： duì， jì huà yīng gāi líng huó， shí jì mù biāo bù néng wàng.",
+        "pinyin": "nán： wǒ men de xiàng mù tǎo lùn huì yuán jì huà zài xīng qī sì jǔ xíng. nǚ： yuán lái yù dìng de dì diǎn shì sān lóu huì yì shì， duì ba？ nán： duì， gāng gāng tōng zhī wǒ men， huó dòng lín shí tuī chí le bàn xiǎo shí. nǚ： shì bù shì yīn wèi huì yì shì lín shí wéi xiū？ nán： méi cuò. nǚ： nà wǒ men néng bù néng xiān tōng guò shì pín huì yì tǎo lùn yī bù fēn nèi róng？ nán： wǒ yǐ jīng bǎ xiàng mù shè jì tú fā gěi suǒ yǒu chéng yuán le. nǚ： tǎo lùn kòng zhì zài èr shí fēn zhōng yǐ nèi， kě yǐ ma？ nán： kě yǐ， yóu zǔ zhǎng bǎ zhǔ yào yì jiàn jì lù xià lái. nǚ： guān jiàn shì jiǎn chá shè jì zhōng de wèn tí， bié yīn wèi shí jiān biàn huà jiù tíng xià lái. nán： duì， jì huà yīng gāi líng huó， shí jì mù biāo bù néng wàng.",
         "nghia": "Họp nhóm dự án thứ năm, phòng họp bị sửa, hoãn nửa giờ; gọi video thảo luận, gửi sơ đồ, trong 20 phút, nhóm trưởng ghi ý kiến, mục tiêu kiểm tra thiết kế.",
         "cauhoi": [
           {
@@ -415,7 +415,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "把 + tân ngữ + động từ + 了 biểu thị kết quả đã xảy ra."
       },
       {
-        "cauhoi": "他完成了报告，______发给了同事。",
+        "cauhoi": "他完成了报告，______发给了同事。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 并且",
           "B. 由",
@@ -426,7 +426,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "我们调整了工作时间，______通知了所有成员。",
+        "cauhoi": "我们调整了工作时间，______通知了所有成员。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 由",
           "B. 却的",
@@ -437,7 +437,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "她认真检查了数据，______增加了两个例子。",
+        "cauhoi": "她认真检查了数据，______增加了两个例子。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 并且",
           "B. 却的",
@@ -448,7 +448,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "这家酒店离车站近，______价格合理。",
+        "cauhoi": "这家酒店离车站近，______价格合理。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 说不定",
           "B. 却的",
@@ -459,7 +459,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "新计划考虑了时间，______考虑了费用。",
+        "cauhoi": "新计划考虑了时间，______考虑了费用。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 并且",
           "B. 却的",
@@ -470,7 +470,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "天空很阴，______一会儿会下雨。",
+        "cauhoi": "天空很阴，______一会儿会下雨。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 并且",
           "B. 由",
@@ -481,7 +481,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "今天路上人很多，______会堵车呢。",
+        "cauhoi": "今天路上人很多，______会堵车呢。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 由",
           "B. 对于",
@@ -492,7 +492,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "不用失望，______下次有更好的机会。",
+        "cauhoi": "不用失望，______下次有更好的机会。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 对于",
           "B. 并且",
@@ -503,7 +503,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "她还没回消息，______正在开会。",
+        "cauhoi": "她还没回消息，______正在开会。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 由",
           "B. 并且",
@@ -514,7 +514,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "他对这件事很熟悉，______可以帮助我们。",
+        "cauhoi": "他对这件事很熟悉，______可以帮助我们。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 对于",
           "B. 由",
@@ -525,7 +525,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "我本来想早出发，早上______起晚了。",
+        "cauhoi": "我本来想早出发，早上______起晚了。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 说不定的",
           "B. 却",
@@ -536,7 +536,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "天气预报说晴天，下午______下起了雨。",
+        "cauhoi": "天气预报说晴天，下午______下起了雨。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 说不定的",
           "B. 并且",
@@ -547,7 +547,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "他准备得很认真，结果______没能按时完成。",
+        "cauhoi": "他准备得很认真，结果______没能按时完成。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 说不定的",
           "B. 并且",
@@ -558,7 +558,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "大家以为活动要取消，负责人______找到了新场地。",
+        "cauhoi": "大家以为活动要取消，负责人______找到了新场地。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 却",
           "B. 由",
@@ -569,7 +569,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "计划已经安排好，情况______突然变了。",
+        "cauhoi": "计划已经安排好，情况______突然变了。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 由",
           "B. 说不定的",
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Kế hoạch ôn thi",
         "doan": "小周给自己定下一个目标：通过汉语水平考试。为了实现目标，他安排了每周的复习时间表。可是后来因为临时增加了实习任务，学习时间突然减少了。原定任务只好推迟两天。他没有完全放弃，而是把每天的计划调整为每天复习三十分钟。他还向汉语老师请教怎样提高效率。为了把握重点，他首先完成阅读练习。经过调整，他的学习效率有了明显提高。他把实际完成情况记录在时间表上。这次经历让他明白，计划需要根据实际情况调整。",
-        "pinyin": "xiǎo zhōu gěi zì jǐ dìng xià yī gè mù biāo： tōng guò hàn yǔ shuǐ píng kǎo shì. wèi le shí xiàn mù biāo， tā ān pái le měi zhōu de fù xí shí jiān biǎo. kě shì hòu lái yīn wèi lín shí zēng jiā le shí xí rèn wù， xué xí shí jiān tū rán jiǎn shǎo le. yuán dìng rèn wù zhǐ hǎo tuī chí liǎng tiān. tā méi yǒu wán quán fàng qì， ér shì bǎ měi tiān de jì huà diào zhěng wèi měi tiān fù xí sān shí fēn zhōng. tā hái xiàng hàn yǔ lǎo shī qǐng jiào zěn yàng tí gāo xiào lǜ. wèi le bǎ wò zhòng diǎn， tā shǒu xiān wán chéng yuè dú liàn xí. jīng guò diào zhěng， tā de xué xí xiào lǜ yǒu le míng xiǎn tí gāo. tā bǎ shí jì wán chéng qíng kuàng jì lù zài shí jiān biǎo shàng. zhè cì jīng lì ràng tā míng bái， jì huà xū yào gēn jù shí jì qíng kuàng diào zhěng.",
+        "pinyin": "xiǎo zhōu gěi zì jǐ dìng xià yī gè mù biāo： tōng guò hàn yǔ shuǐ píng kǎo shì. wèi le shí xiàn mù biāo， tā ān pái le měi zhōu de fù xí shí jiān biǎo. kě shì hòu lái yīn wèi lín shí zēng jiā le shí xí rèn wù， xué xí shí jiān tū rán jiǎn shǎo le. yuán dìng rèn wù zhǐ hǎo tuī chí liǎng tiān. tā méi yǒu wán quán fàng qì， ér shì bǎ měi tiān de jì huà tiáo zhěng wéi měi tiān fù xí sān shí fēn zhōng. tā hái xiàng hàn yǔ lǎo shī qǐng jiào zěn yàng tí gāo xiào lǜ. wèi le bǎ wò zhòng diǎn， tā shǒu xiān wán chéng yuè dú liàn xí. jīng guò tiáo zhěng， tā de xué xí xiào lǜ yǒu le míng xiǎn tí gāo. tā bǎ shí jì wán chéng qíng kuàng jì lù zài shí jiān biǎo shàng. zhè cì jīng lì ràng tā míng bái， jì huà xū yào gēn jù shí jì qíng kuàng tiáo zhěng.",
         "nghia": "Tiểu Chu đặt mục tiêu thi HSK4, lên lịch ôn theo tuần, bận thực tập nên lùi hai ngày, đổi thành mỗi ngày 30 phút, hỏi thầy, tập đọc, hiệu suất tăng. Kế hoạch nên linh hoạt.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Tổ chức ngày đọc sách",
         "doan": "为了丰富大家的生活，图书馆准备举办读书分享会。原定开始时间是上午十点。活动前一天，因为房间漏水，场地无法正常使用。工作人员没有取消活动，而是决定更换活动地点。他们找到了社区活动室作为新的场地。为了留出准备时间，活动改在下午三点开始。工作人员通过短信告知报名者。通知要求参加者提前十分钟到达。活动最终顺利完成，大家对新安排表示满意。这个例子说明，及时调整可以让活动继续进行。",
-        "pinyin": "wèi le fēng fù dà jiā de shēng huó， tú shū guǎn zhǔn bèi jǔ bàn dú shū fēn xiǎng huì. yuán dìng kāi shǐ shí jiān shì shàng wǔ shí diǎn. huó dòng qián yī tiān， yīn wèi fáng jiān lòu shuǐ， chǎng de wú fǎ zhèng cháng shǐ yòng. gōng zuò rén yuán méi yǒu qǔ xiāo huó dòng， ér shì jué dìng gèng huàn huó dòng de diǎn. tā men zhǎo dào le shè qū huó dòng shì zuò wèi xīn de chǎng de. wèi le liú chū zhǔn bèi shí jiān， huó dòng gǎi zài xià wǔ sān diǎn kāi shǐ. gōng zuò rén yuán tōng guò duǎn xìn gào zhī bào míng zhě. tōng zhī yào qiú cān jiā zhě tí qián shí fēn zhōng dào dá. huó dòng zuì zhōng shùn lì wán chéng， dà jiā duì xīn ān pái biǎo shì mǎn yì. zhè gè lì zǐ shuō míng， jí shí diào zhěng kě yǐ ràng huó dòng jì xù jìn xíng.",
+        "pinyin": "wèi le fēng fù dà jiā de shēng huó， tú shū guǎn zhǔn bèi jǔ bàn dú shū fēn xiǎng huì. yuán dìng kāi shǐ shí jiān shì shàng wǔ shí diǎn. huó dòng qián yī tiān， yīn wèi fáng jiān lòu shuǐ， chǎng dì wú fǎ zhèng cháng shǐ yòng. gōng zuò rén yuán méi yǒu qǔ xiāo huó dòng， ér shì jué dìng gèng huàn huó dòng dì diǎn. tā men zhǎo dào le shè qū huó dòng shì zuò wéi xīn de chǎng dì. wèi le liú chū zhǔn bèi shí jiān， huó dòng gǎi zài xià wǔ sān diǎn kāi shǐ. gōng zuò rén yuán tōng guò duǎn xìn gào zhī bào míng zhě. tōng zhī yāo qiú cān jiā zhě tí qián shí fēn zhōng dào dá. huó dòng zuì zhōng shùn lì wán chéng， dà jiā duì xīn ān pái biǎo shì mǎn yì. zhè gè lì zǐ shuō míng， jí shí tiáo zhěng kě yǐ ràng huó dòng jì xù jìn xíng.",
         "nghia": "Thư viện tổ chức chia sẻ sách lúc 10 giờ; phòng bị rò nước, chuyển sang phòng sinh hoạt cộng đồng, 3 giờ chiều, gửi tin nhắn, đến sớm 10 phút, hoạt động thành công.",
         "cauhoi": [
           {
@@ -824,7 +824,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Đổi kế hoạch ngắm cảnh",
         "doan": "女：我们本来计划星期日去苏州旅行。男：可是刚刚收到消息，因为大雾，原来的行程必须调整。女：原来我们打算坐飞机，现在怎么办？男：已经把上午的机票取消了。女：可以把出发日期推迟到星期二吗？男：好，今天先去公园看看。女：在那里我们可以拍摄风景照片，也是个不错的选择。男：中午我们就吃饺子吧。女：我还会把新的计划发给表姐。男：说不定这次变化会带来一次有趣的经历。",
-        "pinyin": "nǚ： wǒ men běn lái jì huà xīng qī rì qù sū zhōu lǚ xíng. nán： kě shì gāng gāng shōu dào xiāo xī， yīn wèi dà wù， yuán lái de xíng chéng bì xū diào zhěng. nǚ： yuán lái wǒ men dǎ suàn zuò fēi jī， xiàn zài zěn me bàn？ nán： yǐ jīng bǎ shàng wǔ de jī piào qǔ xiāo le. nǚ： kě yǐ bǎ chū fā rì qī tuī chí dào xīng qī èr ma？ nán： hǎo， jīn tiān xiān qù gōng yuán kàn kàn. nǚ： zài nà lǐ wǒ men kě yǐ pāi shè fēng jǐng zhào piàn， yě shì gè bù cuò de xuǎn zé. nán： zhōng wǔ wǒ men jiù chī jiǎo zǐ ba. nǚ： wǒ hái huì bǎ xīn de jì huà fā gěi biǎo jiě. nán： shuō bù dìng zhè cì biàn huà huì dài lái yī cì yǒu qù de jīng lì.",
+        "pinyin": "nǚ： wǒ men běn lái jì huà xīng qī rì qù sū zhōu lǚ xíng. nán： kě shì gāng gāng shōu dào xiāo xī， yīn wèi dà wù， yuán lái de xíng chéng bì xū tiáo zhěng. nǚ： yuán lái wǒ men dǎ suàn zuò fēi jī， xiàn zài zěn me bàn？ nán： yǐ jīng bǎ shàng wǔ de jī piào qǔ xiāo le. nǚ： kě yǐ bǎ chū fā rì qī tuī chí dào xīng qī èr ma？ nán： hǎo， jīn tiān xiān qù gōng yuán kàn kàn. nǚ： zài nà lǐ wǒ men kě yǐ pāi shè fēng jǐng zhào piàn， yě shì gè bù cuò de xuǎn zé. nán： zhōng wǔ wǒ men jiù chī jiǎo zǐ ba. nǚ： wǒ hái huì bǎ xīn de jì huà fā gěi biǎo jiě. nán： shuō bù dìng zhè cì biàn huà huì dài lái yī cì yǒu qù de jīng lì.",
         "nghia": "Kế hoạch đi Tô Châu Chủ nhật nhưng vé máy bay hủy do sương mù, dời thứ ba. Hôm nay tham quan công viên, chụp ảnh, ăn sủi cảo, báo chị họ.",
         "cauhoi": [
           {
@@ -942,7 +942,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Dời giờ thực hành",
         "doan": "女：原定早上八点的实习课要调整了。男：什么原因呢？女：由于设备需要检查，不得不改期。男：新的时间确定在下午四点半了吗？女：对，地点改到203实验室。男：这次调整由谁负责？女：由实习老师负责。男：我已经把技术资料整理好了。女：还要在计划里增加安全说明。男：我把新的安排通过电子邮件发给大家。女：请大家在下午三点前确认能不能参加。男：这样大家就能提前安排时间，避免再出现错误。",
-        "pinyin": "nǚ： yuán dìng zǎo shàng bā diǎn de shí xí kè yào diào zhěng le. nán： shén me yuán yīn ne？ nǚ： yóu yú shè bèi xū yào jiǎn chá， bù dé bù gǎi qī. nán： xīn de shí jiān què dìng zài xià wǔ sì diǎn bàn le ma？ nǚ： duì， de diǎn gǎi dào203shí yàn shì. nán： zhè cì diào zhěng yóu shéi fù zé？ nǚ： yóu shí xí lǎo shī fù zé. nán： wǒ yǐ jīng bǎ jì shù zī liào zhěng lǐ hǎo le. nǚ： hái yào zài jì huà lǐ zēng jiā ān quán shuō míng. nán： wǒ bǎ xīn de ān pái tōng guò diàn zǐ yóu jiàn fā gěi dà jiā. nǚ： qǐng dà jiā zài xià wǔ sān diǎn qián què rèn néng bù néng cān jiā. nán： zhè yàng dà jiā jiù néng tí qián ān pái shí jiān， bì miǎn zài chū xiàn cuò wù.",
+        "pinyin": "nǚ： yuán dìng zǎo shàng bā diǎn de shí xí kè yào tiáo zhěng le. nán： shén me yuán yīn ne？ nǚ： yóu yú shè bèi xū yào jiǎn chá， bù dé bù gǎi qī. nán： xīn de shí jiān què dìng zài xià wǔ sì diǎn bàn le ma？ nǚ： duì， dì diǎn gǎi dào203shí yàn shì. nán： zhè cì tiáo zhěng yóu shéi fù zé？ nǚ： yóu shí xí lǎo shī fù zé. nán： wǒ yǐ jīng bǎ jì shù zī liào zhěng lǐ hǎo le. nǚ： hái yào zài jì huà lǐ zēng jiā ān quán shuō míng. nán： wǒ bǎ xīn de ān pái tōng guò diàn zǐ yóu jiàn fā gěi dà jiā. nǚ： qǐng dà jiā zài xià wǔ sān diǎn qián què rèn néng bù néng cān jiā. nán： zhè yàng dà jiā jiù néng tí qián ān pái shí jiān， bì miǎn zài chū xiàn cuò wù.",
         "nghia": "Buổi thực hành 8 giờ bị đổi do thiết bị kiểm tra, chuyển 4h30 phòng 203, giáo viên phụ trách, tài liệu kỹ thuật đã chuẩn bị, thêm hướng dẫn an toàn, gửi qua email, xác nhận trước 3 giờ.",
         "cauhoi": [
           {
@@ -1060,7 +1060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Họp câu lạc bộ",
         "doan": "男：我们的演出准备会原计划在星期五举行。女：原来预订的地点是二楼活动室，对吧？男：对，刚刚通知我们，活动临时推迟了二十分钟。女：是不是因为指导老师临时有事？男：没错。女：那我们能不能先通过线上群聊讨论一部分内容？男：我已经把节目名单发给所有成员了。女：讨论控制在半小时以内，可以吗？男：可以，由负责记录的同学把主要意见记录下来。女：关键是确定节目顺序，别因为时间变化就停下来。男：对，计划应该灵活，实际目标不能忘。",
-        "pinyin": "nán： wǒ men de yǎn chū zhǔn bèi huì yuán jì huà zài xīng qī wǔ jǔ xíng. nǚ： yuán lái yù dìng de de diǎn shì èr lóu huó dòng shì， duì ba？ nán： duì， gāng gāng tōng zhī wǒ men， huó dòng lín shí tuī chí le èr shí fēn zhōng. nǚ： shì bù shì yīn wèi zhǐ dǎo lǎo shī lín shí yǒu shì？ nán： méi cuò. nǚ： nà wǒ men néng bù néng xiān tōng guò xiàn shàng qún liáo tǎo lùn yī bù fēn nèi róng？ nán： wǒ yǐ jīng bǎ jié mù míng dān fā gěi suǒ yǒu chéng yuán le. nǚ： tǎo lùn kòng zhì zài bàn xiǎo shí yǐ nèi， kě yǐ ma？ nán： kě yǐ， yóu fù zé jì lù de tóng xué bǎ zhǔ yào yì jiàn jì lù xià lái. nǚ： guān jiàn shì què dìng jié mù shùn xù， bié yīn wèi shí jiān biàn huà jiù tíng xià lái. nán： duì， jì huà yīng gāi líng huó， shí jì mù biāo bù néng wàng.",
+        "pinyin": "nán： wǒ men de yǎn chū zhǔn bèi huì yuán jì huà zài xīng qī wǔ jǔ xíng. nǚ： yuán lái yù dìng de dì diǎn shì èr lóu huó dòng shì， duì ba？ nán： duì， gāng gāng tōng zhī wǒ men， huó dòng lín shí tuī chí le èr shí fēn zhōng. nǚ： shì bù shì yīn wèi zhǐ dǎo lǎo shī lín shí yǒu shì？ nán： méi cuò. nǚ： nà wǒ men néng bù néng xiān tōng guò xiàn shàng qún liáo tǎo lùn yī bù fēn nèi róng？ nán： wǒ yǐ jīng bǎ jié mù míng dān fā gěi suǒ yǒu chéng yuán le. nǚ： tǎo lùn kòng zhì zài bàn xiǎo shí yǐ nèi， kě yǐ ma？ nán： kě yǐ， yóu fù zé jì lù de tóng xué bǎ zhǔ yào yì jiàn jì lù xià lái. nǚ： guān jiàn shì què dìng jié mù shùn xù， bié yīn wèi shí jiān biàn huà jiù tíng xià lái. nán： duì， jì huà yīng gāi líng huó， shí jì mù biāo bù néng wàng.",
         "nghia": "Họp chuẩn bị biểu diễn thứ sáu ở phòng sinh hoạt tầng hai, hoãn 20 phút vì người hướng dẫn đến muộn, trao đổi trong nhóm trực tuyến, đã gửi danh sách tiết mục, thảo luận 30 phút, thư ký ghi lại, xác nhận trình tự.",
         "cauhoi": [
           {
@@ -1233,7 +1233,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "把 + tân ngữ + động từ + 了 biểu thị kết quả đã xảy ra."
       },
       {
-        "cauhoi": "老师解释了规则，______做了示范。",
+        "cauhoi": "老师解释了规则，______做了示范。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 由",
           "B. 却的",
@@ -1244,7 +1244,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "我买好了车票，______预订了酒店。",
+        "cauhoi": "我买好了车票，______预订了酒店。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 并且",
           "B. 说不定",
@@ -1255,7 +1255,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "他们解决了问题，______记录了处理方法。",
+        "cauhoi": "他们解决了问题，______记录了处理方法。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 由",
           "B. 说不定",
@@ -1266,7 +1266,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "她不仅熟悉技术，______有实际工作经验。",
+        "cauhoi": "她不仅熟悉技术，______有实际工作经验。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 并且",
           "B. 却的",
@@ -1277,7 +1277,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "我们明确了任务，______制定了时间表。",
+        "cauhoi": "我们明确了任务，______制定了时间表。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 说不定",
           "B. 却的",
@@ -1288,7 +1288,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "别着急，______明天就能解决。",
+        "cauhoi": "别着急，______明天就能解决。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 说不定",
           "B. 对于",
@@ -1299,7 +1299,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "听说活动可能改期，______会改到周末。",
+        "cauhoi": "听说活动可能改期，______会改到周末。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 由",
           "B. 说不定",
@@ -1310,7 +1310,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "他以前学过这个专业，______认识这位老师。",
+        "cauhoi": "他以前学过这个专业，______认识这位老师。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 对于",
           "B. 并且",
@@ -1321,7 +1321,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "现在还没到时间，______他正在路上。",
+        "cauhoi": "现在还没到时间，______他正在路上。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 并且",
           "B. 对于",
@@ -1332,7 +1332,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "这张旧照片很特别，______爷爷知道它是谁拍的。",
+        "cauhoi": "这张旧照片很特别，______爷爷知道它是谁拍的。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 由",
           "B. 对于",
@@ -1343,7 +1343,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "他以前不喜欢旅游，这次______主动报名。",
+        "cauhoi": "他以前不喜欢旅游，这次______主动报名。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 却",
           "B. 说不定的",
@@ -1354,7 +1354,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "我想按原计划做，她______提出了新的办法。",
+        "cauhoi": "我想按原计划做，她______提出了新的办法。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 由",
           "B. 并且",
@@ -1365,7 +1365,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "天气很冷，公园里______还有很多人。",
+        "cauhoi": "天气很冷，公园里______还有很多人。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 说不定的",
           "B. 由",
@@ -1376,7 +1376,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "我们都觉得时间很紧，他______十分冷静。",
+        "cauhoi": "我们都觉得时间很紧，他______十分冷静。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 却",
           "B. 由",
@@ -1387,7 +1387,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "原以为没有办法，他们______成功解决了问题。",
+        "cauhoi": "原以为没有办法，他们______成功解决了问题。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 并且",
           "B. 由",
@@ -1402,7 +1402,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Học kỹ năng sau giờ làm",
         "doan": "小吴给自己定下一个目标：掌握新的电脑技能。为了实现目标，他安排了每周三次的学习计划。可是后来因为单位临时增加了工作任务，学习时间突然减少了。原定任务只好推迟三天。他没有完全放弃，而是把每天的计划调整为每晚练习二十分钟。他还向技术部门的同事请教怎样提高效率。为了把握重点，他首先完成实际操作练习。经过调整，他的操作能力有了明显提高。他把实际完成情况记录在时间表上。这次经历让他明白，坚持目标比坚持固定时间更重要。",
-        "pinyin": "xiǎo wú gěi zì jǐ dìng xià yī gè mù biāo： zhǎng wò xīn de diàn nǎo jì néng. wèi le shí xiàn mù biāo， tā ān pái le měi zhōu sān cì de xué xí jì huà. kě shì hòu lái yīn wèi dān wèi lín shí zēng jiā le gōng zuò rèn wù， xué xí shí jiān tū rán jiǎn shǎo le. yuán dìng rèn wù zhǐ hǎo tuī chí sān tiān. tā méi yǒu wán quán fàng qì， ér shì bǎ měi tiān de jì huà diào zhěng wèi měi wǎn liàn xí èr shí fēn zhōng. tā hái xiàng jì shù bù mén de tóng shì qǐng jiào zěn yàng tí gāo xiào lǜ. wèi le bǎ wò zhòng diǎn， tā shǒu xiān wán chéng shí jì cāo zuò liàn xí. jīng guò diào zhěng， tā de cāo zuò néng lì yǒu le míng xiǎn tí gāo. tā bǎ shí jì wán chéng qíng kuàng jì lù zài shí jiān biǎo shàng. zhè cì jīng lì ràng tā míng bái， jiān chí mù biāo bǐ jiān chí gù dìng shí jiān gèng zhòng yào.",
+        "pinyin": "xiǎo wú gěi zì jǐ dìng xià yī gè mù biāo： zhǎng wò xīn de diàn nǎo jì néng. wèi le shí xiàn mù biāo， tā ān pái le měi zhōu sān cì de xué xí jì huà. kě shì hòu lái yīn wèi dān wèi lín shí zēng jiā le gōng zuò rèn wù， xué xí shí jiān tū rán jiǎn shǎo le. yuán dìng rèn wù zhǐ hǎo tuī chí sān tiān. tā méi yǒu wán quán fàng qì， ér shì bǎ měi tiān de jì huà tiáo zhěng wéi měi wǎn liàn xí èr shí fēn zhōng. tā hái xiàng jì shù bù mén de tóng shì qǐng jiào zěn yàng tí gāo xiào lǜ. wèi le bǎ wò zhòng diǎn， tā shǒu xiān wán chéng shí jì cāo zuò liàn xí. jīng guò tiáo zhěng， tā de cāo zuò néng lì yǒu le míng xiǎn tí gāo. tā bǎ shí jì wán chéng qíng kuàng jì lù zài shí jiān biǎo shàng. zhè cì jīng lì ràng tā míng bái， jiān chí mù biāo bǐ jiān chí gù dìng shí jiān gèng zhòng yào.",
         "nghia": "Tiểu Ngô học máy tính, kế hoạch học 3 buổi mỗi tuần, làm thêm nên lùi ba ngày, chia thành mỗi tối 20 phút, hỏi đồng nghiệp kỹ thuật, luyện thao tác, năng lực tăng.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Chuyển nơi diễn",
         "doan": "为了丰富大家的生活，学校准备举办音乐演出。原定开始时间是下午三点。活动前一天，因为室外下大雨，场地无法正常使用。工作人员没有取消活动，而是决定改在室内举行。他们找到了剧院作为新的场地。为了留出准备时间，活动改在下午四点半开始。工作人员通过班级群告知报名者。通知要求参加者提前二十分钟到达。活动最终顺利完成，大家对新安排表示满意。这个例子说明，面对变化应该灵活处理。",
-        "pinyin": "wèi le fēng fù dà jiā de shēng huó， xué xiào zhǔn bèi jǔ bàn yīn lè yǎn chū. yuán dìng kāi shǐ shí jiān shì xià wǔ sān diǎn. huó dòng qián yī tiān， yīn wèi shì wài xià dà yǔ， chǎng de wú fǎ zhèng cháng shǐ yòng. gōng zuò rén yuán méi yǒu qǔ xiāo huó dòng， ér shì jué dìng gǎi zài shì nèi jǔ xíng. tā men zhǎo dào le jù yuàn zuò wèi xīn de chǎng de. wèi le liú chū zhǔn bèi shí jiān， huó dòng gǎi zài xià wǔ sì diǎn bàn kāi shǐ. gōng zuò rén yuán tōng guò bān jí qún gào zhī bào míng zhě. tōng zhī yào qiú cān jiā zhě tí qián èr shí fēn zhōng dào dá. huó dòng zuì zhōng shùn lì wán chéng， dà jiā duì xīn ān pái biǎo shì mǎn yì. zhè gè lì zǐ shuō míng， miàn duì biàn huà yīng gāi líng huó chù lǐ.",
+        "pinyin": "wèi le fēng fù dà jiā de shēng huó， xué xiào zhǔn bèi jǔ bàn yīn yuè yǎn chū. yuán dìng kāi shǐ shí jiān shì xià wǔ sān diǎn. huó dòng qián yī tiān， yīn wèi shì wài xià dà yǔ， chǎng dì wú fǎ zhèng cháng shǐ yòng. gōng zuò rén yuán méi yǒu qǔ xiāo huó dòng， ér shì jué dìng gǎi zài shì nèi jǔ xíng. tā men zhǎo dào le jù yuàn zuò wéi xīn de chǎng dì. wèi le liú chū zhǔn bèi shí jiān， huó dòng gǎi zài xià wǔ sì diǎn bàn kāi shǐ. gōng zuò rén yuán tōng guò bān jí qún gào zhī bào míng zhě. tōng zhī yāo qiú cān jiā zhě tí qián èr shí fēn zhōng dào dá. huó dòng zuì zhōng shùn lì wán chéng， dà jiā duì xīn ān pái biǎo shì mǎn yì. zhè gè lì zǐ shuō míng， miàn duì biàn huà yīng gāi líng huó chǔ lǐ.",
         "nghia": "Trường tổ chức biểu diễn âm nhạc 3 giờ chiều, sân ngoài trời mưa, chuyển vào nhà hát, 4h30, nhóm lớp thông báo, đến sớm 20 phút; điều chỉnh giúp hoạt động thuận lợi.",
         "cauhoi": [
           {
@@ -1768,7 +1768,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Sửa kế hoạch học",
         "doan": "女：我原计划每天背二十个生词。男：你完成计划了吗？女：没有，最近临时增加了工作。男：那就把计划调整为每天十个新词。女：好，并且每天留十五分钟复习。男：周末再检查实际完成的情况。",
-        "pinyin": "nǚ： wǒ yuán jì huà měi tiān bèi èr shí gè shēng cí. nán： nǐ wán chéng jì huà le ma？ nǚ： méi yǒu， zuì jìn lín shí zēng jiā le gōng zuò. nán： nà jiù bǎ jì huà diào zhěng wèi měi tiān shí gè xīn cí. nǚ： hǎo， bìng qiě měi tiān liú shí wǔ fēn zhōng fù xí. nán： zhōu mò zài jiǎn chá shí jì wán chéng de qíng kuàng.",
+        "pinyin": "nǚ： wǒ yuán jì huà měi tiān bèi èr shí gè shēng cí. nán： nǐ wán chéng jì huà le ma？ nǚ： méi yǒu， zuì jìn lín shí zēng jiā le gōng zuò. nán： nà jiù bǎ jì huà tiáo zhěng wéi měi tiān shí gè xīn cí. nǚ： hǎo， bìng qiě měi tiān liú shí wǔ fēn zhōng fù xí. nán： zhōu mò zài jiǎn chá shí jì wán chéng de qíng kuàng.",
         "nghia": "Nữ ôn 20 từ mỗi ngày, không thực hiện vì bận, đổi 10 từ và ôn 15 phút, cuối tuần kiểm tra.",
         "cauhoi": [
           {
@@ -1864,7 +1864,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "把 + tân ngữ + động từ + 了 biểu thị kết quả đã xảy ra."
       },
       {
-        "cauhoi": "他接受了建议，______修改了计划。",
+        "cauhoi": "他接受了建议，______修改了计划。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 并且",
           "B. 由",
@@ -1875,7 +1875,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "她准备了演出材料，______联系了负责人。",
+        "cauhoi": "她准备了演出材料，______联系了负责人。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 由",
           "B. 却的",
@@ -1886,7 +1886,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "新方法简单，______十分有效。",
+        "cauhoi": "新方法简单，______十分有效。", "cue": "Diễn đạt quan hệ bổ sung cùng chiều hoặc tiến triển, không phải suy đoán.",
         "dapan": [
           "A. 由",
           "B. 说不定",
@@ -1897,7 +1897,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "并且 bổ sung thông tin cùng chiều."
       },
       {
-        "cauhoi": "去问问负责人，______还有空位。",
+        "cauhoi": "去问问负责人，______还有空位。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 对于",
           "B. 说不定",
@@ -1908,7 +1908,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "今天商店人不多，______很快就能买到票。",
+        "cauhoi": "今天商店人不多，______很快就能买到票。", "cue": "Diễn đạt khả năng chưa chắc chắn, không phải kết luận chắc chắn.",
         "dapan": [
           "A. 由",
           "B. 对于",
@@ -1919,7 +1919,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "说不定 biểu thị suy đoán, có thể xảy ra."
       },
       {
-        "cauhoi": "她平时坐公交车，这次______选择走路。",
+        "cauhoi": "她平时坐公交车，这次______选择走路。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 说不定的",
           "B. 由",
@@ -1930,7 +1930,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         "giaithich": "却 đứng trước vị ngữ, diễn tả kết quả trái dự đoán."
       },
       {
-        "cauhoi": "我给他打了好几次电话，他______没接。",
+        "cauhoi": "我给他打了好几次电话，他______没接。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "A. 由",
           "B. 却",
@@ -1945,7 +1945,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Thay đổi chỗ ở",
         "doan": "小林出差前预订了火车站附近的酒店。出发前一天，酒店通知水管需要修理，无法接待客人。他把原来的房间取消了，改订地铁站附近的酒店。他马上把新的地址发给一同出差的同事。由于提前调整，他按时参加了第二天的会议。",
-        "pinyin": "xiǎo lín chū chà qián yù dìng le huǒ chē zhàn fù jìn de jiǔ diàn. chū fā qián yī tiān， jiǔ diàn tōng zhī shuǐ guǎn xū yào xiū lǐ， wú fǎ jiē dài kè rén. tā bǎ yuán lái de fáng jiān qǔ xiāo le， gǎi dìng de tiě zhàn fù jìn de jiǔ diàn. tā mǎ shàng bǎ xīn de de zhǐ fā gěi yī tóng chū chà de tóng shì. yóu yú tí qián diào zhěng， tā àn shí cān jiā le dì èr tiān de huì yì.",
+        "pinyin": "xiǎo lín chū chāi qián yù dìng le huǒ chē zhàn fù jìn de jiǔ diàn. chū fā qián yī tiān， jiǔ diàn tōng zhī shuǐ guǎn xū yào xiū lǐ， wú fǎ jiē dài kè rén. tā bǎ yuán lái de fáng jiān qǔ xiāo le， gǎi dìng dì tiě zhàn fù jìn de jiǔ diàn. tā mǎ shàng bǎ xīn de dì zhǐ fā gěi yī tóng chū chāi de tóng shì. yóu yú tí qián tiáo zhěng， tā àn shí cān jiā le dì èr tiān de huì yì.",
         "nghia": "Khách đặt khách sạn gần ga, nơi đó sửa nước, đổi khách sạn gần tàu điện, báo bạn, đến đúng giờ.",
         "cauhoi": [
           {
@@ -2008,7 +2008,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Lịch làm việc linh hoạt",
         "doan": "小刘以前把每一天的工作安排得太满。后来他先把任务分成紧急和普通两类。每天还特意留出半小时处理突然出现的事情。临时会议出现时，他仍能按时完成主要任务。",
-        "pinyin": "xiǎo liú yǐ qián bǎ měi yī tiān de gōng zuò ān pái dé tài mǎn. hòu lái tā xiān bǎ rèn wù fēn chéng jǐn jí hé pǔ tōng liǎng lèi. měi tiān hái tè yì liú chū bàn xiǎo shí chù lǐ tū rán chū xiàn de shì qíng. lín shí huì yì chū xiàn shí， tā réng néng àn shí wán chéng zhǔ yào rèn wù.",
+        "pinyin": "xiǎo liú yǐ qián bǎ měi yī tiān de gōng zuò ān pái de tài mǎn. hòu lái tā xiān bǎ rèn wù fēn chéng jǐn jí hé pǔ tōng liǎng lèi. měi tiān hái tè yì liú chū bàn xiǎo shí chǔ lǐ tū rán chū xiàn de shì qíng. lín shí huì yì chū xiàn shí， tā réng néng àn shí wán chéng zhǔ yào rèn wù.",
         "nghia": "Tiểu Lưu chia nhiệm vụ gấp và thường, để nửa giờ dự phòng, khi họp phát sinh vẫn hoàn thành công việc.",
         "cauhoi": [
           {
@@ -2060,7 +2060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
       {
         "title": "Đổi lịch do thời tiết",
         "doan": "周六的读书活动本来安排在学校户外广场。早上忽然下雨，广场不能正常使用。负责人把地点改为室内活动室，并且立刻通知了大家。大家还是参加了活动，玩了有趣的语言游戏。",
-        "pinyin": "zhōu liù de dú shū huó dòng běn lái ān pái zài xué xiào hù wài guǎng chǎng. zǎo shàng hū rán xià yǔ， guǎng chǎng bù néng zhèng cháng shǐ yòng. fù zé rén bǎ de diǎn gǎi wèi shì nèi huó dòng shì， bìng qiě lì kè tōng zhī le dà jiā. dà jiā hái shì cān jiā le huó dòng， wán le yǒu qù de yǔ yán yóu xì.",
+        "pinyin": "zhōu liù de dú shū huó dòng běn lái ān pái zài xué xiào hù wài guǎng chǎng. zǎo shàng hū rán xià yǔ， guǎng chǎng bù néng zhèng cháng shǐ yòng. fù zé rén bǎ dì diǎn gǎi wéi shì nèi huó dòng shì， bìng qiě lì kè tōng zhī le dà jiā. dà jiā hái shì cān jiā le huó dòng， wán le yǒu qù de yǔ yán yóu xì.",
         "nghia": "Câu lạc bộ hẹn ngoài trời, mưa, chuyển phòng trong nhà, báo tin và vẫn chơi trò chơi.",
         "cauhoi": [
           {
@@ -2137,7 +2137,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[16] = {
         ]
       },
       "9": {
-        "cauhoi": "他平时做事总是喜欢提前做计划，这次旅行他______决定随性一点。",
+        "cauhoi": "他平时做事总是喜欢提前做计划，这次旅行他______决定随性一点。", "cue": "Diễn đạt sự việc trái với dự đoán hoặc tình huống trước đó.",
         "dapan": [
           "并且",
           "却",

@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Trở về quê cuối tuần",
         "doan": "女：我想星期六早上回老家看看父母，你觉得呢？男：好，为了不让爸爸开车太累，我们坐高铁回去吧。女：我已经在网上买好了七点半的票。男：妈妈上次说她不怎么喜欢红色，我想给她买件蓝色毛衣。女：爸爸最喜欢吃鱼，回家前我去市场买一条新鲜的鱼。男：我们在老家待两天，星期天晚上回来。女：我妹妹这次不能来，她要照顾生病的孩子。男：那星期天吃午饭时给妹妹打个视频电话吧。女：爸妈最近身体不错，不过我还是想陪他们去公园散散步。男：无论工作多忙，我们都应该常回家看看。",
-        "pinyin": "nǚ： wǒ xiǎng xīng qī liù zǎo shàng huí lǎo jiā kàn kàn fù mǔ， nǐ jué dé ne？ nán： hǎo， wèi le bù ràng bà bà kāi chē tài lèi， wǒ men zuò gāo tiě huí qù ba. nǚ： wǒ yǐ jīng zài wǎng shàng mǎi hǎo le qī diǎn bàn de piào. nán： mā mā shàng cì shuō tā bù zěn me xǐ huān hóng sè， wǒ xiǎng gěi tā mǎi jiàn lán sè máo yī. nǚ： bà bà zuì xǐ huān chī yú， huí jiā qián wǒ qù shì chǎng mǎi yī tiáo xīn xiān de yú. nán： wǒ men zài lǎo jiā dài liǎng tiān， xīng qī tiān wǎn shàng huí lái. nǚ： wǒ mèi mèi zhè cì bù néng lái， tā yào zhào gù shēng bìng de hái zǐ. nán： nà xīng qī tiān chī wǔ fàn shí gěi mèi mèi dǎ gè shì pín diàn huà ba. nǚ： bà mā zuì jìn shēn tǐ bù cuò， bù guò wǒ hái shì xiǎng péi tā men qù gōng yuán sàn sàn bù. nán： wú lùn gōng zuò duō máng， wǒ men dōu yīng gāi cháng huí jiā kàn kàn.",
+        "pinyin": "nǚ： wǒ xiǎng xīng qī liù zǎo shàng huí lǎo jiā kàn kàn fù mǔ， nǐ jué de ne？ nán： hǎo， wèi le bù ràng bà bà kāi chē tài lèi， wǒ men zuò gāo tiě huí qù ba. nǚ： wǒ yǐ jīng zài wǎng shàng mǎi hǎo le qī diǎn bàn de piào. nán： mā mā shàng cì shuō tā bù zěn me xǐ huān hóng sè， wǒ xiǎng gěi tā mǎi jiàn lán sè máo yī. nǚ： bà bà zuì xǐ huān chī yú， huí jiā qián wǒ qù shì chǎng mǎi yī tiáo xīn xiān de yú. nán： wǒ men zài lǎo jiā dāi liǎng tiān， xīng qī tiān wǎn shàng huí lái. nǚ： wǒ mèi mèi zhè cì bù néng lái， tā yào zhào gù shēng bìng de hái zǐ. nán： nà xīng qī tiān chī wǔ fàn shí gěi mèi mèi dǎ gè shì pín diàn huà ba. nǚ： bà mā zuì jìn shēn tǐ bù cuò， bù guò wǒ hái shì xiǎng péi tā men qù gōng yuán sàn sàn bù. nán： wú lùn gōng zuò duō máng， wǒ men dōu yīng gāi cháng huí jiā kàn kàn.",
         "nghia": "Nam và nữ bàn việc về quê thăm bố mẹ: sáng thứ bảy đi tàu, mua áo len cho mẹ, bố thích ăn cá, ở hai ngày, chủ nhật gọi em gái. Hai người chọn đi tàu để tránh lái xe mệt.",
         "cauhoi": [
           {
@@ -242,7 +242,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Chọn quà sinh nhật",
         "doan": "男：姐姐，妈妈下周三过生日，我们一起准备礼物吧。女：她最近常说天气冷，需要一件暖和的毛衣。男：我看中这件黑色的，不过她不怎么喜欢深色。女：这件浅蓝色的样子更适合她，摸起来也很舒服。男：售货员说这件毛衣是二百六十元。女：虽然贵一点儿，可是质量比刚才那件好。男：如果大小不合适，七天以内可以换。女：那我们各出一半的钱吧。男：我还准备亲手写一张生日卡。女：为了给妈妈一个惊喜，我们在家做晚饭吧。",
-        "pinyin": "nán： jiě jiě， mā mā xià zhōu sān guò shēng rì， wǒ men yī qǐ zhǔn bèi lǐ wù ba. nǚ： tā zuì jìn cháng shuō tiān qì lěng， xū yào yī jiàn nuǎn hé de máo yī. nán： wǒ kàn zhōng zhè jiàn hēi sè de， bù guò tā bù zěn me xǐ huān shēn sè. nǚ： zhè jiàn qiǎn lán sè de yàng zǐ gèng shì hé tā， mō qǐ lái yě hěn shū fú. nán： shòu huò yuán shuō zhè jiàn máo yī shì èr bǎi liù shí yuán. nǚ： suī rán guì yī diǎn ér， kě shì zhì liàng bǐ gāng cái nà jiàn hǎo. nán： rú guǒ dà xiǎo bù hé shì， qī tiān yǐ nèi kě yǐ huàn. nǚ： nà wǒ men gè chū yī bàn de qián ba. nán： wǒ hái zhǔn bèi qīn shǒu xiě yī zhāng shēng rì kǎ. nǚ： wèi le gěi mā mā yī gè jīng xǐ， wǒ men zài jiā zuò wǎn fàn ba.",
+        "pinyin": "nán： jiě jiě， mā mā xià zhōu sān guò shēng rì， wǒ men yī qǐ zhǔn bèi lǐ wù ba. nǚ： tā zuì jìn cháng shuō tiān qì lěng， xū yào yī jiàn nuǎn huo de máo yī. nán： wǒ kàn zhōng zhè jiàn hēi sè de， bù guò tā bù zěn me xǐ huān shēn sè. nǚ： zhè jiàn qiǎn lán sè de yàng zǐ gèng shì hé tā， mō qǐ lái yě hěn shū fú. nán： shòu huò yuán shuō zhè jiàn máo yī shì èr bǎi liù shí yuán. nǚ： suī rán guì yī diǎn ér， kě shì zhì liàng bǐ gāng cái nà jiàn hǎo. nán： rú guǒ dà xiǎo bù hé shì， qī tiān yǐ nèi kě yǐ huàn. nǚ： nà wǒ men gè chū yī bàn de qián ba. nán： wǒ hái zhǔn bèi qīn shǒu xiě yī zhāng shēng rì kǎ. nǚ： wèi le gěi mā mā yī gè jīng xǐ， wǒ men zài jiā zuò wǎn fàn ba.",
         "nghia": "Hai chị em mua quà sinh nhật cho mẹ. Mẹ không thích màu tối, áo len màu xanh nhạt giá 260 tệ, chất lượng tốt, có thể đổi trong 7 ngày. Chị em chia tiền, viết thiệp và tổ chức bữa tối tại nhà.",
         "cauhoi": [
           {
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Nhật ký của người xa quê",
         "doan": "自去年九月起，我就离开老家到省城工作。为了节约房租，我和一位同事住在一起。刚开始工作时，我不怎么习惯一个人在外地生活。每个星期天晚上，我都会给母亲打电话。母亲常提醒我不要只顾工作，要注意休息。上个月父亲过生日，可我有个紧急项目，不得不留下。当天晚上，我和一家人通过视频一起唱了生日歌。我还把以前的家庭照片整理成电子相册送给父亲。父亲说无论我在哪儿，家门一直为我开着。月底工作结束后，我终于安排好了回家的时间。",
-        "pinyin": "zì qù nián jiǔ yuè qǐ， wǒ jiù lí kāi lǎo jiā dào shěng chéng gōng zuò. wèi le jié yuē fáng zū， wǒ hé yī wèi tóng shì zhù zài yī qǐ. gāng kāi shǐ gōng zuò shí， wǒ bù zěn me xí guàn yī gè rén zài wài de shēng huó. měi gè xīng qī tiān wǎn shàng， wǒ dōu huì gěi mǔ qīn dǎ diàn huà. mǔ qīn cháng tí xǐng wǒ bù yào zhǐ gù gōng zuò， yào zhù yì xiū xī. shàng gè yuè fù qīn guò shēng rì， kě wǒ yǒu gè jǐn jí xiàng mù， bù dé bù liú xià. dāng tiān wǎn shàng， wǒ hé yī jiā rén tōng guò shì pín yī qǐ chàng le shēng rì gē. wǒ hái bǎ yǐ qián de jiā tíng zhào piàn zhěng lǐ chéng diàn zǐ xiāng cè sòng gěi fù qīn. fù qīn shuō wú lùn wǒ zài nǎ ér， jiā mén yī zhí wèi wǒ kāi zhe. yuè dǐ gōng zuò jié shù hòu， wǒ zhōng yú ān pái hǎo le huí jiā de shí jiān.",
+        "pinyin": "zì qù nián jiǔ yuè qǐ， wǒ jiù lí kāi lǎo jiā dào shěng chéng gōng zuò. wèi le jié yuē fáng zū， wǒ hé yī wèi tóng shì zhù zài yī qǐ. gāng kāi shǐ gōng zuò shí， wǒ bù zěn me xí guàn yī gè rén zài wài dì shēng huó. měi gè xīng qī tiān wǎn shàng， wǒ dōu huì gěi mǔ qīn dǎ diàn huà. mǔ qīn cháng tí xǐng wǒ bù yào zhǐ gù gōng zuò， yào zhù yì xiū xī. shàng gè yuè fù qīn guò shēng rì， kě wǒ yǒu gè jǐn jí xiàng mù， bù dé bù liú xià. dāng tiān wǎn shàng， wǒ hé yī jiā rén tōng guò shì pín yī qǐ chàng le shēng rì gē. wǒ hái bǎ yǐ qián de jiā tíng zhào piàn zhěng lǐ chéng diàn zǐ xiàng cè sòng gěi fù qīn. fù qīn shuō wú lùn wǒ zài nǎ ér， jiā mén yī zhí wèi wǒ kāi zhe. yuè dǐ gōng zuò jié shù hòu， wǒ zhōng yú ān pái hǎo le huí jiā de shí jiān.",
         "nghia": "Người kể rời quê đến thành phố làm việc, gọi mẹ mỗi tối chủ nhật. Mẹ khuyên nghỉ ngơi. Ngày sinh nhật bố, người kể không về kịp vì dự án; gọi video và gửi ảnh gia đình làm quà. Sau đó thu xếp về quê vào cuối tháng.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Giữ nhà cửa gọn gàng",
         "doan": "陈家有四口人，过去家务主要由母亲负责。母亲每天上班也很累，于是全家决定重新分工。星期一到星期四，母亲负责做晚饭。父亲下班回来比较早，负责洗碗。儿子放学以后负责倒垃圾。女儿的任务是饭后擦桌子。每到周六上午，全家一起打扫卫生。他们将一张家务表挂在冰箱上，提醒自己。无论谁临时有事，都可以和其他人商量交换任务。两周以后，大家发现为了小事而吵架的次数明显少了。",
-        "pinyin": "chén jiā yǒu sì kǒu rén， guò qù jiā wù zhǔ yào yóu mǔ qīn fù zé. mǔ qīn měi tiān shàng bān yě hěn lèi， yú shì quán jiā jué dìng zhòng xīn fēn gōng. xīng qī yī dào xīng qī sì， mǔ qīn fù zé zuò wǎn fàn. fù qīn xià bān huí lái bǐ jiào zǎo， fù zé xǐ wǎn. ér zǐ fàng xué yǐ hòu fù zé dào lā jī. nǚ ér de rèn wù shì fàn hòu cā zhuō zǐ. měi dào zhōu liù shàng wǔ， quán jiā yī qǐ dǎ sǎo wèi shēng. tā men jiāng yī zhāng jiā wù biǎo guà zài bīng xiāng shàng， tí xǐng zì jǐ. wú lùn shéi lín shí yǒu shì， dōu kě yǐ hé qí tā rén shāng liàng jiāo huàn rèn wù. liǎng zhōu yǐ hòu， dà jiā fā xiàn wèi le xiǎo shì ér chǎo jià de cì shù míng xiǎn shǎo le.",
+        "pinyin": "chén jiā yǒu sì kǒu rén， guò qù jiā wù zhǔ yào yóu mǔ qīn fù zé. mǔ qīn měi tiān shàng bān yě hěn lèi， yú shì quán jiā jué dìng chóng xīn fēn gōng. xīng qī yī dào xīng qī sì， mǔ qīn fù zé zuò wǎn fàn. fù qīn xià bān huí lái bǐ jiào zǎo， fù zé xǐ wǎn. ér zǐ fàng xué yǐ hòu fù zé dào lā jī. nǚ ér de rèn wù shì fàn hòu cā zhuō zǐ. měi dào zhōu liù shàng wǔ， quán jiā yī qǐ dǎ sǎo wèi shēng. tā men jiāng yī zhāng jiā wù biǎo guà zài bīng xiāng shàng， tí xǐng zì jǐ. wú lùn shéi lín shí yǒu shì， dōu kě yǐ hé qí tā rén shāng liàng jiāo huàn rèn wù. liǎng zhōu yǐ hòu， dà jiā fā xiàn wèi le xiǎo shì ér chǎo jià de cì shù míng xiǎn shǎo le.",
         "nghia": "Gia đình Trần thống nhất phân công công việc: mẹ nấu thứ hai đến thứ năm, bố rửa bát, con trai đổ rác, con gái lau bàn; cuối tuần cùng dọn, dùng bảng nhắc việc. Khi bận có thể đổi việc, mọi người bớt cãi nhau.",
         "cauhoi": [
           {
@@ -824,7 +824,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Bữa tối đoàn viên",
         "doan": "男：快到年底了，咱们星期五晚上一起吃顿饭吧。女：爸爸说这次不去饭店，他想亲自下厨。男：那我下午去市场买些新鲜的蔬菜。女：我想跟妈妈学做她最拿手的汤。男：表弟不怎么吃辣，记得少放辣椒。女：哥哥刚发消息说公交车出了问题，估计要晚半小时。男：我们等他，八点再开饭吧。女：我已经买了妈妈最喜欢的橙汁。男：爷爷还带来了一本以前的家庭相册。女：无论工作多忙，以后每个月至少聚一次吧。",
-        "pinyin": "nán： kuài dào nián dǐ le， zán men xīng qī wǔ wǎn shàng yī qǐ chī dùn fàn ba. nǚ： bà bà shuō zhè cì bù qù fàn diàn， tā xiǎng qīn zì xià chú. nán： nà wǒ xià wǔ qù shì chǎng mǎi xiē xīn xiān de shū cài. nǚ： wǒ xiǎng gēn mā mā xué zuò tā zuì ná shǒu de tāng. nán： biǎo dì bù zěn me chī là， jì dé shǎo fàng là jiāo. nǚ： gē gē gāng fā xiāo xī shuō gōng jiāo chē chū le wèn tí， gū jì yào wǎn bàn xiǎo shí. nán： wǒ men děng tā， bā diǎn zài kāi fàn ba. nǚ： wǒ yǐ jīng mǎi le mā mā zuì xǐ huān de chéng zhī. nán： yé yé hái dài lái le yī běn yǐ qián de jiā tíng xiāng cè. nǚ： wú lùn gōng zuò duō máng， yǐ hòu měi gè yuè zhì shǎo jù yī cì ba.",
+        "pinyin": "nán： kuài dào nián dǐ le， zán men xīng qī wǔ wǎn shàng yī qǐ chī dùn fàn ba. nǚ： bà bà shuō zhè cì bù qù fàn diàn， tā xiǎng qīn zì xià chú. nán： nà wǒ xià wǔ qù shì chǎng mǎi xiē xīn xiān de shū cài. nǚ： wǒ xiǎng gēn mā mā xué zuò tā zuì ná shǒu de tāng. nán： biǎo dì bù zěn me chī là， jì de shǎo fàng là jiāo. nǚ： gē gē gāng fā xiāo xī shuō gōng jiāo chē chū le wèn tí， gū jì yào wǎn bàn xiǎo shí. nán： wǒ men děng tā， bā diǎn zài kāi fàn ba. nǚ： wǒ yǐ jīng mǎi le mā mā zuì xǐ huān de chéng zhī. nán： yé yé hái dài lái le yī běn yǐ qián de jiā tíng xiàng cè. nǚ： wú lùn gōng zuò duō máng， yǐ hòu měi gè yuè zhì shǎo jù yī cì ba.",
         "nghia": "Gia đình tổ chức bữa tối cuối năm; bố muốn tự nấu, mẹ mua rau, con gái học món canh, con trai đến muộn vì xe buýt. Bữa tối bắt đầu tám giờ, cả nhà trò chuyện và hẹn một tháng ăn chung một lần.",
         "cauhoi": [
           {
@@ -942,7 +942,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Trò chuyện với cha",
         "doan": "女：爸，我想报外地那所大学的设计专业。男：那所学校离家有三百公里，你考虑好了吗？女：我担心你们不同意，所以一直没有告诉你们。男：我不是不支持你，只希望你选择真正适合自己的专业。女：学校网站上说学费一年六千元。男：住宿条件怎么样？学校允许大一学生住校外吗？女：新生第一年必须住学校的宿舍。男：为了进一步了解学校，我们周六去参观一下吧。女：太好了，我会先联系招生办公室。男：回来后我们再和妈妈一起商量。",
-        "pinyin": "nǚ： bà， wǒ xiǎng bào wài de nà suǒ dà xué de shè jì zhuān yè. nán： nà suǒ xué xiào lí jiā yǒu sān bǎi gōng lǐ， nǐ kǎo lǜ hǎo le ma？ nǚ： wǒ dān xīn nǐ men bù tóng yì， suǒ yǐ yī zhí méi yǒu gào sù nǐ men. nán： wǒ bù shì bù zhī chí nǐ， zhǐ xī wàng nǐ xuǎn zé zhēn zhèng shì hé zì jǐ de zhuān yè. nǚ： xué xiào wǎng zhàn shàng shuō xué fèi yī nián liù qiān yuán. nán： zhù sù tiáo jiàn zěn me yàng？ xué xiào yǔn xǔ dà yī xué shēng zhù xiào wài ma？ nǚ： xīn shēng dì yī nián bì xū zhù xué xiào de sù shě. nán： wèi le jìn yī bù le jiě xué xiào， wǒ men zhōu liù qù cān guān yī xià ba. nǚ： tài hǎo le， wǒ huì xiān lián xì zhāo shēng bàn gōng shì. nán： huí lái hòu wǒ men zài hé mā mā yī qǐ shāng liàng.",
+        "pinyin": "nǚ： bà， wǒ xiǎng bào wài dì nà suǒ dà xué de shè jì zhuān yè. nán： nà suǒ xué xiào lí jiā yǒu sān bǎi gōng lǐ， nǐ kǎo lǜ hǎo le ma？ nǚ： wǒ dān xīn nǐ men bù tóng yì， suǒ yǐ yī zhí méi yǒu gào sù nǐ men. nán： wǒ bù shì bù zhī chí nǐ， zhǐ xī wàng nǐ xuǎn zé zhēn zhèng shì hé zì jǐ de zhuān yè. nǚ： xué xiào wǎng zhàn shàng shuō xué fèi yī nián liù qiān yuán. nán： zhù sù tiáo jiàn zěn me yàng？ xué xiào yǔn xǔ dà yī xué shēng zhù xiào wài ma？ nǚ： xīn shēng dì yī nián bì xū zhù xué xiào de sù shě. nán： wèi le jìn yī bù liǎo jiě xué xiào， wǒ men zhōu liù qù cān guān yī xià ba. nǚ： tài hǎo le， wǒ huì xiān lián xì zhāo shēng bàn gōng shì. nán： huí lái hòu wǒ men zài hé mā mā yī qǐ shāng liàng.",
         "nghia": "Con muốn học xa nhà nhưng lo bố mẹ phản đối; bố khuyên chọn ngành phù hợp, kiểm tra học phí, ký túc xá, đi thăm trường cuối tuần. Hai người đồng ý trao đổi sau khi tìm hiểu.",
         "cauhoi": [
           {
@@ -1402,7 +1402,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Lời xin lỗi sau tranh cãi",
         "doan": "上周五，女儿比平时晚了一个小时才回家。母亲打了几次电话都没人接，心里非常着急。女儿一进门，母亲就大声批评她。女儿也发了脾气，直接回了自己的房间。半小时后，母女俩终于冷静下来。原来女儿的手机没电了，没办法联系家人。女儿主动向母亲道歉，承认应该早点告诉家人。母亲也为自己说话声音太大而道歉。她们商量以后出门要记得带充电宝。她们明白，幸福的家庭不能没有理解和沟通。",
-        "pinyin": "shàng zhōu wǔ， nǚ ér bǐ píng shí wǎn le yī gè xiǎo shí cái huí jiā. mǔ qīn dǎ le jǐ cì diàn huà dōu méi rén jiē， xīn lǐ fēi cháng zhe jí. nǚ ér yī jìn mén， mǔ qīn jiù dà shēng pī píng tā. nǚ ér yě fā le pí qì， zhí jiē huí le zì jǐ de fáng jiān. bàn xiǎo shí hòu， mǔ nǚ liǎ zhōng yú lěng jìng xià lái. yuán lái nǚ ér de shǒu jī méi diàn le， méi bàn fǎ lián xì jiā rén. nǚ ér zhǔ dòng xiàng mǔ qīn dào qiàn， chéng rèn yīng gāi zǎo diǎn gào sù jiā rén. mǔ qīn yě wèi zì jǐ shuō huà shēng yīn tài dà ér dào qiàn. tā men shāng liàng yǐ hòu chū mén yào jì dé dài chōng diàn bǎo. tā men míng bái， xìng fú de jiā tíng bù néng méi yǒu lǐ jiě hé gōu tōng.",
+        "pinyin": "shàng zhōu wǔ， nǚ ér bǐ píng shí wǎn le yī gè xiǎo shí cái huí jiā. mǔ qīn dǎ le jǐ cì diàn huà dōu méi rén jiē， xīn lǐ fēi cháng zháo jí. nǚ ér yī jìn mén， mǔ qīn jiù dà shēng pī píng tā. nǚ ér yě fā le pí qì， zhí jiē huí le zì jǐ de fáng jiān. bàn xiǎo shí hòu， mǔ nǚ liǎ zhōng yú lěng jìng xià lái. yuán lái nǚ ér de shǒu jī méi diàn le， méi bàn fǎ lián xì jiā rén. nǚ ér zhǔ dòng xiàng mǔ qīn dào qiàn， chéng rèn yīng gāi zǎo diǎn gào sù jiā rén. mǔ qīn yě wèi zì jǐ shuō huà shēng yīn tài dà ér dào qiàn. tā men shāng liàng yǐ hòu chū mén yào jì de dài chōng diàn bǎo. tā men míng bái， xìng fú de jiā tíng bù néng méi yǒu lǐ jiě hé gōu tōng.",
         "nghia": "Mẹ và con gái tranh cãi vì con về muộn không báo. Mẹ lo lắng, con ban đầu cáu; sau khi bình tĩnh, con giải thích điện thoại hết pin, xin lỗi, thống nhất mang sạc và báo trước. Mẹ hiểu hơn và xin lỗi vì nói to.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Bữa canh của cha",
         "doan": "小刘的父亲以前不怎么做饭，厨房里的事主要由母亲负责。上个月，母亲去外地出差一周。父亲决定向隔壁的王阿姨学做鱼汤。王阿姨告诉他，首先要选新鲜的鱼。父亲第一次做的汤放盐太多，味道很咸。小刘没有批评他，而是建议下一次少放一点儿盐。星期六，父子俩一起做了一锅鲜美的鱼汤。母亲回家闻到了香味，感到十分惊喜。父亲后来把做汤的方法写在一个本子里。为了减轻母亲的负担，他决定以后每周学做一道菜。",
-        "pinyin": "xiǎo liú de fù qīn yǐ qián bù zěn me zuò fàn， chú fáng lǐ de shì zhǔ yào yóu mǔ qīn fù zé. shàng gè yuè， mǔ qīn qù wài de chū chà yī zhōu. fù qīn jué dìng xiàng gé bì de wáng ā yí xué zuò yú tāng. wáng ā yí gào sù tā， shǒu xiān yào xuǎn xīn xiān de yú. fù qīn dì yī cì zuò de tāng fàng yán tài duō， wèi dào hěn xián. xiǎo liú méi yǒu pī píng tā， ér shì jiàn yì xià yī cì shǎo fàng yī diǎn ér yán. xīng qī liù， fù zǐ liǎ yī qǐ zuò le yī guō xiān měi de yú tāng. mǔ qīn huí jiā wén dào le xiāng wèi， gǎn dào shí fēn jīng xǐ. fù qīn hòu lái bǎ zuò tāng de fāng fǎ xiě zài yī gè běn zǐ lǐ. wèi le jiǎn qīng mǔ qīn de fù dān， tā jué dìng yǐ hòu měi zhōu xué zuò yī dào cài.",
+        "pinyin": "xiǎo liú de fù qīn yǐ qián bù zěn me zuò fàn， chú fáng lǐ de shì zhǔ yào yóu mǔ qīn fù zé. shàng gè yuè， mǔ qīn qù wài dì chū chāi yī zhōu. fù qīn jué dìng xiàng gé bì de wáng ā yí xué zuò yú tāng. wáng ā yí gào sù tā， shǒu xiān yào xuǎn xīn xiān de yú. fù qīn dì yī cì zuò de tāng fàng yán tài duō， wèi dào hěn xián. xiǎo liú méi yǒu pī píng tā， ér shì jiàn yì xià yī cì shǎo fàng yī diǎn ér yán. xīng qī liù， fù zǐ liǎ yī qǐ zuò le yī guō xiān měi de yú tāng. mǔ qīn huí jiā wén dào le xiāng wèi， gǎn dào shí fēn jīng xǐ. fù qīn hòu lái bǎ zuò tāng de fāng fǎ xiě zài yī gè běn zǐ lǐ. wèi le jiǎn qīng mǔ qīn de fù dān， tā jué dìng yǐ hòu měi zhōu xué zuò yī dào cài.",
         "nghia": "Cha trước kia không hay nấu ăn; mẹ đi công tác, ông học món canh cá từ hàng xóm, lần đầu quá mặn. Con góp ý, cả hai nấu lại, mẹ về bất ngờ. Cha ghi công thức và lên kế hoạch mỗi tuần học một món.",
         "cauhoi": [
           {
@@ -1705,7 +1705,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Bức ảnh ngày xưa",
         "doan": "女：爸爸，这张家庭照片是二十年前拍的吗？男：对，当时我们还住在老家的院子里。女：站在中间的老人一定是爷爷吧。男：没错，穿红色毛衣的是你妈妈。女：我们重新印一张送给爷爷，作为生日礼物吧。",
-        "pinyin": "nǚ： bà bà， zhè zhāng jiā tíng zhào piàn shì èr shí nián qián pāi de ma？ nán： duì， dāng shí wǒ men hái zhù zài lǎo jiā de yuàn zǐ lǐ. nǚ： zhàn zài zhōng jiān de lǎo rén yī dìng shì yé yé ba. nán： méi cuò， chuān hóng sè máo yī de shì nǐ mā mā. nǚ： wǒ men zhòng xīn yìn yī zhāng sòng gěi yé yé， zuò wèi shēng rì lǐ wù ba.",
+        "pinyin": "nǚ： bà bà， zhè zhāng jiā tíng zhào piàn shì èr shí nián qián pāi de ma？ nán： duì， dāng shí wǒ men hái zhù zài lǎo jiā de yuàn zǐ lǐ. nǚ： zhàn zài zhōng jiān de lǎo rén yī dìng shì yé yé ba. nán： méi cuò， chuān hóng sè máo yī de shì nǐ mā mā. nǚ： wǒ men chóng xīn yìn yī zhāng sòng gěi yé yé， zuò wéi shēng rì lǐ wù ba.",
         "nghia": "Cha kể ảnh gia đình chụp 20 năm trước ở nhà cũ. Ông nội đứng giữa, mẹ mặc áo len đỏ, con trai vừa lên ba. Cha định in ảnh làm quà cho ông.",
         "cauhoi": [
           {
@@ -2008,7 +2008,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Món quà phù hợp",
         "doan": "小李在父亲节给爸爸买了一件黑色毛衣。爸爸觉得这件衣服质量很好，但不怎么喜欢黑色。第二天，父子俩一起去商店商量换货。最后售货员免费给他们换了一件灰色的。",
-        "pinyin": "xiǎo lǐ zài fù qīn jié gěi bà bà mǎi le yī jiàn hēi sè máo yī. bà bà jué dé zhè jiàn yī fú zhì liàng hěn hǎo， dàn bù zěn me xǐ huān hēi sè. dì èr tiān， fù zǐ liǎ yī qǐ qù shāng diàn shāng liàng huàn huò. zuì hòu shòu huò yuán miǎn fèi gěi tā men huàn le yī jiàn huī sè de.",
+        "pinyin": "xiǎo lǐ zài fù qīn jié gěi bà bà mǎi le yī jiàn hēi sè máo yī. bà bà jué de zhè jiàn yī fú zhì liàng hěn hǎo， dàn bù zěn me xǐ huān hēi sè. dì èr tiān， fù zǐ liǎ yī qǐ qù shāng diàn shāng liàng huàn huò. zuì hòu shòu huò yuán miǎn fèi gěi tā men huàn le yī jiàn huī sè de.",
         "nghia": "Tiểu Lý mua áo len tặng cha, cha không thích màu đen nhưng khen chất lượng. Hai người đi đổi màu xám, cửa hàng cho đổi miễn phí.",
         "cauhoi": [
           {
@@ -2060,7 +2060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[12] = {
       {
         "title": "Giúp đỡ người thân",
         "doan": "哥哥因为公司的部门调整而失去了工作，心情不太好。妹妹没有批评他，只是认真听他说出自己的烦恼。她和哥哥一起列出他过去掌握的工作技能。后来哥哥报名参加技能培训，重新有了应聘的信心。",
-        "pinyin": "gē gē yīn wèi gōng sī de bù mén diào zhěng ér shī qù le gōng zuò， xīn qíng bù tài hǎo. mèi mèi méi yǒu pī píng tā， zhǐ shì rèn zhēn tīng tā shuō chū zì jǐ de fán nǎo. tā hé gē gē yī qǐ liè chū tā guò qù zhǎng wò de gōng zuò jì néng. hòu lái gē gē bào míng cān jiā jì néng péi xùn， zhòng xīn yǒu le yīng pìn de xìn xīn.",
+        "pinyin": "gē gē yīn wèi gōng sī de bù mén tiáo zhěng ér shī qù le gōng zuò， xīn qíng bù tài hǎo. mèi mèi méi yǒu pī píng tā， zhǐ shì rèn zhēn tīng tā shuō chū zì jǐ de fán nǎo. tā hé gē gē yī qǐ liè chū tā guò qù zhǎng wò de gōng zuò jì néng. hòu lái gē gē bào míng cān jiā jì néng péi xùn， chóng xīn yǒu le yìng pìn de xìn xīn.",
         "nghia": "Anh trai mất việc, em gái lắng nghe thay vì chỉ trích. Cùng lập danh sách khả năng, anh đăng ký một khóa kỹ năng, sau đó tự tin đi ứng tuyển.",
         "cauhoi": [
           {

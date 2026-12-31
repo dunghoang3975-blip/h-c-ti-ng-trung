@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Tập kịch ở trường",
         "doan": "女：我们的话剧快要正式演出了，我有点儿紧张。男：你在节目中演什么？女：我演一名学生。男：演出定在哪天？女：星期五。男：地点在学校剧院吗？女：对。女：演出从下午三点开始，请大家提前到。男：排练时，你最担心什么？女：常常忘记台词。男：那你把相关部分再练三遍吧。女：我每天晚上还会练半小时。男：有问题可以向老师请教。女：妈妈说演出时也会来给我加油，我觉得更有信心了。",
-        "pinyin": "nǚ： wǒ men de huà jù kuài yào zhèng shì yǎn chū le， wǒ yǒu diǎn ér jǐn zhāng. nán： nǐ zài jié mù zhōng yǎn shén me？ nǚ： wǒ yǎn yī míng xué shēng. nán： yǎn chū dìng zài nǎ tiān？ nǚ： xīng qī wǔ. nán： de diǎn zài xué xiào jù yuàn ma？ nǚ： duì. nǚ： yǎn chū cóng xià wǔ sān diǎn kāi shǐ， qǐng dà jiā tí qián dào. nán： pái liàn shí， nǐ zuì dān xīn shén me？ nǚ： cháng cháng wàng jì tái cí. nán： nà nǐ bǎ xiāng guān bù fēn zài liàn sān biàn ba. nǚ： wǒ měi tiān wǎn shàng hái huì liàn bàn xiǎo shí. nán： yǒu wèn tí kě yǐ xiàng lǎo shī qǐng jiào. nǚ： mā mā shuō yǎn chū shí yě huì lái gěi wǒ jiā yóu， wǒ jué dé gèng yǒu xìn xīn le.",
+        "pinyin": "nǚ： wǒ men de huà jù kuài yào zhèng shì yǎn chū le， wǒ yǒu diǎn ér jǐn zhāng. nán： nǐ zài jié mù zhōng yǎn shén me？ nǚ： wǒ yǎn yī míng xué shēng. nán： yǎn chū dìng zài nǎ tiān？ nǚ： xīng qī wǔ. nán： dì diǎn zài xué xiào jù yuàn ma？ nǚ： duì. nǚ： yǎn chū cóng xià wǔ sān diǎn kāi shǐ， qǐng dà jiā tí qián dào. nán： pái liàn shí， nǐ zuì dān xīn shén me？ nǚ： cháng cháng wàng jì tái cí. nán： nà nǐ bǎ xiāng guān bù fēn zài liàn sān biàn ba. nǚ： wǒ měi tiān wǎn shàng hái huì liàn bàn xiǎo shí. nán： yǒu wèn tí kě yǐ xiàng lǎo shī qǐng jiào. nǚ： mā mā shuō yǎn chū shí yě huì lái gěi wǒ jiā yóu， wǒ jué de gèng yǒu xìn xīn le.",
         "nghia": "Nữ diễn kịch nói vai học sinh, thứ sáu, nhà hát trường, 3h chiều, lo quên lời, tập ba lần, nửa giờ tối, nhờ giáo viên, mẹ đến cổ vũ.",
         "cauhoi": [
           {
@@ -124,7 +124,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Xem Kinh kịch",
         "doan": "男：我已经买好了京剧的票，一起去看看吧。女：太好了，是星期六的演出吗？男：对，演出地点是剧院。女：节目几点开始？男：晚上八点。女：票价多少？男：每张一百五十元。男：我买的座位在第五排，视线不错。女：为了看得更懂，我打算先了解故事背景。男：我们提前二十分钟到入口集合吧。女：我特别期待节目中的舞台动作。男：演出结束后，我们可以一起交流观后感。",
-        "pinyin": "nán： wǒ yǐ jīng mǎi hǎo le jīng jù de piào， yī qǐ qù kàn kàn ba. nǚ： tài hǎo le， shì xīng qī liù de yǎn chū ma？ nán： duì， yǎn chū de diǎn shì jù yuàn. nǚ： jié mù jǐ diǎn kāi shǐ？ nán： wǎn shàng bā diǎn. nǚ： piào jià duō shǎo？ nán： měi zhāng yī bǎi wǔ shí yuán. nán： wǒ mǎi de zuò wèi zài dì wǔ pái， shì xiàn bù cuò. nǚ： wèi le kàn dé gèng dǒng， wǒ dǎ suàn xiān le jiě gù shì bèi jǐng. nán： wǒ men tí qián èr shí fēn zhōng dào rù kǒu jí hé ba. nǚ： wǒ tè bié qī dài jié mù zhōng de wǔ tái dòng zuò. nán： yǎn chū jié shù hòu， wǒ men kě yǐ yī qǐ jiāo liú guān hòu gǎn.",
+        "pinyin": "nán： wǒ yǐ jīng mǎi hǎo le jīng jù de piào， yī qǐ qù kàn kàn ba. nǚ： tài hǎo le， shì xīng qī liù de yǎn chū ma？ nán： duì， yǎn chū dì diǎn shì jù yuàn. nǚ： jié mù jǐ diǎn kāi shǐ？ nán： wǎn shàng bā diǎn. nǚ： piào jià duō shǎo？ nán： měi zhāng yī bǎi wǔ shí yuán. nán： wǒ mǎi de zuò wèi zài dì wǔ pái， shì xiàn bù cuò. nǚ： wèi le kàn de gèng dǒng， wǒ dǎ suàn xiān liǎo jiě gù shì bèi jǐng. nán： wǒ men tí qián èr shí fēn zhōng dào rù kǒu jí hé ba. nǚ： wǒ tè bié qī dài jié mù zhōng de wǔ tái dòng zuò. nán： yǎn chū jié shù hòu， wǒ men kě yǐ yī qǐ jiāo liú guān hòu gǎn.",
         "nghia": "Bạn mua vé Kinh kịch thứ bảy, nhà hát, 8h tối, 150 tệ, hàng 5, đọc trước cốt truyện, đến sớm 20 phút, mong động tác sân khấu, cùng trao đổi cảm nhận.",
         "cauhoi": [
           {
@@ -242,7 +242,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Tìm hiểu một tác phẩm",
         "doan": "女：最近我在读一本叫作《老街日记》的书。男：它是一部什么作品？女：是一部旅行日记。女：作者是一位青年作家。男：你从哪儿找到这本书的？女：从图书馆找到的。女：我最喜欢书中关于街坊生活的那一部分。男：你每天读多久？女：大约二十分钟。女：这种文字最吸引我的地方是语言生动。男：遇到喜欢的段落可以记下喜欢的句子。女：我想把读书感想分享给同学。男：不错，你也可以尝试写一篇自己的日记。",
-        "pinyin": "nǚ： zuì jìn wǒ zài dú yī běn jiào zuò«lǎo jiē rì jì» de shū. nán： tā shì yī bù shén me zuò pǐn？ nǚ： shì yī bù lǚ xíng rì jì. nǚ： zuò zhě shì yī wèi qīng nián zuò jiā. nán： nǐ cóng nǎ ér zhǎo dào zhè běn shū de？ nǚ： cóng tú shū guǎn zhǎo dào de. nǚ： wǒ zuì xǐ huān shū zhōng guān yú jiē fāng shēng huó de nà yī bù fēn. nán： nǐ měi tiān dú duō jiǔ？ nǚ： dà yuē èr shí fēn zhōng. nǚ： zhè zhǒng wén zì zuì xī yǐn wǒ de de fāng shì yǔ yán shēng dòng. nán： yù dào xǐ huān de duàn luò kě yǐ jì xià xǐ huān de jù zǐ. nǚ： wǒ xiǎng bǎ dú shū gǎn xiǎng fēn xiǎng gěi tóng xué. nán： bù cuò， nǐ yě kě yǐ cháng shì xiě yī piān zì jǐ de rì jì.",
+        "pinyin": "nǚ： zuì jìn wǒ zài dú yī běn jiào zuò«lǎo jiē rì jì» de shū. nán： tā shì yī bù shén me zuò pǐn？ nǚ： shì yī bù lǚ xíng rì jì. nǚ： zuò zhě shì yī wèi qīng nián zuò jiā. nán： nǐ cóng nǎ ér zhǎo dào zhè běn shū de？ nǚ： cóng tú shū guǎn zhǎo dào de. nǚ： wǒ zuì xǐ huān shū zhōng guān yú jiē fāng shēng huó de nà yī bù fēn. nán： nǐ měi tiān dú duō jiǔ？ nǚ： dà yuē èr shí fēn zhōng. nǚ： zhè zhǒng wén zì zuì xī yǐn wǒ de dì fāng shì yǔ yán shēng dòng. nán： yù dào xǐ huān de duàn luò kě yǐ jì xià xǐ huān de jù zǐ. nǚ： wǒ xiǎng bǎ dú shū gǎn xiǎng fēn xiǎng gěi tóng xué. nán： bù cuò， nǐ yě kě yǐ cháng shì xiě yī piān zì jǐ de rì jì.",
         "nghia": "Nữ đọc Nhật ký phố cổ, tác phẩm du ký, tác giả nhà văn trẻ, thư viện, thích câu chuyện đời sống, 20 phút/ngày, ngôn từ sinh động, ghi chép đoạn hay, chia sẻ bạn, thử viết nhật ký.",
         "cauhoi": [
           {
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Tự tin trên sân khấu",
         "doan": "小林从小就对话剧表演感兴趣。进入大学后，他参加了学校话剧社。这次学校艺术节，他负责扮演故事的讲述者。为了做好准备，他每天练习二十分钟。开始时最困难的是说台词时声音不够清楚。后来，他改变方法，先逐句练习台词。老师也经常帮助他，他渐渐变得自信。这次正式活动在学校艺术节上举行。演出最终获得了观众的掌声。这次经历使他懂得，认真准备能够提高自信。",
-        "pinyin": "xiǎo lín cóng xiǎo jiù duì huà jù biǎo yǎn gǎn xìng qù. jìn rù dà xué hòu， tā cān jiā le xué xiào huà jù shè. zhè cì xué xiào yì shù jié， tā fù zé bàn yǎn gù shì de jiǎng shù zhě. wèi le zuò hǎo zhǔn bèi， tā měi tiān liàn xí èr shí fēn zhōng. kāi shǐ shí zuì kùn nán de shì shuō tái cí shí shēng yīn bù gòu qīng chǔ. hòu lái， tā gǎi biàn fāng fǎ， xiān zhú jù liàn xí tái cí. lǎo shī yě jīng cháng bāng zhù tā， tā jiàn jiàn biàn dé zì xìn. zhè cì zhèng shì huó dòng zài xué xiào yì shù jié shàng jǔ xíng. yǎn chū zuì zhōng huò dé le guān zhòng de zhǎng shēng. zhè cì jīng lì shǐ tā dǒng dé， rèn zhēn zhǔn bèi néng gòu tí gāo zì xìn.",
+        "pinyin": "xiǎo lín cóng xiǎo jiù duì huà jù biǎo yǎn gǎn xìng qù. jìn rù dà xué hòu， tā cān jiā le xué xiào huà jù shè. zhè cì xué xiào yì shù jié， tā fù zé bàn yǎn gù shì de jiǎng shù zhě. wèi le zuò hǎo zhǔn bèi， tā měi tiān liàn xí èr shí fēn zhōng. kāi shǐ shí zuì kùn nán de shì shuō tái cí shí shēng yīn bù gòu qīng chǔ. hòu lái， tā gǎi biàn fāng fǎ， xiān zhú jù liàn xí tái cí. lǎo shī yě jīng cháng bāng zhù tā， tā jiàn jiàn biàn de zì xìn. zhè cì zhèng shì huó dòng zài xué xiào yì shù jié shàng jǔ xíng. yǎn chū zuì zhōng huò dé le guān zhòng de zhǎng shēng. zhè cì jīng lì shǐ tā dǒng de， rèn zhēn zhǔn bèi néng gòu tí gāo zì xìn.",
         "nghia": "Tiểu Lâm thích kịch, vào câu lạc bộ kịch trường, đóng người kể chuyện, tập 20 phút, khó phát âm rõ, tập từng câu, thầy giúp, ở lễ hội nghệ thuật trường, diễn thành công, kiên trì tạo tự tin.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Viết nhật ký của riêng mình",
         "doan": "小周是一位喜欢文学的学生，经常从图书馆获取阅读材料。最近，他想完成一部关于家乡旅行的作品。为了收集素材，他先整理了照片和旅行笔记。他计划每天写二百字。写完之后，他会把当天的文字重新读一遍。他请同学阅读部分作品，并给他提出意见。对方指出，作品中人物的动作细节还需要修改。他接受了建议，继续完善作品。经过一段时间，终于完成了自己的旅行日记。他觉得写作的意义在于记录生活和表达想法。",
-        "pinyin": "xiǎo zhōu shì yī wèi xǐ huān wén xué de xué shēng， jīng cháng cóng tú shū guǎn huò qǔ yuè dú cái liào. zuì jìn， tā xiǎng wán chéng yī bù guān yú jiā xiāng lǚ xíng de zuò pǐn. wèi le shōu jí sù cái， tā xiān zhěng lǐ le zhào piàn hé lǚ xíng bǐ jì. tā jì huà měi tiān xiě èr bǎi zì. xiě wán zhī hòu， tā huì bǎ dāng tiān de wén zì zhòng xīn dú yī biàn. tā qǐng tóng xué yuè dú bù fēn zuò pǐn， bìng gěi tā tí chū yì jiàn. duì fāng zhǐ chū， zuò pǐn zhōng rén wù de dòng zuò xì jié hái xū yào xiū gǎi. tā jiē shòu le jiàn yì， jì xù wán shàn zuò pǐn. jīng guò yī duàn shí jiān， zhōng yú wán chéng le zì jǐ de lǚ xíng rì jì. tā jué dé xiě zuò de yì yì zài yú jì lù shēng huó hé biǎo dá xiǎng fǎ.",
+        "pinyin": "xiǎo zhōu shì yī wèi xǐ huān wén xué de xué shēng， jīng cháng cóng tú shū guǎn huò qǔ yuè dú cái liào. zuì jìn， tā xiǎng wán chéng yī bù guān yú jiā xiāng lǚ xíng de zuò pǐn. wèi le shōu jí sù cái， tā xiān zhěng lǐ le zhào piàn hé lǚ xíng bǐ jì. tā jì huà měi tiān xiě èr bǎi zì. xiě wán zhī hòu， tā huì bǎ dāng tiān de wén zì chóng xīn dú yī biàn. tā qǐng tóng xué yuè dú bù fēn zuò pǐn， bìng gěi tā tí chū yì jiàn. duì fāng zhǐ chū， zuò pǐn zhōng rén wù de dòng zuò xì jié hái xū yào xiū gǎi. tā jiē shòu le jiàn yì， jì xù wán shàn zuò pǐn. jīng guò yī duàn shí jiān， zhōng yú wán chéng le zì jǐ de lǚ xíng rì jì. tā jué de xiě zuò de yì yì zài yú jì lù shēng huó hé biǎo dá xiǎng fǎ.",
         "nghia": "Tiểu Chu thích văn học, lấy tài liệu ở thư viện, viết về chuyến đi quê, sắp ảnh và ghi chép, mỗi ngày 200 chữ, đọc lại một lần, nhờ bạn, một số chi tiết chưa rõ, hoàn thành nhật ký du lịch, ghi lại cuộc sống.",
         "cauhoi": [
           {
@@ -824,7 +824,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Buổi biểu diễn hát",
         "doan": "女：我们的歌唱节目快要正式演出了，我有点儿紧张。男：你在节目中演什么？女：我演少年歌手。男：演出定在哪天？女：星期三。男：地点在社区活动室吗？女：对。女：演出从晚上七点开始，请大家提前到。男：排练时，你最担心什么？女：常常忘记做动作。男：那你把相关部分再练四遍吧。女：我每天晚上还会练二十分钟。男：有问题可以向音乐老师请教。女：爸爸说演出时也会来给我加油，我觉得更有信心了。",
-        "pinyin": "nǚ： wǒ men de gē chàng jié mù kuài yào zhèng shì yǎn chū le， wǒ yǒu diǎn ér jǐn zhāng. nán： nǐ zài jié mù zhōng yǎn shén me？ nǚ： wǒ yǎn shǎo nián gē shǒu. nán： yǎn chū dìng zài nǎ tiān？ nǚ： xīng qī sān. nán： de diǎn zài shè qū huó dòng shì ma？ nǚ： duì. nǚ： yǎn chū cóng wǎn shàng qī diǎn kāi shǐ， qǐng dà jiā tí qián dào. nán： pái liàn shí， nǐ zuì dān xīn shén me？ nǚ： cháng cháng wàng jì zuò dòng zuò. nán： nà nǐ bǎ xiāng guān bù fēn zài liàn sì biàn ba. nǚ： wǒ měi tiān wǎn shàng hái huì liàn èr shí fēn zhōng. nán： yǒu wèn tí kě yǐ xiàng yīn lè lǎo shī qǐng jiào. nǚ： bà bà shuō yǎn chū shí yě huì lái gěi wǒ jiā yóu， wǒ jué dé gèng yǒu xìn xīn le.",
+        "pinyin": "nǚ： wǒ men de gē chàng jié mù kuài yào zhèng shì yǎn chū le， wǒ yǒu diǎn ér jǐn zhāng. nán： nǐ zài jié mù zhōng yǎn shén me？ nǚ： wǒ yǎn shào nián gē shǒu. nán： yǎn chū dìng zài nǎ tiān？ nǚ： xīng qī sān. nán： dì diǎn zài shè qū huó dòng shì ma？ nǚ： duì. nǚ： yǎn chū cóng wǎn shàng qī diǎn kāi shǐ， qǐng dà jiā tí qián dào. nán： pái liàn shí， nǐ zuì dān xīn shén me？ nǚ： cháng cháng wàng jì zuò dòng zuò. nán： nà nǐ bǎ xiāng guān bù fēn zài liàn sì biàn ba. nǚ： wǒ měi tiān wǎn shàng hái huì liàn èr shí fēn zhōng. nán： yǒu wèn tí kě yǐ xiàng yīn yuè lǎo shī qǐng jiào. nǚ： bà bà shuō yǎn chū shí yě huì lái gěi wǒ jiā yóu， wǒ jué de gèng yǒu xìn xīn le.",
         "nghia": "Nữ diễn tiết mục hát vai ca sĩ trẻ, thứ tư tại phòng sinh hoạt, 7h tối, lo quên động tác, luyện bốn lần, 20 phút, nhờ cô giáo thanh nhạc, bố tới cổ vũ.",
         "cauhoi": [
           {
@@ -942,7 +942,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Xem triển lãm nghệ thuật biểu diễn",
         "doan": "男：我已经买好了话剧的票，一起去看看吧。女：太好了，是星期四的演出吗？男：对，演出地点是学校剧院。女：节目几点开始？男：晚上七点。女：票价多少？男：每张六十元。男：我买的座位在第六排，视线不错。女：为了看得更懂，我打算先了解作品中的人物。男：我们提前十分钟到入口集合吧。女：我特别期待节目中的演员的精彩表演。男：演出结束后，我们可以一起在大厅拍照。",
-        "pinyin": "nán： wǒ yǐ jīng mǎi hǎo le huà jù de piào， yī qǐ qù kàn kàn ba. nǚ： tài hǎo le， shì xīng qī sì de yǎn chū ma？ nán： duì， yǎn chū de diǎn shì xué xiào jù yuàn. nǚ： jié mù jǐ diǎn kāi shǐ？ nán： wǎn shàng qī diǎn. nǚ： piào jià duō shǎo？ nán： měi zhāng liù shí yuán. nán： wǒ mǎi de zuò wèi zài dì liù pái， shì xiàn bù cuò. nǚ： wèi le kàn dé gèng dǒng， wǒ dǎ suàn xiān le jiě zuò pǐn zhōng de rén wù. nán： wǒ men tí qián shí fēn zhōng dào rù kǒu jí hé ba. nǚ： wǒ tè bié qī dài jié mù zhōng de yǎn yuán de jīng cǎi biǎo yǎn. nán： yǎn chū jié shù hòu， wǒ men kě yǐ yī qǐ zài dà tīng pāi zhào.",
+        "pinyin": "nán： wǒ yǐ jīng mǎi hǎo le huà jù de piào， yī qǐ qù kàn kàn ba. nǚ： tài hǎo le， shì xīng qī sì de yǎn chū ma？ nán： duì， yǎn chū dì diǎn shì xué xiào jù yuàn. nǚ： jié mù jǐ diǎn kāi shǐ？ nán： wǎn shàng qī diǎn. nǚ： piào jià duō shǎo？ nán： měi zhāng liù shí yuán. nán： wǒ mǎi de zuò wèi zài dì liù pái， shì xiàn bù cuò. nǚ： wèi le kàn de gèng dǒng， wǒ dǎ suàn xiān liǎo jiě zuò pǐn zhōng de rén wù. nán： wǒ men tí qián shí fēn zhōng dào rù kǒu jí hé ba. nǚ： wǒ tè bié qī dài jié mù zhōng de yǎn yuán de jīng cǎi biǎo yǎn. nán： yǎn chū jié shù hòu， wǒ men kě yǐ yī qǐ zài dà tīng pāi zhào.",
         "nghia": "Mua vé xem kịch nói thứ năm ở nhà hát trường, 7h, 60 tệ, hàng 6, tìm hiểu nhân vật trước, đến sớm 10 phút, mong tài diễn xuất, cùng chụp ảnh ở sảnh.",
         "cauhoi": [
           {
@@ -1060,7 +1060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Một cuốn truyện thiếu niên",
         "doan": "女：最近我在读一本叫作《窗边的灯光》的书。男：它是一部什么作品？女：是一部短篇小说。女：作者是一位年轻作家。男：你从哪儿找到这本书的？女：从书店找到的。女：我最喜欢书中关于朋友之间的友谊的那一部分。男：你每天读多久？女：大约半小时。女：这种文字最吸引我的地方是人物很真实。男：遇到喜欢的段落可以写下简短感想。女：我想把读书感想分享给姐姐。男：不错，你也可以尝试写一个短故事。",
-        "pinyin": "nǚ： zuì jìn wǒ zài dú yī běn jiào zuò«chuāng biān de dēng guāng» de shū. nán： tā shì yī bù shén me zuò pǐn？ nǚ： shì yī bù duǎn piān xiǎo shuō. nǚ： zuò zhě shì yī wèi nián qīng zuò jiā. nán： nǐ cóng nǎ ér zhǎo dào zhè běn shū de？ nǚ： cóng shū diàn zhǎo dào de. nǚ： wǒ zuì xǐ huān shū zhōng guān yú péng yǒu zhī jiān de yǒu yì de nà yī bù fēn. nán： nǐ měi tiān dú duō jiǔ？ nǚ： dà yuē bàn xiǎo shí. nǚ： zhè zhǒng wén zì zuì xī yǐn wǒ de de fāng shì rén wù hěn zhēn shí. nán： yù dào xǐ huān de duàn luò kě yǐ xiě xià jiǎn duǎn gǎn xiǎng. nǚ： wǒ xiǎng bǎ dú shū gǎn xiǎng fēn xiǎng gěi jiě jiě. nán： bù cuò， nǐ yě kě yǐ cháng shì xiě yī gè duǎn gù shì.",
+        "pinyin": "nǚ： zuì jìn wǒ zài dú yī běn jiào zuò«chuāng biān de dēng guāng» de shū. nán： tā shì yī bù shén me zuò pǐn？ nǚ： shì yī bù duǎn piān xiǎo shuō. nǚ： zuò zhě shì yī wèi nián qīng zuò jiā. nán： nǐ cóng nǎ ér zhǎo dào zhè běn shū de？ nǚ： cóng shū diàn zhǎo dào de. nǚ： wǒ zuì xǐ huān shū zhōng guān yú péng yǒu zhī jiān de yǒu yì de nà yī bù fēn. nán： nǐ měi tiān dú duō jiǔ？ nǚ： dà yuē bàn xiǎo shí. nǚ： zhè zhǒng wén zì zuì xī yǐn wǒ de dì fāng shì rén wù hěn zhēn shí. nán： yù dào xǐ huān de duàn luò kě yǐ xiě xià jiǎn duǎn gǎn xiǎng. nǚ： wǒ xiǎng bǎ dú shū gǎn xiǎng fēn xiǎng gěi jiě jiě. nán： bù cuò， nǐ yě kě yǐ cháng shì xiě yī gè duǎn gù shì.",
         "nghia": "Nữ đọc Ánh đèn bên cửa sổ, truyện ngắn, tác giả trẻ, nhà sách, thích tình bạn, mỗi ngày nửa giờ, nhân vật chân thật, ghi cảm tưởng, chia sẻ chị, thử viết truyện ngắn.",
         "cauhoi": [
           {
@@ -1402,7 +1402,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Một nhóm nghệ thuật tự luyện",
         "doan": "小陈从小就对京剧感兴趣。进入大学后，他参加了传统艺术学习小组。这次学校艺术节，他负责展示基本动作。为了做好准备，他每天练习半小时。开始时最困难的是动作节奏掌握得不好。后来，他改变方法，先观看并模仿教学视频。同学也经常帮助他，他渐渐变得自信。这次正式活动在社区文化节上举行。演出最终得到了很多掌声。这次经历使他懂得，一点一滴的练习会带来进步。",
-        "pinyin": "xiǎo chén cóng xiǎo jiù duì jīng jù gǎn xìng qù. jìn rù dà xué hòu， tā cān jiā le chuán tǒng yì shù xué xí xiǎo zǔ. zhè cì xué xiào yì shù jié， tā fù zé zhǎn shì jī běn dòng zuò. wèi le zuò hǎo zhǔn bèi， tā měi tiān liàn xí bàn xiǎo shí. kāi shǐ shí zuì kùn nán de shì dòng zuò jié zòu zhǎng wò dé bù hǎo. hòu lái， tā gǎi biàn fāng fǎ， xiān guān kàn bìng mó fǎng jiào xué shì pín. tóng xué yě jīng cháng bāng zhù tā， tā jiàn jiàn biàn dé zì xìn. zhè cì zhèng shì huó dòng zài shè qū wén huà jié shàng jǔ xíng. yǎn chū zuì zhōng dé dào le hěn duō zhǎng shēng. zhè cì jīng lì shǐ tā dǒng dé， yī diǎn yī dī de liàn xí huì dài lái jìn bù.",
+        "pinyin": "xiǎo chén cóng xiǎo jiù duì jīng jù gǎn xìng qù. jìn rù dà xué hòu， tā cān jiā le chuán tǒng yì shù xué xí xiǎo zǔ. zhè cì xué xiào yì shù jié， tā fù zé zhǎn shì jī běn dòng zuò. wèi le zuò hǎo zhǔn bèi， tā měi tiān liàn xí bàn xiǎo shí. kāi shǐ shí zuì kùn nán de shì dòng zuò jié zòu zhǎng wò de bù hǎo. hòu lái， tā gǎi biàn fāng fǎ， xiān guān kàn bìng mó fǎng jiào xué shì pín. tóng xué yě jīng cháng bāng zhù tā， tā jiàn jiàn biàn de zì xìn. zhè cì zhèng shì huó dòng zài shè qū wén huà jié shàng jǔ xíng. yǎn chū zuì zhōng dé dào le hěn duō zhǎng shēng. zhè cì jīng lì shǐ tā dǒng de， yī diǎn yī dī de liàn xí huì dài lái jìn bù.",
         "nghia": "Tiểu Trần thích Kinh kịch, vào nhóm học nghệ thuật truyền thống, trình bày động tác, luyện 30 phút, khó nhịp điệu, xem video động tác, bạn giúp, lễ văn hóa cộng đồng, được vỗ tay, tiến bộ từng bước.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Viết bài giới thiệu nghệ thuật",
         "doan": "小张是一位喜欢文学的学生，经常从书店获取阅读材料。最近，他想完成一部关于校园话剧的作品。为了收集素材，他先整理了采访记录和照片。他计划每天写三百字。写完之后，他会把当天的文字检查两遍。他请老师阅读部分作品，并给他提出意见。对方指出，作品中对话内容还需要修改。他接受了建议，继续完善作品。经过一段时间，终于完成了一篇介绍校园话剧的文章。他觉得写作的意义在于分享自己对艺术的理解。",
-        "pinyin": "xiǎo zhāng shì yī wèi xǐ huān wén xué de xué shēng， jīng cháng cóng shū diàn huò qǔ yuè dú cái liào. zuì jìn， tā xiǎng wán chéng yī bù guān yú xiào yuán huà jù de zuò pǐn. wèi le shōu jí sù cái， tā xiān zhěng lǐ le cǎi fǎng jì lù hé zhào piàn. tā jì huà měi tiān xiě sān bǎi zì. xiě wán zhī hòu， tā huì bǎ dāng tiān de wén zì jiǎn chá liǎng biàn. tā qǐng lǎo shī yuè dú bù fēn zuò pǐn， bìng gěi tā tí chū yì jiàn. duì fāng zhǐ chū， zuò pǐn zhōng duì huà nèi róng hái xū yào xiū gǎi. tā jiē shòu le jiàn yì， jì xù wán shàn zuò pǐn. jīng guò yī duàn shí jiān， zhōng yú wán chéng le yī piān jiè shào xiào yuán huà jù de wén zhāng. tā jué dé xiě zuò de yì yì zài yú fēn xiǎng zì jǐ duì yì shù de lǐ jiě.",
+        "pinyin": "xiǎo zhāng shì yī wèi xǐ huān wén xué de xué shēng， jīng cháng cóng shū diàn huò qǔ yuè dú cái liào. zuì jìn， tā xiǎng wán chéng yī bù guān yú xiào yuán huà jù de zuò pǐn. wèi le shōu jí sù cái， tā xiān zhěng lǐ le cǎi fǎng jì lù hé zhào piàn. tā jì huà měi tiān xiě sān bǎi zì. xiě wán zhī hòu， tā huì bǎ dāng tiān de wén zì jiǎn chá liǎng biàn. tā qǐng lǎo shī yuè dú bù fēn zuò pǐn， bìng gěi tā tí chū yì jiàn. duì fāng zhǐ chū， zuò pǐn zhōng duì huà nèi róng hái xū yào xiū gǎi. tā jiē shòu le jiàn yì， jì xù wán shàn zuò pǐn. jīng guò yī duàn shí jiān， zhōng yú wán chéng le yī piān jiè shào xiào yuán huà jù de wén zhāng. tā jué de xiě zuò de yì yì zài yú fēn xiǎng zì jǐ duì yì shù de lǐ jiě.",
         "nghia": "Tiểu Trương đọc tài liệu ở nhà sách, viết về kịch nói trường, sắp bản phỏng vấn và ảnh, mỗi ngày 300 chữ, kiểm tra hai lần, nhờ thầy, lời thoại chưa rõ, hoàn thành bài viết, chia sẻ nghệ thuật.",
         "cauhoi": [
           {
@@ -1705,7 +1705,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Tập lại động tác sân khấu",
         "doan": "女：排练时我不是忘词，就是忘记做动作。男：先别紧张，把动作再练两遍吧。女：老师已经帮我们把动作讲了一遍。男：你昨天自己练了多长时间？女：练了一个小时。男：老师还表扬你比以前更自信了。",
-        "pinyin": "nǚ： pái liàn shí wǒ bù shì wàng cí， jiù shì wàng jì zuò dòng zuò. nán： xiān bié jǐn zhāng， bǎ dòng zuò zài liàn liǎng biàn ba. nǚ： lǎo shī yǐ jīng bāng wǒ men bǎ dòng zuò jiǎng le yī biàn. nán： nǐ zuó tiān zì jǐ liàn le duō zhǎng shí jiān？ nǚ： liàn le yī gè xiǎo shí. nán： lǎo shī hái biǎo yáng nǐ bǐ yǐ qián gèng zì xìn le.",
+        "pinyin": "nǚ： pái liàn shí wǒ bù shì wàng cí， jiù shì wàng jì zuò dòng zuò. nán： xiān bié jǐn zhāng， bǎ dòng zuò zài liàn liǎng biàn ba. nǚ： lǎo shī yǐ jīng bāng wǒ men bǎ dòng zuò jiǎng le yī biàn. nán： nǐ zuó tiān zì jǐ liàn le duō cháng shí jiān？ nǚ： liàn le yī gè xiǎo shí. nán： lǎo shī hái biǎo yáng nǐ bǐ yǐ qián gèng zì xìn le.",
         "nghia": "Học sinh diễn kịch, hoặc quên lời hoặc động tác, thầy luyện lại hai lượt, tự tập một giờ, được khen tự tin.",
         "cauhoi": [
           {
@@ -1768,7 +1768,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Chuẩn bị xem biểu diễn",
         "doan": "女：我以前没有看过京剧，这次很期待。男：先把故事背景了解一遍，会更容易看懂。女：我们晚上七点在入口见吧。男：好，我买的是第四排的座位。女：演出结束后，我们一起交流感想。",
-        "pinyin": "nǚ： wǒ yǐ qián méi yǒu kàn guò jīng jù， zhè cì hěn qī dài. nán： xiān bǎ gù shì bèi jǐng le jiě yī biàn， huì gèng róng yì kàn dǒng. nǚ： wǒ men wǎn shàng qī diǎn zài rù kǒu jiàn ba. nán： hǎo， wǒ mǎi de shì dì sì pái de zuò wèi. nǚ： yǎn chū jié shù hòu， wǒ men yī qǐ jiāo liú gǎn xiǎng.",
+        "pinyin": "nǚ： wǒ yǐ qián méi yǒu kàn guò jīng jù， zhè cì hěn qī dài. nán： xiān bǎ gù shì bèi jǐng liǎo jiě yī biàn， huì gèng róng yì kàn dǒng. nǚ： wǒ men wǎn shàng qī diǎn zài rù kǒu jiàn ba. nán： hǎo， wǒ mǎi de shì dì sì pái de zuò wèi. nǚ： yǎn chū jié shù hòu， wǒ men yī qǐ jiāo liú gǎn xiǎng.",
         "nghia": "Người nữ chưa xem Kinh kịch, đọc thông tin trước, hẹn tại lối vào 7 giờ, ngồi hàng thứ tư, sau đó chia sẻ cảm nhận.",
         "cauhoi": [
           {
@@ -1945,7 +1945,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[19] = {
       {
         "title": "Hứng thú với nghệ thuật truyền thống",
         "doan": "小李第一次到剧院看京剧，对这种艺术形式很感兴趣。演出前，他把节目介绍读了一遍。虽然有些台词没听懂，他却能通过演员的动作理解故事。演出结束时，他和其他观众一起热烈鼓掌。回家后，他又把介绍材料看了半小时，希望了解更多。",
-        "pinyin": "xiǎo lǐ dì yī cì dào jù yuàn kàn jīng jù， duì zhè zhǒng yì shù xíng shì hěn gǎn xìng qù. yǎn chū qián， tā bǎ jié mù jiè shào dú le yī biàn. suī rán yǒu xiē tái cí méi tīng dǒng， tā què néng tōng guò yǎn yuán de dòng zuò lǐ jiě gù shì. yǎn chū jié shù shí， tā hé qí tā guān zhòng yī qǐ rè liè gǔ zhǎng. huí jiā hòu， tā yòu bǎ jiè shào cái liào kàn le bàn xiǎo shí， xī wàng le jiě gèng duō.",
+        "pinyin": "xiǎo lǐ dì yī cì dào jù yuàn kàn jīng jù， duì zhè zhǒng yì shù xíng shì hěn gǎn xìng qù. yǎn chū qián， tā bǎ jié mù jiè shào dú le yī biàn. suī rán yǒu xiē tái cí méi tīng dǒng， tā què néng tōng guò yǎn yuán de dòng zuò lǐ jiě gù shì. yǎn chū jié shù shí， tā hé qí tā guān zhòng yī qǐ rè liè gǔ zhǎng. huí jiā hòu， tā yòu bǎ jiè shào cái liào kàn le bàn xiǎo shí， xī wàng liǎo jiě gèng duō.",
         "nghia": "Sinh viên lần đầu xem Kinh kịch, đọc chương trình, khó nghe lời, chú ý động tác, vỗ tay, muốn xem lại.",
         "cauhoi": [
           {

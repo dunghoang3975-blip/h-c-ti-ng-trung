@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Mua trà làm quà",
         "doan": "男：我想买些茶叶送给爷爷。女：我们这儿的茶叶分为绿茶、红茶等几种，您想先试哪种？男：爷爷平时爱喝绿茶，我先试试这种吧。女：这种茶一两五十元，味道比较清香。男：那我要二两，总共一百元对吧？女：对，您选绿色的盒子还是红色的盒子？男：绿色的盒子比较合适，请用它装起来。女：今天消费满一百元可以免费包装。男：我用手机付款，请给我一张小票。女：如果有质量问题，七天内可以带小票来处理。",
-        "pinyin": "nán： wǒ xiǎng mǎi xiē chá yè sòng gěi yé yé. nǚ： wǒ men zhè ér de chá yè fēn wèi lǜ chá, hóng chá děng jǐ zhǒng， nín xiǎng xiān shì nǎ zhǒng？ nán： yé yé píng shí ài hē lǜ chá， wǒ xiān shì shì zhè zhǒng ba. nǚ： zhè zhǒng chá yī liǎng wǔ shí yuán， wèi dào bǐ jiào qīng xiāng. nán： nà wǒ yào èr liǎng， zǒng gòng yī bǎi yuán duì ba？ nǚ： duì， nín xuǎn lǜ sè de hé zǐ hái shì hóng sè de hé zǐ？ nán： lǜ sè de hé zǐ bǐ jiào hé shì， qǐng yòng tā zhuāng qǐ lái. nǚ： jīn tiān xiāo fèi mǎn yī bǎi yuán kě yǐ miǎn fèi bāo zhuāng. nán： wǒ yòng shǒu jī fù kuǎn， qǐng gěi wǒ yī zhāng xiǎo piào. nǚ： rú guǒ yǒu zhì liàng wèn tí， qī tiān nèi kě yǐ dài xiǎo piào lái chù lǐ.",
+        "pinyin": "nán： wǒ xiǎng mǎi xiē chá yè sòng gěi yé yé. nǚ： wǒ men zhè ér de chá yè fēn wéi lǜ chá, hóng chá děng jǐ zhǒng， nín xiǎng xiān shì nǎ zhǒng？ nán： yé yé píng shí ài hē lǜ chá， wǒ xiān shì shì zhè zhǒng ba. nǚ： zhè zhǒng chá yī liǎng wǔ shí yuán， wèi dào bǐ jiào qīng xiāng. nán： nà wǒ yào èr liǎng， zǒng gòng yī bǎi yuán duì ba？ nǚ： duì， nín xuǎn lǜ sè de hé zǐ hái shì hóng sè de hé zǐ？ nán： lǜ sè de hé zǐ bǐ jiào hé shì， qǐng yòng tā zhuāng qǐ lái. nǚ： jīn tiān xiāo fèi mǎn yī bǎi yuán kě yǐ miǎn fèi bāo zhuāng. nán： wǒ yòng shǒu jī fù kuǎn， qǐng gěi wǒ yī zhāng xiǎo piào. nǚ： rú guǒ yǒu zhì liàng wèn tí， qī tiān nèi kě yǐ dài xiǎo piào lái chǔ lǐ.",
         "nghia": "Khách mua trà tặng ông, thử trà xanh và trà đen, chọn trà xanh 100 tệ, 2 lạng, hộp xanh, quà đủ 100 được miễn phí gói, thanh toán điện thoại, hỏi đổi hàng.",
         "cauhoi": [
           {
@@ -124,7 +124,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Loa phát thanh siêu thị",
         "doan": "各位顾客，欢迎参加本商场的假日促销活动。活动从今天上午十点开始。一楼食品区的水果今天有特别低价。二楼出售日常生活用品。购物满二百元，就可以减三十元。每位顾客只能领取一张优惠券。我们很抱歉，广告上的某种茶叶暂时缺货。新的商品预计下午四点送到。如果有问题，请到一楼服务台咨询。本次活动今天晚上六点结束。",
-        "pinyin": "gè wèi gù kè， huān yíng cān jiā běn shāng chǎng de jiǎ rì cù xiāo huó dòng. huó dòng cóng jīn tiān shàng wǔ shí diǎn kāi shǐ. yī lóu shí pǐn qū de shuǐ guǒ jīn tiān yǒu tè bié dī jià. èr lóu chū shòu rì cháng shēng huó yòng pǐn. gòu wù mǎn èr bǎi yuán， jiù kě yǐ jiǎn sān shí yuán. měi wèi gù kè zhǐ néng lǐng qǔ yī zhāng yōu huì quàn. wǒ men hěn bào qiàn， guǎng gào shàng de mǒu zhǒng chá yè zàn shí quē huò. xīn de shāng pǐn yù jì xià wǔ sì diǎn sòng dào. rú guǒ yǒu wèn tí， qǐng dào yī lóu fú wù tái zī xún. běn cì huó dòng jīn tiān wǎn shàng liù diǎn jié shù.",
+        "pinyin": "gè wèi gù kè， huān yíng cān jiā běn shāng chǎng de jià rì cù xiāo huó dòng. huó dòng cóng jīn tiān shàng wǔ shí diǎn kāi shǐ. yī lóu shí pǐn qū de shuǐ guǒ jīn tiān yǒu tè bié dī jià. èr lóu chū shòu rì cháng shēng huó yòng pǐn. gòu wù mǎn èr bǎi yuán， jiù kě yǐ jiǎn sān shí yuán. měi wèi gù kè zhǐ néng lǐng qǔ yī zhāng yōu huì quàn. wǒ men hěn bào qiàn， guǎng gào shàng de mǒu zhǒng chá yè zàn shí quē huò. xīn de shāng pǐn yù jì xià wǔ sì diǎn sòng dào. rú guǒ yǒu wèn tí， qǐng dào yī lóu fú wù tái zī xún. běn cì huó dòng jīn tiān wǎn shàng liù diǎn jié shù.",
         "nghia": "Thông báo khuyến mãi ngày nghỉ: tầng 1 thực phẩm, tầng 2 đồ dùng, giảm 30 khi đủ 200, từ 10 đến 18 giờ, mỗi khách một phiếu, trà tạm hết, hỏi bàn dịch vụ.",
         "cauhoi": [
           {
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Kinh nghiệm mua hàng trực tuyến",
         "doan": "小王原来的外套已经太小了，决定在网上买一件新的。他首先量了自己的肩宽和衣服长度。然后他仔细阅读其他顾客的评价。第一家店的外套很便宜，只卖一百元。但是他需要的号码暂时没有货。第二家店的外套价钱是一百八十元，尺码齐全。加上客服态度很友好，他决定在第二家店买。星期三下午，快递送到了学校。试穿以后，他发现衣服十分合适。他把电子小票保存下来，以便有问题时联系商家。",
-        "pinyin": "xiǎo wáng yuán lái de wài tào yǐ jīng tài xiǎo le， jué dìng zài wǎng shàng mǎi yī jiàn xīn de. tā shǒu xiān liàng le zì jǐ de jiān kuān hé yī fú zhǎng dù. rán hòu tā zǐ xì yuè dú qí tā gù kè de píng jià. dì yī jiā diàn de wài tào hěn biàn yí， zhǐ mài yī bǎi yuán. dàn shì tā xū yào de hào mǎ zàn shí méi yǒu huò. dì èr jiā diàn de wài tào jià qián shì yī bǎi bā shí yuán， chǐ mǎ qí quán. jiā shàng kè fú tài dù hěn yǒu hǎo， tā jué dìng zài dì èr jiā diàn mǎi. xīng qī sān xià wǔ， kuài dì sòng dào le xué xiào. shì chuān yǐ hòu， tā fā xiàn yī fú shí fēn hé shì. tā bǎ diàn zǐ xiǎo piào bǎo cún xià lái， yǐ biàn yǒu wèn tí shí lián xì shāng jiā.",
+        "pinyin": "xiǎo wáng yuán lái de wài tào yǐ jīng tài xiǎo le， jué dìng zài wǎng shàng mǎi yī jiàn xīn de. tā shǒu xiān liàng le zì jǐ de jiān kuān hé yī fú cháng dù. rán hòu tā zǐ xì yuè dú qí tā gù kè de píng jià. dì yī jiā diàn de wài tào hěn pián yi， zhǐ mài yī bǎi yuán. dàn shì tā xū yào de hào mǎ zàn shí méi yǒu huò. dì èr jiā diàn de wài tào jià qián shì yī bǎi bā shí yuán， chǐ mǎ qí quán. jiā shàng kè fú tài dù hěn yǒu hǎo， tā jué dìng zài dì èr jiā diàn mǎi. xīng qī sān xià wǔ， kuài dì sòng dào le xué xiào. shì chuān yǐ hòu， tā fā xiàn yī fú shí fēn hé shì. tā bǎ diàn zǐ xiǎo piào bǎo cún xià lái， yǐ biàn yǒu wèn tí shí lián xì shāng jiā.",
         "nghia": "Tiểu Vương cần áo khoác đi học, xem kích thước, đánh giá thật, hỏi cửa hàng về đổi, chọn áo 180 tệ thay vì áo 100 không đúng kích cỡ. Nhận hàng thứ tư, thử vừa, giữ hóa đơn.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Không mua vì quảng cáo",
         "doan": "小陈在商场看到一则盲盒降价的广告。广告说第二件只需要二十元。他本来想买两个，可朋友问他家里究竟缺不缺这些东西。回家后，他写下自己真正需要的商品清单。清单上有台灯、书和一张书桌。第二天，他到店里先试了两种不同的台灯。其中一种虽然便宜，光线却不够稳定。最后他购买了价钱为九十元的另一种台灯。他还在书店买了一本自己需要的词典。经过这件事，他明白合适比低价更重要。",
-        "pinyin": "xiǎo chén zài shāng chǎng kàn dào yī zé máng hé jiàng jià de guǎng gào. guǎng gào shuō dì èr jiàn zhǐ xū yào èr shí yuán. tā běn lái xiǎng mǎi liǎng gè， kě péng yǒu wèn tā jiā lǐ jiū jìng quē bù quē zhè xiē dōng xī. huí jiā hòu， tā xiě xià zì jǐ zhēn zhèng xū yào de shāng pǐn qīng dān. qīng dān shàng yǒu tái dēng, shū hé yī zhāng shū zhuō. dì èr tiān， tā dào diàn lǐ xiān shì le liǎng zhǒng bù tóng de tái dēng. qí zhōng yī zhǒng suī rán biàn yí， guāng xiàn què bù gòu wěn dìng. zuì hòu tā gòu mǎi le jià qián wèi jiǔ shí yuán de lìng yī zhǒng tái dēng. tā hái zài shū diàn mǎi le yī běn zì jǐ xū yào de cí diǎn. jīng guò zhè jiàn shì， tā míng bái hé shì bǐ dī jià gèng zhòng yào.",
+        "pinyin": "xiǎo chén zài shāng chǎng kàn dào yī zé máng hé jiàng jià de guǎng gào. guǎng gào shuō dì èr jiàn zhǐ xū yào èr shí yuán. tā běn lái xiǎng mǎi liǎng gè， kě péng yǒu wèn tā jiā lǐ jiū jìng quē bù quē zhè xiē dōng xī. huí jiā hòu， tā xiě xià zì jǐ zhēn zhèng xū yào de shāng pǐn qīng dān. qīng dān shàng yǒu tái dēng, shū hé yī zhāng shū zhuō. dì èr tiān， tā dào diàn lǐ xiān shì le liǎng zhǒng bù tóng de tái dēng. qí zhōng yī zhǒng suī rán pián yi， guāng xiàn què bù gòu wěn dìng. zuì hòu tā gòu mǎi le jià qián wéi jiǔ shí yuán de lìng yī zhǒng tái dēng. tā hái zài shū diàn mǎi le yī běn zì jǐ xū yào de cí diǎn. jīng guò zhè jiàn shì， tā míng bái hé shì bǐ dī jià gèng zhòng yào.",
         "nghia": "Tiểu Trần thấy quảng cáo hộp mù, bạn khuyên không mua nếu không cần. Anh lập danh sách: bàn, đèn, sách. Đến cửa hàng thử đèn, so sánh hai mẫu, mua đèn 90 tệ và sách, không mua hộp mù.",
         "cauhoi": [
           {
@@ -942,7 +942,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Lựa chọn quà lưu niệm",
         "doan": "女：老师下周就退休了，我们给她买份礼物吧。男：我们一共准备了一百五十元。女：老师平时喜欢喝茶，咱们先去茶叶店看看。男：这盒装六两的茶叶卖一百八十元，超过预算了。女：小一点儿的盒子装四两，价钱是一百二十元。男：而且这是老师最喜欢的绿茶。女：对于老师来说，礼物合适最重要，不一定要贵。男：加上盒子很漂亮，我觉得这盒很好。女：那我们每人付六十元，正好够。男：请店员帮忙写一张感谢卡吧。",
-        "pinyin": "nǚ： lǎo shī xià zhōu jiù tuì xiū le， wǒ men gěi tā mǎi fèn lǐ wù ba. nán： wǒ men yī gòng zhǔn bèi le yī bǎi wǔ shí yuán. nǚ： lǎo shī píng shí xǐ huān hē chá， zán men xiān qù chá yè diàn kàn kàn. nán： zhè hé zhuāng liù liǎng de chá yè mài yī bǎi bā shí yuán， chāo guò yù suàn le. nǚ： xiǎo yī diǎn ér de hé zǐ zhuāng sì liǎng， jià qián shì yī bǎi èr shí yuán. nán： ér qiě zhè shì lǎo shī zuì xǐ huān de lǜ chá. nǚ： duì yú lǎo shī lái shuō， lǐ wù hé shì zuì zhòng yào， bù yī dìng yào guì. nán： jiā shàng hé zǐ hěn piào liàng， wǒ jué dé zhè hé hěn hǎo. nǚ： nà wǒ men měi rén fù liù shí yuán， zhèng hǎo gòu. nán： qǐng diàn yuán bāng máng xiě yī zhāng gǎn xiè kǎ ba.",
+        "pinyin": "nǚ： lǎo shī xià zhōu jiù tuì xiū le， wǒ men gěi tā mǎi fèn lǐ wù ba. nán： wǒ men yī gòng zhǔn bèi le yī bǎi wǔ shí yuán. nǚ： lǎo shī píng shí xǐ huān hē chá， zán men xiān qù chá yè diàn kàn kàn. nán： zhè hé zhuāng liù liǎng de chá yè mài yī bǎi bā shí yuán， chāo guò yù suàn le. nǚ： xiǎo yī diǎn ér de hé zǐ zhuāng sì liǎng， jià qián shì yī bǎi èr shí yuán. nán： ér qiě zhè shì lǎo shī zuì xǐ huān de lǜ chá. nǚ： duì yú lǎo shī lái shuō， lǐ wù hé shì zuì zhòng yào， bù yī dìng yào guì. nán： jiā shàng hé zǐ hěn piào liàng， wǒ jué de zhè hé hěn hǎo. nǚ： nà wǒ men měi rén fù liù shí yuán， zhèng hǎo gòu. nán： qǐng diàn yuán bāng máng xiě yī zhāng gǎn xiè kǎ ba.",
         "nghia": "Bạn muốn quà cho cô giáo, ngân sách 150. Một hộp trà 180 quá đắt, hộp nhỏ 120, loại trà cô thích, thêm hộp đẹp. Hai bạn góp tiền, mua và nhờ viết thiệp.",
         "cauhoi": [
           {
@@ -1060,7 +1060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Mua hàng khuyến mãi có kế hoạch",
         "doan": "男：假日促销开始了，我们下午去超市吧。女：好，我先把家里缺的东西写在清单上。男：主要需要洗衣液和袜子。女：广播说购物满二百元可以减三十元。男：我们预算二百五十元，不能超过。女：这个盲盒很便宜，我有点儿想买。男：究竟需不需要？低价也不代表必须买。女：你说得对，我决定把它放回货架。男：结账前显示二百二十元，符合优惠条件。女：减三十元后实际付款一百九十元，没超预算。",
-        "pinyin": "nán： jiǎ rì cù xiāo kāi shǐ le， wǒ men xià wǔ qù chāo shì ba. nǚ： hǎo， wǒ xiān bǎ jiā lǐ quē de dōng xī xiě zài qīng dān shàng. nán： zhǔ yào xū yào xǐ yī yè hé wà zǐ. nǚ： guǎng bō shuō gòu wù mǎn èr bǎi yuán kě yǐ jiǎn sān shí yuán. nán： wǒ men yù suàn èr bǎi wǔ shí yuán， bù néng chāo guò. nǚ： zhè gè máng hé hěn biàn yí， wǒ yǒu diǎn ér xiǎng mǎi. nán： jiū jìng xū bù xū yào？ dī jià yě bù dài biǎo bì xū mǎi. nǚ： nǐ shuō dé duì， wǒ jué dìng bǎ tā fàng huí huò jià. nán： jié zhàng qián xiǎn shì èr bǎi èr shí yuán， fú hé yōu huì tiáo jiàn. nǚ： jiǎn sān shí yuán hòu shí jì fù kuǎn yī bǎi jiǔ shí yuán， méi chāo yù suàn.",
+        "pinyin": "nán： jià rì cù xiāo kāi shǐ le， wǒ men xià wǔ qù chāo shì ba. nǚ： hǎo， wǒ xiān bǎ jiā lǐ quē de dōng xī xiě zài qīng dān shàng. nán： zhǔ yào xū yào xǐ yī yè hé wà zǐ. nǚ： guǎng bō shuō gòu wù mǎn èr bǎi yuán kě yǐ jiǎn sān shí yuán. nán： wǒ men yù suàn èr bǎi wǔ shí yuán， bù néng chāo guò. nǚ： zhè gè máng hé hěn pián yi， wǒ yǒu diǎn ér xiǎng mǎi. nán： jiū jìng xū bù xū yào？ dī jià yě bù dài biǎo bì xū mǎi. nǚ： nǐ shuō de duì， wǒ jué dìng bǎ tā fàng huí huò jià. nán： jié zhàng qián xiǎn shì èr bǎi èr shí yuán， fú hé yōu huì tiáo jiàn. nǚ： jiǎn sān shí yuán hòu shí jì fù kuǎn yī bǎi jiǔ shí yuán， méi chāo yù suàn.",
         "nghia": "Hai bạn đi siêu thị với danh sách, mua đồ dùng đủ 200 giảm 30; nữ định mua thêm đồ không cần, nam nhắc so sánh giá. Mua 220, dùng phiếu giảm 30, trả 190, giữ ngân sách 250.",
         "cauhoi": [
           {
@@ -1402,7 +1402,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Chọn bàn học",
         "doan": "小黄搬到新宿舍后，发现原来的书桌太大。她首先测量了房间里可以放桌子的地方。那个位置的宽度只有九十厘米。由于书很多，她希望桌子有抽屉。第一种桌子价钱是二百六十元，但是没有抽屉。第二种桌子三百二十元，下面有两个抽屉。加上第二种桌子比较窄，可以节约空间，她决定买它。店员告诉她可以免费送货。新桌子定于星期四安装好。小黄认为选择适合自己的商品比追求低价更合理。",
-        "pinyin": "xiǎo huáng bān dào xīn sù shě hòu， fā xiàn yuán lái de shū zhuō tài dà. tā shǒu xiān cè liàng le fáng jiān lǐ kě yǐ fàng zhuō zǐ de de fāng. nà gè wèi zhì de kuān dù zhǐ yǒu jiǔ shí lí mǐ. yóu yú shū hěn duō， tā xī wàng zhuō zǐ yǒu chōu tì. dì yī zhǒng zhuō zǐ jià qián shì èr bǎi liù shí yuán， dàn shì méi yǒu chōu tì. dì èr zhǒng zhuō zǐ sān bǎi èr shí yuán， xià miàn yǒu liǎng gè chōu tì. jiā shàng dì èr zhǒng zhuō zǐ bǐ jiào zhǎi， kě yǐ jié yuē kōng jiān， tā jué dìng mǎi tā. diàn yuán gào sù tā kě yǐ miǎn fèi sòng huò. xīn zhuō zǐ dìng yú xīng qī sì ān zhuāng hǎo. xiǎo huáng rèn wèi xuǎn zé shì hé zì jǐ de shāng pǐn bǐ zhuī qiú dī jià gèng hé lǐ.",
+        "pinyin": "xiǎo huáng bān dào xīn sù shě hòu， fā xiàn yuán lái de shū zhuō tài dà. tā shǒu xiān cè liàng le fáng jiān lǐ kě yǐ fàng zhuō zǐ de dì fāng. nà gè wèi zhì de kuān dù zhǐ yǒu jiǔ shí lí mǐ. yóu yú shū hěn duō， tā xī wàng zhuō zǐ yǒu chōu tì. dì yī zhǒng zhuō zǐ jià qián shì èr bǎi liù shí yuán， dàn shì méi yǒu chōu tì. dì èr zhǒng zhuō zǐ sān bǎi èr shí yuán， xià miàn yǒu liǎng gè chōu tì. jiā shàng dì èr zhǒng zhuō zǐ bǐ jiào zhǎi， kě yǐ jié yuē kōng jiān， tā jué dìng mǎi tā. diàn yuán gào sù tā kě yǐ miǎn fèi sòng huò. xīn zhuō zǐ dìng yú xīng qī sì ān zhuāng hǎo. xiǎo huáng rèn wéi xuǎn zé shì hé zì jǐ de shāng pǐn bǐ zhuī qiú dī jià gèng hé lǐ.",
         "nghia": "Tiểu Hoàng cần bàn học cho phòng nhỏ. Đo chiều rộng 90 cm, chọn mẫu có ngăn kéo, so sánh giá 260 và 320, mẫu thứ hai tận dụng không gian tốt, phí vận chuyển miễn phí, lắp thứ năm.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "Thái độ phục vụ",
         "doan": "街角新开了一家茶叶店，小周上周第一次去。进门以后，售货员先请她免费尝了两种茶。售货员告诉她每种茶的价钱和适合的喝法。小周说明自己是想买日常饮用的茶，不是送礼。店员就推荐了价钱不高的散装茶叶。对于顾客的选择，店员一直表示尊重。结账后小周发现装茶的小盒子有一点儿破损。店员向她道歉，马上换了一个新盒子。加上店员的态度十分友好，小周第二天又带朋友来买茶。她认为友好的服务让购物经历变得愉快。",
-        "pinyin": "jiē jiǎo xīn kāi le yī jiā chá yè diàn， xiǎo zhōu shàng zhōu dì yī cì qù. jìn mén yǐ hòu， shòu huò yuán xiān qǐng tā miǎn fèi cháng le liǎng zhǒng chá. shòu huò yuán gào sù tā měi zhǒng chá de jià qián hé shì hé de hē fǎ. xiǎo zhōu shuō míng zì jǐ shì xiǎng mǎi rì cháng yǐn yòng de chá， bù shì sòng lǐ. diàn yuán jiù tuī jiàn le jià qián bù gāo de sàn zhuāng chá yè. duì yú gù kè de xuǎn zé， diàn yuán yī zhí biǎo shì zūn zhòng. jié zhàng hòu xiǎo zhōu fā xiàn zhuāng chá de xiǎo hé zǐ yǒu yī diǎn ér pò sǔn. diàn yuán xiàng tā dào qiàn， mǎ shàng huàn le yī gè xīn hé zǐ. jiā shàng diàn yuán de tài dù shí fēn yǒu hǎo， xiǎo zhōu dì èr tiān yòu dài péng yǒu lái mǎi chá. tā rèn wèi yǒu hǎo de fú wù ràng gòu wù jīng lì biàn dé yú kuài.",
+        "pinyin": "jiē jiǎo xīn kāi le yī jiā chá yè diàn， xiǎo zhōu shàng zhōu dì yī cì qù. jìn mén yǐ hòu， shòu huò yuán xiān qǐng tā miǎn fèi cháng le liǎng zhǒng chá. shòu huò yuán gào sù tā měi zhǒng chá de jià qián hé shì hé de hē fǎ. xiǎo zhōu shuō míng zì jǐ shì xiǎng mǎi rì cháng yǐn yòng de chá， bù shì sòng lǐ. diàn yuán jiù tuī jiàn le jià qián bù gāo de sàn zhuāng chá yè. duì yú gù kè de xuǎn zé， diàn yuán yī zhí biǎo shì zūn zhòng. jié zhàng hòu xiǎo zhōu fā xiàn zhuāng chá de xiǎo hé zǐ yǒu yī diǎn ér pò sǔn. diàn yuán xiàng tā dào qiàn， mǎ shàng huàn le yī gè xīn hé zǐ. jiā shàng diàn yuán de tài dù shí fēn yǒu hǎo， xiǎo zhōu dì èr tiān yòu dài péng yǒu lái mǎi chá. tā rèn wéi yǒu hǎo de fú wù ràng gòu wù jīng lì biàn de yú kuài.",
         "nghia": "Cửa hàng trà chú trọng dịch vụ: thử trà miễn phí, nhân viên giới thiệu rõ giá, lắng nghe nhu cầu, không ép mua, giúp khách đổi hộp hỏng, khách quay lại và giới thiệu bạn.",
         "cauhoi": [
           {
@@ -2008,7 +2008,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[14] = {
       {
         "title": "So sánh hai cửa hàng",
         "doan": "小吴比较了两家卖同一牌子运动鞋的店。第一家店便宜四十元，可是离家很远。第二家店虽然贵一些，但是可以试穿，加上换货方便。对于小吴来说，穿着舒服最重要，所以他选了第二家店。",
-        "pinyin": "xiǎo wú bǐ jiào le liǎng jiā mài tóng yī pái zǐ yùn dòng xié de diàn. dì yī jiā diàn biàn yí sì shí yuán， kě shì lí jiā hěn yuǎn. dì èr jiā diàn suī rán guì yī xiē， dàn shì kě yǐ shì chuān， jiā shàng huàn huò fāng biàn. duì yú xiǎo wú lái shuō， chuān zhe shū fú zuì zhòng yào， suǒ yǐ tā xuǎn le dì èr jiā diàn.",
+        "pinyin": "xiǎo wú bǐ jiào le liǎng jiā mài tóng yī pái zǐ yùn dòng xié de diàn. dì yī jiā diàn pián yi sì shí yuán， kě shì lí jiā hěn yuǎn. dì èr jiā diàn suī rán guì yī xiē， dàn shì kě yǐ shì chuān， jiā shàng huàn huò fāng biàn. duì yú xiǎo wú lái shuō， chuān zhe shū fú zuì zhòng yào， suǒ yǐ tā xuǎn le dì èr jiā diàn.",
         "nghia": "Cửa hàng A giá rẻ nhưng xa, B giá cao hơn nhưng gần và dịch vụ tốt. Người kể mua ở B vì có thể thử hàng và đổi nếu cần.",
         "cauhoi": [
           {

@@ -6,7 +6,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Đi Hàng Châu bằng tàu",
         "doan": "女：假期快到了，我准备去杭州旅行。男：你打算哪天出发？女：星期五。男：难道你还没订票吗？女：我已经订了动车的票。女：列车上午八点出发，所以我要早一点儿到车站。男：什么时候到目的地？女：上午十点。男：车票多少钱？女：一百二十元。女：我特意选了靠窗户的座位，这样旅途中会舒服一些。男：你为什么不用汽车去？女：因为路上容易堵车。女：到那儿以后，我最想看看西湖。男：什么时候回来？女：星期日。",
-        "pinyin": "nǚ： jiǎ qī kuài dào le， wǒ zhǔn bèi qù háng zhōu lǚ xíng. nán： nǐ dǎ suàn nǎ tiān chū fā？ nǚ： xīng qī wǔ. nán： nán dào nǐ hái méi dìng piào ma？ nǚ： wǒ yǐ jīng dìng le dòng chē de piào. nǚ： liè chē shàng wǔ bā diǎn chū fā， suǒ yǐ wǒ yào zǎo yī diǎn ér dào chē zhàn. nán： shén me shí hòu dào mù de de？ nǚ： shàng wǔ shí diǎn. nán： chē piào duō shǎo qián？ nǚ： yī bǎi èr shí yuán. nǚ： wǒ tè yì xuǎn le kào chuāng hù de zuò wèi， zhè yàng lǚ tú zhōng huì shū fú yī xiē. nán： nǐ wèi shén me bù yòng qì chē qù？ nǚ： yīn wèi lù shàng róng yì dǔ chē. nǚ： dào nà ér yǐ hòu， wǒ zuì xiǎng kàn kàn xī hú. nán： shén me shí hòu huí lái？ nǚ： xīng qī rì.",
+        "pinyin": "nǚ： jià qī kuài dào le， wǒ zhǔn bèi qù háng zhōu lǚ xíng. nán： nǐ dǎ suàn nǎ tiān chū fā？ nǚ： xīng qī wǔ. nán： nán dào nǐ hái méi dìng piào ma？ nǚ： wǒ yǐ jīng dìng le dòng chē de piào. nǚ： liè chē shàng wǔ bā diǎn chū fā， suǒ yǐ wǒ yào zǎo yī diǎn ér dào chē zhàn. nán： shén me shí hòu dào mù dì dì？ nǚ： shàng wǔ shí diǎn. nán： chē piào duō shǎo qián？ nǚ： yī bǎi èr shí yuán. nǚ： wǒ tè yì xuǎn le kào chuāng hù de zuò wèi， zhè yàng lǚ tú zhōng huì shū fú yī xiē. nán： nǐ wèi shén me bù yòng qì chē qù？ nǚ： yīn wèi lù shàng róng yì dǔ chē. nǚ： dào nà ér yǐ hòu， wǒ zuì xiǎng kàn kàn xī hú. nán： shén me shí hòu huí lái？ nǚ： xīng qī rì.",
         "nghia": "Thứ sáu đi Hàng Châu bằng tàu cao tốc, 8 giờ sáng đến 10 giờ, vé 120 tệ, chỗ cạnh cửa sổ, tránh đường tắc, muốn ngắm Tây Hồ, về chủ nhật.",
         "cauhoi": [
           {
@@ -124,7 +124,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Chuyến bay nối chuyến",
         "doan": "男：这次我们打算乘飞机去西双版纳。女：可是我们买的票需要在昆明转机。男：第一趟航班上午九点起飞。女：与直飞的票相比，每个人可以节省三百元。男：要是怕堵车，就得早上六点从家出发。女：我们乘地铁去机场，这样比较方便。男：到了机场，我们在值机柜台见面。女：为了安检方便，我只准备带一个背包。男：我选的座位是靠走道的座位。女：等着登机时，我们可以一起读唐诗。",
-        "pinyin": "nán： zhè cì wǒ men dǎ suàn chéng fēi jī qù xī shuāng bǎn nà. nǚ： kě shì wǒ men mǎi de piào xū yào zài kūn míng zhuǎn jī. nán： dì yī tàng háng bān shàng wǔ jiǔ diǎn qǐ fēi. nǚ： yǔ zhí fēi de piào xiāng bǐ， měi gè rén kě yǐ jié shěng sān bǎi yuán. nán： yào shì pà dǔ chē， jiù dé zǎo shàng liù diǎn cóng jiā chū fā. nǚ： wǒ men chéng de tiě qù jī chǎng， zhè yàng bǐ jiào fāng biàn. nán： dào le jī chǎng， wǒ men zài zhí jī guì tái jiàn miàn. nǚ： wèi le ān jiǎn fāng biàn， wǒ zhǐ zhǔn bèi dài yī gè bèi bāo. nán： wǒ xuǎn de zuò wèi shì kào zǒu dào de zuò wèi. nǚ： děng zhe dēng jī shí， wǒ men kě yǐ yī qǐ dú táng shī.",
+        "pinyin": "nán： zhè cì wǒ men dǎ suàn chéng fēi jī qù xī shuāng bǎn nà. nǚ： kě shì wǒ men mǎi de piào xū yào zài kūn míng zhuǎn jī. nán： dì yī tàng háng bān shàng wǔ jiǔ diǎn qǐ fēi. nǚ： yǔ zhí fēi de piào xiāng bǐ， měi gè rén kě yǐ jié shěng sān bǎi yuán. nán： yào shì pà dǔ chē， jiù děi zǎo shàng liù diǎn cóng jiā chū fā. nǚ： wǒ men chéng dì tiě qù jī chǎng， zhè yàng bǐ jiào fāng biàn. nán： dào le jī chǎng， wǒ men zài zhí jī guì tái jiàn miàn. nǚ： wèi le ān jiǎn fāng biàn， wǒ zhǐ zhǔn bèi dài yī gè bèi bāo. nán： wǒ xuǎn de zuò wèi shì kào zǒu dào de zuò wèi. nǚ： děng zhe dēng jī shí， wǒ men kě yǐ yī qǐ dú táng shī.",
         "nghia": "Đi Tây Song Bản Nạp, chuyển máy bay tại Côn Minh, 9 giờ sáng bay, tiết kiệm 300 tệ, 6 giờ rời nhà, đi metro, gặp quầy làm thủ tục, mang ba lô, ghế cạnh lối đi, đọc thơ Đường.",
         "cauhoi": [
           {
@@ -242,7 +242,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Thông báo tour Tô Châu",
         "doan": "女：欢迎大家参加这次苏州一日游。女：我是你们今天的导游，叫小李。女：请大家早上八点准时到酒店大厅集合。女：我们会乘旅游大巴开始今天的旅程。女：我们的第一站是苏州园林，在那里可以拍照。女：中午我们安排大家吃面条。女：下午大家可以去博物馆参观。女：我还会向大家解释当地的园林的历史。女：请大家出门前带好雨伞。女：参观结束后我们下午五点回酒店，请不要迟到。",
-        "pinyin": "nǚ： huān yíng dà jiā cān jiā zhè cì sū zhōu yī rì yóu. nǚ： wǒ shì nǐ men jīn tiān de dǎo yóu， jiào xiǎo lǐ. nǚ： qǐng dà jiā zǎo shàng bā diǎn zhǔn shí dào jiǔ diàn dà tīng jí hé. nǚ： wǒ men huì chéng lǚ yóu dà bā kāi shǐ jīn tiān de lǚ chéng. nǚ： wǒ men de dì yī zhàn shì sū zhōu yuán lín， zài nà lǐ kě yǐ pāi zhào. nǚ： zhōng wǔ wǒ men ān pái dà jiā chī miàn tiáo. nǚ： xià wǔ dà jiā kě yǐ qù bó wù guǎn cān guān. nǚ： wǒ hái huì xiàng dà jiā jiě shì dāng de de yuán lín de lì shǐ. nǚ： qǐng dà jiā chū mén qián dài hǎo yǔ sǎn. nǚ： cān guān jié shù hòu wǒ men xià wǔ wǔ diǎn huí jiǔ diàn， qǐng bù yào chí dào.",
+        "pinyin": "nǚ： huān yíng dà jiā cān jiā zhè cì sū zhōu yī rì yóu. nǚ： wǒ shì nǐ men jīn tiān de dǎo yóu， jiào xiǎo lǐ. nǚ： qǐng dà jiā zǎo shàng bā diǎn zhǔn shí dào jiǔ diàn dà tīng jí hé. nǚ： wǒ men huì chéng lǚ yóu dà bā kāi shǐ jīn tiān de lǚ chéng. nǚ： wǒ men de dì yī zhàn shì sū zhōu yuán lín， zài nà lǐ kě yǐ pāi zhào. nǚ： zhōng wǔ wǒ men ān pái dà jiā chī miàn tiáo. nǚ： xià wǔ dà jiā kě yǐ qù bó wù guǎn cān guān. nǚ： wǒ hái huì xiàng dà jiā jiě shì dāng dì de yuán lín de lì shǐ. nǚ： qǐng dà jiā chū mén qián dài hǎo yǔ sǎn. nǚ： cān guān jié shù hòu wǒ men xià wǔ wǔ diǎn huí jiǔ diàn， qǐng bù yào chí dào.",
         "nghia": "Hướng dẫn viên Lý, tập trung 8 giờ sáng, đi xe du lịch, thăm vườn Tô Châu, ăn mì, thăm bảo tàng, tìm hiểu lịch sử vườn, mang ô, về 5 giờ chiều.",
         "cauhoi": [
           {
@@ -584,7 +584,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Chuẩn bị kỹ chuyến đi",
         "doan": "为了了解当地历史，小林决定假期去杭州旅行。他一共邀请了四位朋友一起去。第一次讨论计划时，大家对交通方式有不同意见。为了准备得更细，他先查了当地的道路情况。考虑到节假日客流大，他提前订好了酒店。网上订票比原价便宜百分之二十。算下来每个人的交通费是一百六十元。旅行当天，他们发现道路很堵，于是决定改乘地铁。这个决定让大家按时到达了景点。小林从这次旅行中总结出一个经验：做好计划，也要根据实际情况调整。",
-        "pinyin": "wèi le le jiě dāng de lì shǐ， xiǎo lín jué dìng jiǎ qī qù háng zhōu lǚ xíng. tā yī gòng yāo qǐng le sì wèi péng yǒu yī qǐ qù. dì yī cì tǎo lùn jì huà shí， dà jiā duì jiāo tōng fāng shì yǒu bù tóng yì jiàn. wèi le zhǔn bèi dé gèng xì， tā xiān chá le dāng de de dào lù qíng kuàng. kǎo lǜ dào jié jiǎ rì kè liú dà， tā tí qián dìng hǎo le jiǔ diàn. wǎng shàng dìng piào bǐ yuán jià biàn yí bǎi fēn zhī èr shí. suàn xià lái měi gè rén de jiāo tōng fèi shì yī bǎi liù shí yuán. lǚ xíng dāng tiān， tā men fā xiàn dào lù hěn dǔ， yú shì jué dìng gǎi chéng de tiě. zhè gè jué dìng ràng dà jiā àn shí dào dá le jǐng diǎn. xiǎo lín cóng zhè cì lǚ xíng zhōng zǒng jié chū yī gè jīng yàn： zuò hǎo jì huà， yě yào gēn jù shí jì qíng kuàng diào zhěng.",
+        "pinyin": "wèi le liǎo jiě dāng dì lì shǐ， xiǎo lín jué dìng jià qī qù háng zhōu lǚ xíng. tā yī gòng yāo qǐng le sì wèi péng yǒu yī qǐ qù. dì yī cì tǎo lùn jì huà shí， dà jiā duì jiāo tōng fāng shì yǒu bù tóng yì jiàn. wèi le zhǔn bèi de gèng xì， tā xiān chá le dāng dì de dào lù qíng kuàng. kǎo lǜ dào jié jià rì kè liú dà， tā tí qián dìng hǎo le jiǔ diàn. wǎng shàng dìng piào bǐ yuán jià pián yi bǎi fēn zhī èr shí. suàn xià lái měi gè rén de jiāo tōng fèi shì yī bǎi liù shí yuán. lǚ xíng dāng tiān， tā men fā xiàn dào lù hěn dǔ， yú shì jué dìng gǎi chéng dì tiě. zhè gè jué dìng ràng dà jiā àn shí dào dá le jǐng diǎn. xiǎo lín cóng zhè cì lǚ xíng zhōng zǒng jié chū yī gè jīng yàn： zuò hǎo jì huà， yě yào gēn jù shí jì qíng kuàng tiáo zhěng.",
         "nghia": "Tiểu Lâm đi Hàng Châu cùng bốn bạn, tranh luận phương tiện, xem tuyến đường, đặt phòng trước, giảm 20%, phí 160 tệ, chuyển sang metro khi tắc, đến đúng giờ, kế hoạch cần linh hoạt.",
         "cauhoi": [
           {
@@ -702,7 +702,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Thơ Đường trong đời thực",
         "doan": "小周是一名汉语学习者，这个假期第一次来到西安。他以前特别喜欢唐诗，却一直没有机会体验当地的生活。他从旅游介绍书中了解了这次文化活动。到达以后，他参加了对诗活动。在活动现场，他遇到了一位导游。对方仔细向他解释了诗句的意思。在对方帮助下，他学会了朗读几句唐诗。离开前，他买了一本诗集，作为这次旅行的纪念。回到学校之后，他把旅行中的发现分享给同学。他觉得，书本知识与实际体验结合起来更有意思。",
-        "pinyin": "xiǎo zhōu shì yī míng hàn yǔ xué xí zhě， zhè gè jiǎ qī dì yī cì lái dào xī ān. tā yǐ qián tè bié xǐ huān táng shī， què yī zhí méi yǒu jī huì tǐ yàn dāng de de shēng huó. tā cóng lǚ yóu jiè shào shū zhōng le jiě le zhè cì wén huà huó dòng. dào dá yǐ hòu， tā cān jiā le duì shī huó dòng. zài huó dòng xiàn chǎng， tā yù dào le yī wèi dǎo yóu. duì fāng zǐ xì xiàng tā jiě shì le shī jù de yì sī. zài duì fāng bāng zhù xià， tā xué huì le lǎng dú jǐ jù táng shī. lí kāi qián， tā mǎi le yī běn shī jí， zuò wèi zhè cì lǚ xíng de jì niàn. huí dào xué xiào zhī hòu， tā bǎ lǚ xíng zhōng de fā xiàn fēn xiǎng gěi tóng xué. tā jué dé， shū běn zhī shí yǔ shí jì tǐ yàn jié hé qǐ lái gèng yǒu yì sī.",
+        "pinyin": "xiǎo zhōu shì yī míng hàn yǔ xué xí zhě， zhè gè jià qī dì yī cì lái dào xī ān. tā yǐ qián tè bié xǐ huān táng shī， què yī zhí méi yǒu jī huì tǐ yàn dāng dì de shēng huó. tā cóng lǚ yóu jiè shào shū zhōng liǎo jiě le zhè cì wén huà huó dòng. dào dá yǐ hòu， tā cān jiā le duì shī huó dòng. zài huó dòng xiàn chǎng， tā yù dào le yī wèi dǎo yóu. duì fāng zǐ xì xiàng tā jiě shì le shī jù de yì sī. zài duì fāng bāng zhù xià， tā xué huì le lǎng dú jǐ jù táng shī. lí kāi qián， tā mǎi le yī běn shī jí， zuò wéi zhè cì lǚ xíng de jì niàn. huí dào xué xiào zhī hòu， tā bǎ lǚ xíng zhōng de fā xiàn fēn xiǎng gěi tóng xué. tā jué de， shū běn zhī shí yǔ shí jì tǐ yàn jié hé qǐ lái gèng yǒu yì sī.",
         "nghia": "Tiểu Châu đi Tây An, yêu thơ Đường, đọc thông báo trong sách giới thiệu, tham gia đối thơ, gặp hướng dẫn viên, nghe giải thích ý thơ, học ngâm thơ, mua sách, chia sẻ bạn, học gắn với thực tế.",
         "cauhoi": [
           {
@@ -824,7 +824,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Vé đi Tô Châu",
         "doan": "女：假期快到了，我准备去苏州旅行。男：你打算哪天出发？女：星期二。男：难道你还没订票吗？女：我已经订了高铁的票。女：列车上午九点出发，所以我要早一点儿到车站。男：什么时候到目的地？女：中午十二点。男：车票多少钱？女：一百八十元。女：我特意选了靠走道的座位，这样旅途中会舒服一些。男：你为什么不用汽车去？女：因为动车比汽车快。女：到那儿以后，我最想参观苏州园林。男：什么时候回来？女：星期四。",
-        "pinyin": "nǚ： jiǎ qī kuài dào le， wǒ zhǔn bèi qù sū zhōu lǚ xíng. nán： nǐ dǎ suàn nǎ tiān chū fā？ nǚ： xīng qī èr. nán： nán dào nǐ hái méi dìng piào ma？ nǚ： wǒ yǐ jīng dìng le gāo tiě de piào. nǚ： liè chē shàng wǔ jiǔ diǎn chū fā， suǒ yǐ wǒ yào zǎo yī diǎn ér dào chē zhàn. nán： shén me shí hòu dào mù de de？ nǚ： zhōng wǔ shí èr diǎn. nán： chē piào duō shǎo qián？ nǚ： yī bǎi bā shí yuán. nǚ： wǒ tè yì xuǎn le kào zǒu dào de zuò wèi， zhè yàng lǚ tú zhōng huì shū fú yī xiē. nán： nǐ wèi shén me bù yòng qì chē qù？ nǚ： yīn wèi dòng chē bǐ qì chē kuài. nǚ： dào nà ér yǐ hòu， wǒ zuì xiǎng cān guān sū zhōu yuán lín. nán： shén me shí hòu huí lái？ nǚ： xīng qī sì.",
+        "pinyin": "nǚ： jià qī kuài dào le， wǒ zhǔn bèi qù sū zhōu lǚ xíng. nán： nǐ dǎ suàn nǎ tiān chū fā？ nǚ： xīng qī èr. nán： nán dào nǐ hái méi dìng piào ma？ nǚ： wǒ yǐ jīng dìng le gāo tiě de piào. nǚ： liè chē shàng wǔ jiǔ diǎn chū fā， suǒ yǐ wǒ yào zǎo yī diǎn ér dào chē zhàn. nán： shén me shí hòu dào mù dì dì？ nǚ： zhōng wǔ shí èr diǎn. nán： chē piào duō shǎo qián？ nǚ： yī bǎi bā shí yuán. nǚ： wǒ tè yì xuǎn le kào zǒu dào de zuò wèi， zhè yàng lǚ tú zhōng huì shū fú yī xiē. nán： nǐ wèi shén me bù yòng qì chē qù？ nǚ： yīn wèi dòng chē bǐ qì chē kuài. nǚ： dào nà ér yǐ hòu， wǒ zuì xiǎng cān guān sū zhōu yuán lín. nán： shén me shí hòu huí lái？ nǚ： xīng qī sì.",
         "nghia": "Thứ ba đi Tô Châu bằng tàu cao tốc, 9h đến trưa, vé 180 tệ, ghế cạnh lối đi, tàu nhanh hơn ô tô, tham quan vườn, về thứ năm.",
         "cauhoi": [
           {
@@ -942,7 +942,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Chọn vé tiết kiệm",
         "doan": "男：这次我们打算乘飞机去杭州。女：可是我们买的票需要在南昌转机。男：第一趟航班上午十一点起飞。女：与直飞的票相比，每个人可以节省二百五十元。男：要是怕堵车，就得早上八点从家出发。女：我们乘出租车去机场，这样比较方便。男：到了机场，我们在安检入口见面。女：为了安检方便，我只准备带一个小行李箱。男：我选的座位是靠窗户的座位。女：等着登机时，我们可以一起读老舍的小说。",
-        "pinyin": "nán： zhè cì wǒ men dǎ suàn chéng fēi jī qù háng zhōu. nǚ： kě shì wǒ men mǎi de piào xū yào zài nán chāng zhuǎn jī. nán： dì yī tàng háng bān shàng wǔ shí yī diǎn qǐ fēi. nǚ： yǔ zhí fēi de piào xiāng bǐ， měi gè rén kě yǐ jié shěng èr bǎi wǔ shí yuán. nán： yào shì pà dǔ chē， jiù dé zǎo shàng bā diǎn cóng jiā chū fā. nǚ： wǒ men chéng chū zū chē qù jī chǎng， zhè yàng bǐ jiào fāng biàn. nán： dào le jī chǎng， wǒ men zài ān jiǎn rù kǒu jiàn miàn. nǚ： wèi le ān jiǎn fāng biàn， wǒ zhǐ zhǔn bèi dài yī gè xiǎo xíng lǐ xiāng. nán： wǒ xuǎn de zuò wèi shì kào chuāng hù de zuò wèi. nǚ： děng zhe dēng jī shí， wǒ men kě yǐ yī qǐ dú lǎo shě de xiǎo shuō.",
+        "pinyin": "nán： zhè cì wǒ men dǎ suàn chéng fēi jī qù háng zhōu. nǚ： kě shì wǒ men mǎi de piào xū yào zài nán chāng zhuǎn jī. nán： dì yī tàng háng bān shàng wǔ shí yī diǎn qǐ fēi. nǚ： yǔ zhí fēi de piào xiāng bǐ， měi gè rén kě yǐ jié shěng èr bǎi wǔ shí yuán. nán： yào shì pà dǔ chē， jiù děi zǎo shàng bā diǎn cóng jiā chū fā. nǚ： wǒ men chéng chū zū chē qù jī chǎng， zhè yàng bǐ jiào fāng biàn. nán： dào le jī chǎng， wǒ men zài ān jiǎn rù kǒu jiàn miàn. nǚ： wèi le ān jiǎn fāng biàn， wǒ zhǐ zhǔn bèi dài yī gè xiǎo xíng lǐ xiāng. nán： wǒ xuǎn de zuò wèi shì kào chuāng hù de zuò wèi. nǚ： děng zhe dēng jī shí， wǒ men kě yǐ yī qǐ dú lǎo shě de xiǎo shuō.",
         "nghia": "Đi Hàng Châu, nối chuyến Nam Xương, 11h bay, tiết kiệm 250 tệ, 8h rời nhà, taxi, gặp lối vào an kiểm, vali nhỏ, chỗ cửa sổ, đọc tiểu thuyết Lão Xá.",
         "cauhoi": [
           {
@@ -1060,7 +1060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Ngày hội văn hóa",
         "doan": "女：欢迎大家参加这次西双版纳一日游。女：我是你们今天的导游，叫小赵。女：请大家上午九点准时到酒店大厅集合。女：我们会乘公交车开始今天的旅程。女：我们的第一站是民族村，在那里可以拍照。女：中午我们安排大家吃米饭。女：下午大家可以去广场参观。女：我还会向大家解释当地的泼水节的习俗。女：请大家出门前带好帽子。女：参观结束后我们下午六点回酒店，请不要迟到。",
-        "pinyin": "nǚ： huān yíng dà jiā cān jiā zhè cì xī shuāng bǎn nà yī rì yóu. nǚ： wǒ shì nǐ men jīn tiān de dǎo yóu， jiào xiǎo zhào. nǚ： qǐng dà jiā shàng wǔ jiǔ diǎn zhǔn shí dào jiǔ diàn dà tīng jí hé. nǚ： wǒ men huì chéng gōng jiāo chē kāi shǐ jīn tiān de lǚ chéng. nǚ： wǒ men de dì yī zhàn shì mín zú cūn， zài nà lǐ kě yǐ pāi zhào. nǚ： zhōng wǔ wǒ men ān pái dà jiā chī mǐ fàn. nǚ： xià wǔ dà jiā kě yǐ qù guǎng chǎng cān guān. nǚ： wǒ hái huì xiàng dà jiā jiě shì dāng de de pō shuǐ jié de xí sú. nǚ： qǐng dà jiā chū mén qián dài hǎo mào zǐ. nǚ： cān guān jié shù hòu wǒ men xià wǔ liù diǎn huí jiǔ diàn， qǐng bù yào chí dào.",
+        "pinyin": "nǚ： huān yíng dà jiā cān jiā zhè cì xī shuāng bǎn nà yī rì yóu. nǚ： wǒ shì nǐ men jīn tiān de dǎo yóu， jiào xiǎo zhào. nǚ： qǐng dà jiā shàng wǔ jiǔ diǎn zhǔn shí dào jiǔ diàn dà tīng jí hé. nǚ： wǒ men huì chéng gōng jiāo chē kāi shǐ jīn tiān de lǚ chéng. nǚ： wǒ men de dì yī zhàn shì mín zú cūn， zài nà lǐ kě yǐ pāi zhào. nǚ： zhōng wǔ wǒ men ān pái dà jiā chī mǐ fàn. nǚ： xià wǔ dà jiā kě yǐ qù guǎng chǎng cān guān. nǚ： wǒ hái huì xiàng dà jiā jiě shì dāng dì de pō shuǐ jié de xí sú. nǚ： qǐng dà jiā chū mén qián dài hǎo mào zǐ. nǚ： cān guān jié shù hòu wǒ men xià wǔ liù diǎn huí jiǔ diàn， qǐng bù yào chí dào.",
         "nghia": "Hướng dẫn ở Tây Song Bản Nạp, Tiểu Triệu, tập trung 9h, xe buýt, thăm làng, ăn cơm, đến quảng trường, tìm hiểu lễ hội té nước, mang mũ, về 6h.",
         "cauhoi": [
           {
@@ -1402,7 +1402,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Đi du lịch dịp nghỉ lễ",
         "doan": "为了了解当地历史，小陈决定假期去西安旅行。他一共邀请了三位朋友一起去。第一次讨论计划时，大家对参观时间有不同意见。为了准备得更细，他先查了博物馆的开放时间。考虑到节假日客流大，他提前订好了门票。网上订票比原价便宜百分之三十。算下来每个人的交通费是二百二十元。旅行当天，他们发现道路很堵，于是决定改变参观顺序。这个决定让大家完成了当天的参观计划。小陈从这次旅行中总结出一个经验：准备越细，旅行中的烦恼就越少。",
-        "pinyin": "wèi le le jiě dāng de lì shǐ， xiǎo chén jué dìng jiǎ qī qù xī ān lǚ xíng. tā yī gòng yāo qǐng le sān wèi péng yǒu yī qǐ qù. dì yī cì tǎo lùn jì huà shí， dà jiā duì cān guān shí jiān yǒu bù tóng yì jiàn. wèi le zhǔn bèi dé gèng xì， tā xiān chá le bó wù guǎn de kāi fàng shí jiān. kǎo lǜ dào jié jiǎ rì kè liú dà， tā tí qián dìng hǎo le mén piào. wǎng shàng dìng piào bǐ yuán jià biàn yí bǎi fēn zhī sān shí. suàn xià lái měi gè rén de jiāo tōng fèi shì èr bǎi èr shí yuán. lǚ xíng dāng tiān， tā men fā xiàn dào lù hěn dǔ， yú shì jué dìng gǎi biàn cān guān shùn xù. zhè gè jué dìng ràng dà jiā wán chéng le dāng tiān de cān guān jì huà. xiǎo chén cóng zhè cì lǚ xíng zhōng zǒng jié chū yī gè jīng yàn： zhǔn bèi yuè xì， lǚ xíng zhōng de fán nǎo jiù yuè shǎo.",
+        "pinyin": "wèi le liǎo jiě dāng dì lì shǐ， xiǎo chén jué dìng jià qī qù xī ān lǚ xíng. tā yī gòng yāo qǐng le sān wèi péng yǒu yī qǐ qù. dì yī cì tǎo lùn jì huà shí， dà jiā duì cān guān shí jiān yǒu bù tóng yì jiàn. wèi le zhǔn bèi de gèng xì， tā xiān chá le bó wù guǎn de kāi fàng shí jiān. kǎo lǜ dào jié jià rì kè liú dà， tā tí qián dìng hǎo le mén piào. wǎng shàng dìng piào bǐ yuán jià pián yi bǎi fēn zhī sān shí. suàn xià lái měi gè rén de jiāo tōng fèi shì èr bǎi èr shí yuán. lǚ xíng dāng tiān， tā men fā xiàn dào lù hěn dǔ， yú shì jué dìng gǎi biàn cān guān shùn xù. zhè gè jué dìng ràng dà jiā wán chéng le dāng tiān de cān guān jì huà. xiǎo chén cóng zhè cì lǚ xíng zhōng zǒng jié chū yī gè jīng yàn： zhǔn bèi yuè xì， lǚ xíng zhōng de fán nǎo jiù yuè shǎo.",
         "nghia": "Tiểu Trần đi Tây An cùng ba bạn; tranh luận lịch tham quan; xem giờ mở cửa bảo tàng; đặt vé; giảm 30%, phí 220 tệ; tắc đường đổi thứ tự tham quan; hoàn tất kế hoạch; chuẩn bị chi tiết giảm phiền toái.",
         "cauhoi": [
           {
@@ -1520,7 +1520,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Tìm hiểu lễ hội địa phương",
         "doan": "小徐是一名汉语学习者，这个假期第一次来到西双版纳。他以前特别喜欢少数民族文化，却一直没有机会体验当地的生活。他从旅行指南中了解了这次文化活动。到达以后，他参加了泼水节活动。在活动现场，他遇到了一位当地人。对方仔细向他解释了泼水的意义。在对方帮助下，他学会了用当地的方式打招呼。离开前，他买了一张照片，作为这次旅行的纪念。回到学校之后，他把旅行中的发现分享给老师。他觉得，旅行让人更深入地了解不同的文化。",
-        "pinyin": "xiǎo xú shì yī míng hàn yǔ xué xí zhě， zhè gè jiǎ qī dì yī cì lái dào xī shuāng bǎn nà. tā yǐ qián tè bié xǐ huān shǎo shù mín zú wén huà， què yī zhí méi yǒu jī huì tǐ yàn dāng de de shēng huó. tā cóng lǚ xíng zhǐ nán zhōng le jiě le zhè cì wén huà huó dòng. dào dá yǐ hòu， tā cān jiā le pō shuǐ jié huó dòng. zài huó dòng xiàn chǎng， tā yù dào le yī wèi dāng de rén. duì fāng zǐ xì xiàng tā jiě shì le pō shuǐ de yì yì. zài duì fāng bāng zhù xià， tā xué huì le yòng dāng de de fāng shì dǎ zhāo hū. lí kāi qián， tā mǎi le yī zhāng zhào piàn， zuò wèi zhè cì lǚ xíng de jì niàn. huí dào xué xiào zhī hòu， tā bǎ lǚ xíng zhōng de fā xiàn fēn xiǎng gěi lǎo shī. tā jué dé， lǚ xíng ràng rén gèng shēn rù de le jiě bù tóng de wén huà.",
+        "pinyin": "xiǎo xú shì yī míng hàn yǔ xué xí zhě， zhè gè jià qī dì yī cì lái dào xī shuāng bǎn nà. tā yǐ qián tè bié xǐ huān shǎo shù mín zú wén huà， què yī zhí méi yǒu jī huì tǐ yàn dāng dì de shēng huó. tā cóng lǚ xíng zhǐ nán zhōng liǎo jiě le zhè cì wén huà huó dòng. dào dá yǐ hòu， tā cān jiā le pō shuǐ jié huó dòng. zài huó dòng xiàn chǎng， tā yù dào le yī wèi dāng dì rén. duì fāng zǐ xì xiàng tā jiě shì le pō shuǐ de yì yì. zài duì fāng bāng zhù xià， tā xué huì le yòng dāng dì de fāng shì dǎ zhāo hū. lí kāi qián， tā mǎi le yī zhāng zhào piàn， zuò wéi zhè cì lǚ xíng de jì niàn. huí dào xué xiào zhī hòu， tā bǎ lǚ xíng zhōng de fā xiàn fēn xiǎng gěi lǎo shī. tā jué de， lǚ xíng ràng rén gèng shēn rù de liǎo jiě bù tóng de wén huà.",
         "nghia": "Tiểu Từ đi Tây Song Bản Nạp, quan tâm văn hóa dân tộc, đọc hướng dẫn du lịch, tham gia lễ hội té nước, gặp người địa phương, tìm hiểu ý nghĩa té nước, học chào hỏi, mua ảnh, chia sẻ thầy, du lịch giúp hiểu văn hóa.",
         "cauhoi": [
           {
@@ -1642,7 +1642,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Đến sân bay sớm",
         "doan": "男：我们的航班上午十点起飞。女：还要值机和安检，不能太晚到机场。男：路上可能堵车，我们改乘地铁吧。女：那我们八点在机场见面吧。男：出发前别忘了检查登机牌。",
-        "pinyin": "nán： wǒ men de háng bān shàng wǔ shí diǎn qǐ fēi. nǚ： hái yào zhí jī hé ān jiǎn， bù néng tài wǎn dào jī chǎng. nán： lù shàng kě néng dǔ chē， wǒ men gǎi chéng de tiě ba. nǚ： nà wǒ men bā diǎn zài jī chǎng jiàn miàn ba. nán： chū fā qián bié wàng le jiǎn chá dēng jī pái.",
+        "pinyin": "nán： wǒ men de háng bān shàng wǔ shí diǎn qǐ fēi. nǚ： hái yào zhí jī hé ān jiǎn， bù néng tài wǎn dào jī chǎng. nán： lù shàng kě néng dǔ chē， wǒ men gǎi chéng dì tiě ba. nǚ： nà wǒ men bā diǎn zài jī chǎng jiàn miàn ba. nán： chū fā qián bié wàng le jiǎn chá dēng jī pái.",
         "nghia": "Nam bay lúc 10 giờ, phải qua an kiểm, vì sợ tắc đi metro, tập trung 8 giờ, kiểm tra thẻ lên máy bay.",
         "cauhoi": [
           {
@@ -1768,7 +1768,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Cùng tìm hiểu văn hóa",
         "doan": "男：我打算去西安玩两天，了解当地文化。女：那儿有朗读唐诗的活动，你可以参加。男：我以前就很喜欢古代的语言。女：导游解释诗句的时候，你可以做笔记。男：旅行回来后，我想多读一些唐诗。",
-        "pinyin": "nán： wǒ dǎ suàn qù xī ān wán liǎng tiān， le jiě dāng de wén huà. nǚ： nà ér yǒu lǎng dú táng shī de huó dòng， nǐ kě yǐ cān jiā. nán： wǒ yǐ qián jiù hěn xǐ huān gǔ dài de yǔ yán. nǚ： dǎo yóu jiě shì shī jù de shí hòu， nǐ kě yǐ zuò bǐ jì. nán： lǚ xíng huí lái hòu， wǒ xiǎng duō dú yī xiē táng shī.",
+        "pinyin": "nán： wǒ dǎ suàn qù xī ān wán liǎng tiān， liǎo jiě dāng dì wén huà. nǚ： nà ér yǒu lǎng dú táng shī de huó dòng， nǐ kě yǐ cān jiā. nán： wǒ yǐ qián jiù hěn xǐ huān gǔ dài de yǔ yán. nǚ： dǎo yóu jiě shì shī jù de shí hòu， nǐ kě yǐ zuò bǐ jì. nán： lǚ xíng huí lái hòu， wǒ xiǎng duō dú yī xiē táng shī.",
         "nghia": "Bạn học tiếng Trung đi Tây An hai ngày, tham gia đọc thơ, thích ngôn ngữ cổ, ghi lời giải thích của hướng dẫn viên, muốn đọc thêm.",
         "cauhoi": [
           {
@@ -1945,7 +1945,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Kinh nghiệm chọn chuyến bay",
         "doan": "小王准备假期去外地旅游，先比较了直飞和转机的机票。他发现转机的票便宜百分之二十五。这次旅行他需要在昆明转机。为了利用等飞机的时间，他带上了一本小说。虽然有些累，他觉得省下的钱很值得。",
-        "pinyin": "xiǎo wáng zhǔn bèi jiǎ qī qù wài de lǚ yóu， xiān bǐ jiào le zhí fēi hé zhuǎn jī de jī piào. tā fā xiàn zhuǎn jī de piào biàn yí bǎi fēn zhī èr shí wǔ. zhè cì lǚ xíng tā xū yào zài kūn míng zhuǎn jī. wèi le lì yòng děng fēi jī de shí jiān， tā dài shàng le yī běn xiǎo shuō. suī rán yǒu xiē lèi， tā jué dé shěng xià de qián hěn zhí dé.",
+        "pinyin": "xiǎo wáng zhǔn bèi jià qī qù wài dì lǚ yóu， xiān bǐ jiào le zhí fēi hé zhuǎn jī de jī piào. tā fā xiàn zhuǎn jī de piào pián yi bǎi fēn zhī èr shí wǔ. zhè cì lǚ xíng tā xū yào zài kūn míng zhuǎn jī. wèi le lì yòng děng fēi jī de shí jiān， tā dài shàng le yī běn xiǎo shuō. suī rán yǒu xiē lèi， tā jué de shěng xià de qián hěn zhí dé.",
         "nghia": "Tiểu Vương đi du lịch, so giá hai loại vé, vé chuyển máy bay rẻ hơn 25%, chuyển tại Côn Minh, mang sách, chấp nhận mệt để tiết kiệm.",
         "cauhoi": [
           {
@@ -2008,7 +2008,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Một chuyến tham quan vườn",
         "doan": "小李一直想了解苏州园林，出发前读了一本有关园林的书。他和同学星期六上午出发。到了园林以后，导游向他们解释了园林的设计特点。参观完以后，他认为读书和亲自体验都很重要。",
-        "pinyin": "xiǎo lǐ yī zhí xiǎng le jiě sū zhōu yuán lín， chū fā qián dú le yī běn yǒu guān yuán lín de shū. tā hé tóng xué xīng qī liù shàng wǔ chū fā. dào le yuán lín yǐ hòu， dǎo yóu xiàng tā men jiě shì le yuán lín de shè jì tè diǎn. cān guān wán yǐ hòu， tā rèn wèi dú shū hé qīn zì tǐ yàn dōu hěn zhòng yào.",
+        "pinyin": "xiǎo lǐ yī zhí xiǎng liǎo jiě sū zhōu yuán lín， chū fā qián dú le yī běn yǒu guān yuán lín de shū. tā hé tóng xué xīng qī liù shàng wǔ chū fā. dào le yuán lín yǐ hòu， dǎo yóu xiàng tā men jiě shì le yuán lín de shè jì tè diǎn. cān guān wán yǐ hòu， tā rèn wéi dú shū hé qīn zì tǐ yàn dōu hěn zhòng yào.",
         "nghia": "Sinh viên đọc sách về vườn trước, đi vào sáng thứ bảy, nghe hướng dẫn về thiết kế, nhận thấy đọc và trải nghiệm bổ sung cho nhau.",
         "cauhoi": [
           {
@@ -2060,7 +2060,7 @@ window.HSK4_PRACTICE_SUPPLEMENTS[20] = {
       {
         "title": "Hội đọc sách sau kỳ nghỉ",
         "doan": "假期结束后，读书小组举办了一次旅行分享会。每个人有五分钟介绍自己的旅行发现。参加活动的同学还带来了照片和有关的书。组长希望通过这样的活动，让大家把文化知识和生活体验联系起来。",
-        "pinyin": "jiǎ qī jié shù hòu， dú shū xiǎo zǔ jǔ bàn le yī cì lǚ xíng fēn xiǎng huì. měi gè rén yǒu wǔ fēn zhōng jiè shào zì jǐ de lǚ xíng fā xiàn. cān jiā huó dòng de tóng xué hái dài lái le zhào piàn hé yǒu guān de shū. zǔ zhǎng xī wàng tōng guò zhè yàng de huó dòng， ràng dà jiā bǎ wén huà zhī shí hé shēng huó tǐ yàn lián xì qǐ lái.",
+        "pinyin": "jià qī jié shù hòu， dú shū xiǎo zǔ jǔ bàn le yī cì lǚ xíng fēn xiǎng huì. měi gè rén yǒu wǔ fēn zhōng jiè shào zì jǐ de lǚ xíng fā xiàn. cān jiā huó dòng de tóng xué hái dài lái le zhào piàn hé yǒu guān de shū. zǔ zhǎng xī wàng tōng guò zhè yàng de huó dòng， ràng dà jiā bǎ wén huà zhī shí hé shēng huó tǐ yàn lián xì qǐ lái.",
         "nghia": "Nhóm đọc tổ chức chia sẻ chuyến đi, mỗi người nói 5 phút, người tham gia mang ảnh và sách, mục tiêu kết nối văn hóa với trải nghiệm.",
         "cauhoi": [
           {

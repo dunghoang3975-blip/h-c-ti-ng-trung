@@ -72,7 +72,7 @@ const LUYENTAP_HSK3_BAI13_15 = [
     },
     nguphap: [
       {
-        cauhoi: "下周我儿子过生日，你们有时间______，就来我家做客吧。",
+        cauhoi: "下周我儿子过生日，你们有时间______，就来我家做客吧。", "cue": "Diễn đạt điều kiện giả thiết, không phải thời điểm.",
         dapan: ["的话", "的时候", "以后", "以前"],
         dung: 0,
         giaithich: "Câu phức giả thiết khẩu ngữ '……的话，就……' ('有时间的话，就来我家做客': nếu có thời gian thì đến nhà tôi chơi)."
@@ -114,13 +114,13 @@ const LUYENTAP_HSK3_BAI13_15 = [
         giaithich: "'把那件大衣拿过来' (mang chiếc áo khoác kia qua đây) dùng bổ ngữ xu hướng '过来' sau động từ '拿'."
       },
       {
-        cauhoi: "我去把盘子拿过来，咱们______吃蛋糕，______聊天儿吧。",
+        cauhoi: "我去把盘子拿过来，咱们______吃蛋糕，______聊天儿吧。", "cue": "Diễn đạt hai hoạt động cùng lúc, không phải thay phiên.",
         dapan: ["一边……一边……", "一会儿……一会儿……", "又……又……", "越……越……"],
         dung: 0,
         giaithich: "Câu phức đẳng lập '一边……，一边……' diễn tả hai hành động diễn ra đồng thời ('vừa ăn bánh ngọt, vừa trò chuyện')."
       },
       {
-        cauhoi: "刘小雪每天早上都喜欢______跑步，______听音乐。",
+        cauhoi: "刘小雪每天早上都喜欢______跑步，______听音乐。", "cue": "Diễn đạt hai hoạt động cùng lúc, không chỉ liệt kê thêm hoạt động.",
         dapan: ["一边……一边……", "虽然……但是……", "不但……而且……", "因为……所以……"],
         dung: 0,
         giaithich: "Hai hành động chạy bộ và nghe nhạc diễn ra cùng lúc nên dùng '一边……，一边……'."
@@ -254,7 +254,7 @@ const LUYENTAP_HSK3_BAI13_15 = [
     },
     nguphap: [
       {
-        cauhoi: "我去图书馆借过好几次，可是那本书每次都______借走了。",
+        cauhoi: "我去图书馆借过好几次，可是那本书每次都______借走了。", "cue": "Dùng mẫu câu bị động với 被 trong tiếng Phổ thông.",
         dapan: ["被别人", "把别人", "给别人", "让别人把"],
         dung: 0,
         giaithich: "Câu bị động với '被': Chủ ngữ + 被 + Tân ngữ + Động từ + Thành phần khác ('被别人借走了': bị người khác mượn mất rồi)."
@@ -442,7 +442,7 @@ const LUYENTAP_HSK3_BAI13_15 = [
         giaithich: "Giới từ '根据' (căn cứ vào, dựa theo) đưa ra cơ sở hoặc lý do ('根据老人们的需要': dựa theo nhu cầu của người cao tuổi)."
       },
       {
-        cauhoi: "______公司的要求，明天上午十点大家必须参加会议。",
+        cauhoi: "______公司的要求，明天上午十点大家必须参加会议。", "cue": "Nêu căn cứ hoặc quy định, không phải nguyên nhân.",
         dapan: ["根据", "关于", "对于", "由于"],
         dung: 0,
         giaithich: "'根据公司的要求' (theo yêu cầu của công ty) dùng giới từ '根据' nêu căn cứ."
@@ -454,7 +454,7 @@ const LUYENTAP_HSK3_BAI13_15 = [
         giaithich: "Dùng '根据每个学生的兴趣' (dựa vào sở thích của từng học sinh)."
       },
       {
-        cauhoi: "南京好玩的地方太多了，我得______给您讲。",
+        cauhoi: "南京好玩的地方太多了，我得______给您讲。", "cue": "Lặp toàn bộ cụm số lượng theo dạng ABAB.",
         dapan: ["一点儿一点儿", "一点儿的一点儿", "一点点儿", "一点儿点儿"],
         dung: 0,
         giaithich: "Lặp lại cụm số lượng từ '数词 + 量词 + 数词 + 量词' ('一点儿一点儿': từng chút một) làm trạng ngữ."
@@ -490,7 +490,7 @@ const LUYENTAP_HSK3_BAI13_15 = [
         giaithich: "Mẫu câu chuẩn là '在我看来' (theo tôi thấy / theo quan điểm của tôi)."
       },
       {
-        cauhoi: "我坐在河边听听鸟叫，看看河水，难过的事情______就忘了。",
+        cauhoi: "我坐在河边听听鸟叫，看看河水，难过的事情______就忘了。", "cue": "Nhấn mạnh “chẳng mấy chốc”, dùng cụm phủ định thời gian.",
         dapan: ["不一会儿", "一点儿", "一会儿", "过一会儿"],
         dung: 0,
         giaithich: "Cụm cố định '不一会儿' (chẳng mấy chốc / một lát sau) làm trạng ngữ chỉ thời gian rất ngắn."
