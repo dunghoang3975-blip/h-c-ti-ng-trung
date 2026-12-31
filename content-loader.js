@@ -25,6 +25,7 @@
   function filesFor(level,lesson,kind) {
     level=Number(level);
     lesson=lesson==null?null:Number(lesson);
+    if(kind==="hskk")return ["hskk-data.js?v=1","hskk.js?v=1"];
     if(kind==="mock")return ["hsk-mock-data.js?v=1","hsk4-mock-bank.js?v=1","hsk-mock.js?v=2"];
     if(kind==="vocab")return [];
     if(level===1||level===2){

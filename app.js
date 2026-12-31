@@ -8,7 +8,8 @@ const PAGE_TITLES = {
   decks: "Bộ từ vựng",
   summary: "Tổng hợp",
   shop: "Cửa hàng",
-  mock: "Thi thử HSK"
+  mock: "Thi thử HSK",
+  hskk: "Luyện nói HSKK"
 };
 
 const TOPICS_MAP = typeof TOPIC_NAMES !== "undefined" ? TOPIC_NAMES : {};
@@ -590,6 +591,7 @@ function navigate(page) {
     window.HSKDashboard?.reset();
   }
   if (state.activePage === "mock" && page !== "mock") window.HSKMock?.leave();
+  if (state.activePage === "hskk" && page !== "hskk") window.HSKK?.leave();
   state.activePage = page;
 
   if (page !== "game") {
@@ -620,6 +622,7 @@ function navigate(page) {
   $("page-game").hidden = page !== "game";
   $("page-summary").hidden = page !== "summary";
   $("page-mock").hidden = page !== "mock";
+  if ($("page-hskk")) $("page-hskk").hidden = page !== "hskk";
   $("page-coming").hidden = !["decks", "shop"].includes(page);
 
   setSidebarOpen(false);
@@ -645,6 +648,7 @@ function navigate(page) {
     });
   }
   if (page === "mock") openMockPage();
+  if (page === "hskk") openHskkPage();
   syncLessonVocabTheme();
 }
 
@@ -662,6 +666,24 @@ async function openMockPage() {
     if(valid()){
       host.textContent="Không tải được đề thi. ";
       const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openMockPage;host.append(retry);
+    }
+  }
+}
+
+// Dữ liệu HSKK độc lập, chỉ tải khi mở trang luyện nói.
+async function openHskkPage() {
+  const uid=state.user?.uid, host=$("hskk-root");
+  if(!uid||!host)return;
+  const valid=()=>state.user?.uid===uid&&state.activePage==="hskk";
+  if(window.HSKK && window.HSKKData){window.HSKK.open(host,uid);return;}
+  host.textContent="Đang tải đề luyện HSKK…";
+  try {
+    await window.HSKContent.ensure(0,null,"hskk");
+    if(valid())window.HSKK.open(host,uid);
+  } catch {
+    if(valid()){
+      host.textContent="Không tải được đề luyện HSKK. ";
+      const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openHskkPage;host.append(retry);
     }
   }
 }
@@ -2796,6 +2818,7 @@ function markStudyActivity() {
 async function handleSignedIn(user) {
   if (state.user && state.user.uid !== user.uid) {
     window.HSKMock?.reset();
+    window.HSKK?.reset();
     lessonLoadSerial++;lessonRenderKey="";
     cancelEntContentLoad();
     window.HSKSkills?.stop();
@@ -2822,6 +2845,7 @@ async function handleSignedIn(user) {
 
 function handleSignedOut() {
   window.HSKMock?.reset();
+  window.HSKK?.reset();
   lessonLoadSerial++;lessonRenderKey="";lessonRenderContext=null;lessonRenderedTabs.clear();
   Object.values(lessonContentIds).forEach(id=>$(id).replaceChildren());
   cancelEntContentLoad();
@@ -2910,9 +2934,12 @@ function bindEvents() {
   }
   document.addEventListener("visibilitychange",()=>{
     studyLastTick = Date.now(); studyLastActive = 0;
-    if (document.visibilityState !== "visible") window.HSKSkills?.suspend();
+    if (document.visibilityState !== "visible") {window.HSKSkills?.suspend();window.HSKK?.suspend();}
+    else window.HSKK?.resume();
   });
-  window.addEventListener("pagehide",()=>{tickStudyTime();window.HSKSkills?.suspend();});
+  window.addEventListener("pagehide",()=>{tickStudyTime();window.HSKSkills?.suspend();window.HSKK?.suspend();});
+  window.addEventListener("pageshow",()=>window.HSKK?.resume());
+  if($("open-hskk"))$("open-hskk").onclick=()=>navigate("hskk");
   window.setInterval(()=>tickStudyTime(),15000);
   $("google-login-btn").onclick = async () => {
     if (authInitError) {
