@@ -9,7 +9,8 @@ const PAGE_TITLES = {
   summary: "Tổng hợp",
   shop: "Cửa hàng",
   mock: "Thi thử HSK",
-  hskk: "Luyện nói HSKK"
+  hskk: "Luyện nói HSKK",
+  grammardeep: "Ngữ pháp chuyên sâu"
 };
 
 const TOPICS_MAP = typeof TOPIC_NAMES !== "undefined" ? TOPIC_NAMES : {};
@@ -592,6 +593,7 @@ function navigate(page) {
   }
   if (state.activePage === "mock" && page !== "mock") window.HSKMock?.leave();
   if (state.activePage === "hskk" && page !== "hskk") window.HSKK?.leave();
+  if (state.activePage === "grammardeep" && page !== "grammardeep") window.HSKGrammarDeep?.leave();
   state.activePage = page;
 
   if (page !== "game") {
@@ -623,6 +625,7 @@ function navigate(page) {
   $("page-summary").hidden = page !== "summary";
   $("page-mock").hidden = page !== "mock";
   if ($("page-hskk")) $("page-hskk").hidden = page !== "hskk";
+  if ($("page-grammardeep")) $("page-grammardeep").hidden = page !== "grammardeep";
   $("page-coming").hidden = !["decks", "shop"].includes(page);
 
   setSidebarOpen(false);
@@ -649,6 +652,7 @@ function navigate(page) {
   }
   if (page === "mock") openMockPage();
   if (page === "hskk") openHskkPage();
+  if (page === "grammardeep") openGrammarDeepPage();
   syncLessonVocabTheme();
 }
 
@@ -684,6 +688,24 @@ async function openHskkPage() {
     if(valid()){
       host.textContent="Không tải được đề luyện HSKK. ";
       const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openHskkPage;host.append(retry);
+    }
+  }
+}
+
+// Ngữ pháp chuyên sâu là dữ liệu bổ sung, không thay các trò/ngữ pháp giáo trình cũ.
+async function openGrammarDeepPage() {
+  const uid=state.user?.uid, host=$("grammardeep-root");
+  if(!uid||!host)return;
+  const valid=()=>state.user?.uid===uid&&state.activePage==="grammardeep";
+  if(window.HSKGrammarDeep&&window.HSKGrammarDeepData){window.HSKGrammarDeep.open(host,uid);return;}
+  host.textContent="Đang tải chuyên đề ngữ pháp…";
+  try {
+    await window.HSKContent.ensure(0,null,"grammardeep");
+    if(valid())window.HSKGrammarDeep.open(host,uid);
+  } catch {
+    if(valid()){
+      host.textContent="Không tải được chuyên đề ngữ pháp. ";
+      const retry=document.createElement("button");retry.type="button";retry.textContent="Thử lại";retry.onclick=openGrammarDeepPage;host.append(retry);
     }
   }
 }
@@ -2819,6 +2841,7 @@ async function handleSignedIn(user) {
   if (state.user && state.user.uid !== user.uid) {
     window.HSKMock?.reset();
     window.HSKK?.reset();
+    window.HSKGrammarDeep?.reset();
     lessonLoadSerial++;lessonRenderKey="";
     cancelEntContentLoad();
     window.HSKSkills?.stop();
@@ -2846,6 +2869,7 @@ async function handleSignedIn(user) {
 function handleSignedOut() {
   window.HSKMock?.reset();
   window.HSKK?.reset();
+  window.HSKGrammarDeep?.reset();
   lessonLoadSerial++;lessonRenderKey="";lessonRenderContext=null;lessonRenderedTabs.clear();
   Object.values(lessonContentIds).forEach(id=>$(id).replaceChildren());
   cancelEntContentLoad();
@@ -2940,6 +2964,7 @@ function bindEvents() {
   window.addEventListener("pagehide",()=>{tickStudyTime();window.HSKSkills?.suspend();window.HSKK?.suspend();});
   window.addEventListener("pageshow",()=>window.HSKK?.resume());
   if($("open-hskk"))$("open-hskk").onclick=()=>navigate("hskk");
+  if($("open-grammardeep"))$("open-grammardeep").onclick=()=>navigate("grammardeep");
   window.setInterval(()=>tickStudyTime(),15000);
   $("google-login-btn").onclick = async () => {
     if (authInitError) {
